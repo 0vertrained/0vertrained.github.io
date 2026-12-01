@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>0VERTRAINED: a training app for athletes, by Rami</title>
-  <meta name="description" content="0VERTRAINED is a private training ledger for people who lift and race: strength, cardio, food and recovery, and one answer each morning to how hard today should be. Designed and built alone, with 1,772 automated tests and row-level security on all 26 tables.">
+  <meta name="description" content="0VERTRAINED is a private training ledger for people who lift and race, on the web, the iPhone and Apple Watch: strength, cardio, food and recovery, and one answer each morning to how hard today should be. Designed and built alone, with 1,772 automated tests and row-level security on all 26 tables.">
   <meta name="theme-color" content="#edefea" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d131a" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
@@ -62,8 +62,8 @@
       <div class="project__body">
         <div class="project__main">
           <div class="prose">
-            <p>0VERTRAINED is a private training ledger for people who lift and race. It logs strength, cardio, food and recovery, typed in or pulled from a wearable, and answers one question each morning: how hard should today be? I train this way myself, and I designed and built all of it, from the design system and the data model to the wearable integrations and the coach.</p>
-            <p>It’s in beta, with a cap on sign-ups, and the AI coach is open only to my account for now. Version 20.0 rebuilt every screen in one design system, Ledger, with primary controls at least 44&nbsp;px, text never under 12&nbsp;px and motion that follows the system’s reduce-motion setting.</p>
+            <p>0VERTRAINED is a private training ledger for people who lift and race. It logs strength, cardio, food and recovery, typed in or pulled from a wearable, and answers one question each morning: how hard should today be? It runs on the web and as an iPhone app, with an Apple Watch app beside it. I train this way myself, and I designed and built all of it, from the design system and the data model to the wearable integrations, the coach and the watch.</p>
+            <p>It’s in beta on the web, with a cap on sign-ups, and in a private beta on the iPhone and watch. The AI coach is open only to my account for now. Version 20.0 rebuilt every screen in one design system, Ledger, with primary controls at least 44&nbsp;px, text never under 12&nbsp;px and motion that follows the system’s reduce-motion setting.</p>
           </div>
           <ul class="actions">
             <li><a class="button button--primary" href="https://0vertrained.netlify.app/#/demo">See the demo</a></li>
@@ -72,8 +72,8 @@
           </ul>
         </div>
         <dl class="facts">
-          <div><dt>Built with</dt><dd>React, Vite, Supabase (Postgres with row-level security), Netlify Functions, Web Push</dd></div>
-          <div><dt>Wearables</dt><dd>Oura, Whoop and Strava, over OAuth</dd></div>
+          <div><dt>Built with</dt><dd>React, Vite, Supabase (Postgres with row-level security), Netlify Functions and Web Push; Capacitor and Swift for the iPhone app, SwiftUI for the watch</dd></div>
+          <div><dt>Wearables</dt><dd>Oura, Whoop and Strava over OAuth, Apple Health, and heart-rate monitors over Bluetooth</dd></div>
           <div><dt>Models</dt><dd>A coach on Ollama Cloud, routed between fast, main and deep models</dd></div>
           <div><dt>Status</dt><dd>In beta on the web, with a cap on sign-ups; the iPhone and watch apps are in a private beta. The screens are from the current version, on the ios branch.</dd></div>
         </dl>
