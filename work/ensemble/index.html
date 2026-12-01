@@ -150,7 +150,7 @@
           <tbody>
             <tr><th scope="row">Benchmark tasks solved with <span translate="no">glm-5.3</span>, each scored by checks the team never sees</th><td>7 of 7, on 27 of 27 checks</td></tr>
             <tr><th scope="row">The same benchmark with <span translate="no">gemma4:31b</span></th><td>4 of 7, on 18 of 27 checks</td></tr>
-            <tr><th scope="row">Runs the team called a success that then failed a hidden check, across both</th><td>0 of 11</td></tr>
+            <tr><th scope="row">Runs the team called a success that then failed a hidden check, across all three</th><td>0 of 11</td></tr>
             <tr><th scope="row">Planted defects the reviewer caught and named, in two measurements</th><td>30 of 30</td></tr>
             <tr><th scope="row">Correct changes the reviewer wrongly sent back, in the same two</th><td>0 of 9, then 3 of 9</td></tr>
             <tr><th scope="row">Scripted runs cut off after each of their events, then continued from the log, that ended as the uncut run did</th><td>216 of 216</td></tr>
@@ -160,7 +160,7 @@
             <tr><th scope="row">Automated tests</th><td>960</td></tr>
           </tbody>
         </table>
-        <p class="note">The two runs of the benchmark used its first seven tasks, six of them on one project of about a hundred lines: enough to tell a model that fails from one that copes, not to rank two that both cope. It has since grown to 37 tasks, 27 of them real changes to ten public projects in Python, JavaScript, TypeScript, Go and Rust, and it can set the team against one agent working alone, against Aider, and against itself without each role in turn. None of that has run with a real model yet. The three changes wrongly sent back were one case, three times: its criterion left a limit of zero open, and it has been tightened since and not measured again. Beside the pipeline there is an aide to talk an idea through, a wiki it keeps and the team is handed pages from, and skills it writes down for itself; those have been tried with scripted replies and recorded embeddings, not yet with a live model.</p>
+        <p class="note">The two runs above used the benchmark’s first seven tasks, six of them on one project of about a hundred lines: enough to tell a model that fails from one that copes, not to rank two that both cope. It has since grown to 37 tasks, 27 of them real changes to ten public projects in Python, JavaScript, TypeScript, Go and Rust, and it can set the team against one agent working alone, against Aider, and against itself without each role in turn. The first comparison with a real model, glm-5.3 on 11 of the real tasks, ran into the model account’s usage limit within its first three tasks, and eight tasks never reached a model on either side, so its 1 of 11 for each says nothing yet about which does better. The three changes wrongly sent back were one case, three times: its criterion left a limit of zero open, and it has been tightened since and not measured again. Beside the pipeline there is an aide to talk an idea through, a wiki it keeps and the team is handed pages from, and skills it writes down for itself; those have been tried with scripted replies and recorded embeddings, not yet with a live model.</p>
       </section>
 
       <section class="lesson" aria-labelledby="ensemble-lesson">
