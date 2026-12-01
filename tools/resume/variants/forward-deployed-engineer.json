@@ -60,13 +60,13 @@
     },
     {
       "name": "0VERTRAINED",
-      "stack": "React, Netlify Functions, Supabase (PostgreSQL)",
+      "stack": "React, Capacitor, SwiftUI, Netlify Functions, Supabase (PostgreSQL)",
       "link": {
         "label": "0vertrained.com",
         "url": "https://0vertrained.com"
       },
       "bullets": [
-        "Training app for athletes who lift and race, taken alone from idea to beta: Oura and Whoop data, a readiness verdict and an LLM coach, with 1,772 automated tests and row-level security on every table."
+        "Training app for athletes who lift and race, taken alone from idea to beta on the web, iPhone and Apple Watch: Oura and Whoop data, a readiness verdict and an LLM coach, with 2,787 automated tests."
       ]
     }
   ],

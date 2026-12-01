@@ -85,14 +85,14 @@
     },
     {
       "name": "0VERTRAINED",
-      "stack": "React, Vite, Netlify Functions, Supabase, Web Push",
+      "stack": "React, Vite, Capacitor, SwiftUI, Netlify Functions, Supabase",
       "link": {
         "label": "0vertrained.com",
         "url": "https://0vertrained.com"
       },
       "bullets": [
         "Training ledger for athletes who lift and race, built alone: per-metric arbitration between Oura and Whoop, a daily readiness verdict from a week of HRV against a four-week baseline, and a server-routed LLM coach.",
-        "In beta; 1,772 automated tests, row-level security on every table, encrypted wearable tokens."
+        "In beta, with iPhone and Apple Watch apps; 2,787 automated tests, row-level security on every table."
       ]
     }
   ],
