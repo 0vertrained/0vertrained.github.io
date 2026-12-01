@@ -147,4 +147,6 @@ checkout, after `npm install` and `npm run build`:
 node packages/cli/dist/main.js results --runs /path/to/live-runs/runs --out /path/to/this/portfolio/ensemble/results
 ```
 
-The copy here was built that way on 24 November 2026, from the two runs of 10 and 11 November.
+The first copy was built that way on 24 November 2026, from the two runs of 10 and 11 November. The workflow
+has written it since: last on 25 November, after the third run. The Ensemble case study links to it from the
+note under its scorecard, which says what that run measured.
