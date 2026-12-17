@@ -80,13 +80,13 @@ generated with Higgsfield from this page's own renders.
 
 ## Lattice guided tour
 
-`lattice/` is a generated static build from `0vertrained/Lattice`: four recorded stories
+`lattice/` is a generated static build from `0vertrained/Lattice` (commit `5cc7a8d`): four recorded stories
 (blocked aisle, rover to quadruped, two-rover handoff, core restart), each told in chapters
 drawn from its recording, with light and dark themes and an optional 3D replay. It requires
 JavaScript and makes no robot API calls; the case study in `work/lattice/` works without it.
 `theme.js` and `favicon.svg` sit beside its `index.html` because the tour's
 Content-Security-Policy allows only same-origin scripts, so the theme can't be set inline.
-Rebuild it from the Lattice checkout with:
+Rebuild it from the Lattice checkout, after `npm ci` in `apps/control-center`, with:
 
 ```bash
 LATTICE_HOSTED_ORIGIN=https://lattice-robotics.netlify.app node scripts/export-portfolio-demo.mjs /path/to/this/portfolio
