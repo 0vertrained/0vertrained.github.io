@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>0VERTRAINED: a training app for athletes, by Rami</title>
-  <meta name="description" content="0VERTRAINED is a private training ledger for people who lift and race, on the web, the iPhone and Apple Watch: strength, cardio, food and recovery, and one answer each morning to how hard today should be. Designed and built alone, with 2,787 automated tests and row-level security on all 27 tables.">
+  <meta name="description" content="0VERTRAINED is a private training ledger for people who lift and race, on the web, the iPhone and Apple Watch: strength, cardio, food and recovery, and one answer each morning to how hard today should be. Designed and built alone, with 3,540 automated tests and row-level security on all 28 tables.">
   <meta name="theme-color" content="#edefea" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d131a" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
@@ -56,7 +56,7 @@
           <li><figure><img src="../../assets/img/overtrained/race-the-climb.webp" width="540" height="1169" loading="lazy" decoding="async" alt="Race the Climb with its sample course, Switchback Ridge: an elevation profile 0.79 kilometers long with 60 meters of ascent and three landmarks, raced against a target pacer at 6:00 per kilometer."><figcaption>Race the Climb rehearses a course’s climb indoors, against a pacer or a ghost of an earlier run.</figcaption></figure></li>
           <li><figure><img src="../../assets/img/overtrained/fuel.webp" width="540" height="1169" loading="lazy" decoding="async" alt="Fuel: protein first, with 78 grams and 1,530 calories still to go today, and the meal that closes the gap best, a chicken and rice bowl."><figcaption>Fuel shows what’s still needed today and the next meal that closes it.</figcaption></figure></li>
         </ul>
-        <p class="note">Captured from the current version’s demo build, with seeded, made-up data.</p>
+        <p class="note">Captured from the demo build of December 1, 2026, with seeded, made-up data.</p>
       </div>
 
       <div class="project__body">
@@ -68,14 +68,14 @@
           <ul class="actions">
             <li><a class="button button--primary" href="https://0vertrained.netlify.app/#/demo">See the demo</a></li>
             <li><a class="button" href="https://0vertrained.netlify.app/"><span>Visit <span translate="no">0VERTRAINED</span></span></a></li>
-            <li><a class="button" href="https://github.com/0vertrained/0vertrained.exe/tree/ios">Read the code</a></li>
+            <li><a class="button" href="https://github.com/0vertrained/0vertrained.exe">Read the code</a></li>
           </ul>
         </div>
         <dl class="facts">
           <div><dt>Built with</dt><dd>React, Vite, Supabase (Postgres with row-level security), Netlify Functions and Web Push; Capacitor and Swift for the iPhone app, SwiftUI for the watch</dd></div>
           <div><dt>Wearables</dt><dd>Oura, Whoop and Strava over OAuth, Apple Health, and heart-rate monitors over Bluetooth</dd></div>
           <div><dt>Models</dt><dd>A coach on Ollama Cloud, routed between fast, main and deep models</dd></div>
-          <div><dt>Status</dt><dd>In beta on the web, with a cap on sign-ups; the iPhone and watch apps are in a private beta. The screens are from the current version, on the ios branch.</dd></div>
+          <div><dt>Status</dt><dd>In beta on the web, with a cap on sign-ups; the iPhone and watch apps are in a private beta. The screens are from the version of December 1, 2026.</dd></div>
         </dl>
       </div>
 
@@ -97,14 +97,14 @@
             <tr><th scope="col">What was measured</th><th scope="col">Result</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Automated tests, all passing</th><td>2,787 in 284 files</td></tr>
-            <tr><th scope="row">Lint errors</th><td>0, with 25 warnings</td></tr>
+            <tr><th scope="row">Automated tests, all passing</th><td>3,540 in 324 files</td></tr>
+            <tr><th scope="row">Lint errors</th><td>0, with 17 warnings</td></tr>
             <tr><th scope="row">Secrets found by the release gate’s scan of the built app</th><td>0</td></tr>
-            <tr><th scope="row">Database tables with row-level security</th><td>27 of 27</td></tr>
+            <tr><th scope="row">Database tables with row-level security</th><td>28 of 28</td></tr>
             <tr><th scope="row">Coach routing and safety cases, run offline</th><td>10 of 10</td></tr>
           </tbody>
         </table>
-        <p class="note">Measured on the ios branch, version 20.0.0, on December 1, 2026. Its Swift tests for the iPhone and watch need a Mac, so they aren’t counted here.</p>
+        <p class="note">Measured on the main branch, version 20.0.0, as of December 7, 2026. Its Swift tests for the iPhone and watch run as separate suites, so they aren’t counted here.</p>
       </section>
 
       <section class="lesson" aria-labelledby="overtrained-lesson">
