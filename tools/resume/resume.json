@@ -67,8 +67,8 @@
         "url": "https://caduceusdemo.netlify.app"
       },
       "bullets": [
-        "Prior-authorization agent for a simulated health system: reads the faxed referral, checks the record against the insurer's policy text, asks the clinician only for what's missing and drafts the request for specialist approval.",
-        "Keeps patient data inside the clinic: a local model de-identifies text before it reaches the drafting model; 181 identifiers planted across the test suite, none reached the outside model. 390+ tests, hash-chained audit log."
+        "Prior-authorization agent for a simulated health system: reads the faxed referral, checks the record against the insurer's policy, asks the clinician only for what's missing and drafts the request for specialist approval.",
+        "Keeps patient data inside the clinic: text is de-identified before it reaches the drafting model; 181 identifiers planted across the test suite, none reached the outside model. 390+ tests, hash-chained audit log."
       ]
     },
     {
@@ -92,7 +92,7 @@
       },
       "bullets": [
         "Training ledger for athletes who lift and race, built alone: per-metric arbitration between Oura and Whoop, a daily readiness verdict from a week of HRV against a four-week baseline, and a server-routed LLM coach.",
-        "In beta, with iPhone and Apple Watch apps; 2,787 automated tests, row-level security on every table."
+        "In beta, with iPhone and Apple Watch apps; 3,540 automated tests, row-level security on every table."
       ]
     }
   ],
