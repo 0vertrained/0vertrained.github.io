@@ -63,8 +63,29 @@ from the page's own renders, so their geometry is the page's geometry.
 5. **Checks.** `node render.cjs out desk 06:40,12:30,17:05 2026-11-08` renders the finished hero at given
    times, and the `og` size makes the social image.
 
-The frames were lit for November. A set for another season is the same steps again with that season's
-colours asked of the model; `land.js` could then choose a set by the date.
+The frames were first lit for November, with light snow on the summits. A set for another season is the same
+steps again with that season's colours asked of the model; `land.js` could then choose a set by the date.
+
+### Snow on the range
+
+In December 2026 the set was given a mid-winter snowpack on the high Sangre de Cristos, by editing the November
+strips rather than generating new ones, so the land keeps the geometry it was locked with:
+
+1. **Master.** The afternoon strip was edited (Nano Banana 2.1, 4K, 4:1) to carry deep snow on the far range
+   only, following the terrain, with the forest showing through below the summits, and nothing else changed:
+   the foothills dry, the town and the sky as they were.
+2. **Each hour.** Every other strip was edited from two references, the snowy master and that hour's own
+   strip, asked to put the master's snow on the hour's range in the hour's own light. Sunrise and early morning
+   needed the hour's strip given first and the backlight spelled out, or they came back lit from the front.
+   Fourteen edits and those two again, at 3 credits each.
+3. **Exposure.** The model pulls a dark frame toward the daylight master, so `python3 -I match.py edited
+   originals matched` maps each edited strip's land back onto the tones of the strip it came from, by the
+   10th, 50th and 90th percentiles of each channel, and the snow moves with it. The curve stops at white, or a
+   brightened frame clips its snow to a flat colour.
+4. **Lock.** `node unpack.mjs skyline.json` writes the skyline back out of `assets/js/skyline-data.js`, so
+   `lock.py` runs without the elevation data. The edits moved the ridge more than the first set (0.1° to 0.3° on
+   average, 0.7° at most in midday and golden hour), and the lock takes it all out; the town and the foothills
+   of neighbouring hours line up as closely as before, so the blend between them shows no double edges.
 
 ## Running the renderers
 
