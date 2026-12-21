@@ -1852,3 +1852,28 @@ html {
   font-size: 1rem;
   line-height: 1.45;
 }
+
+/* Switchyard */
+
+/* Its figures are drawn at two widths (tools/charts): a wide one, kept to a width its type reads well at, and a
+   narrow one that takes over where the wide one's type would get too small. Each image carries its own surface. */
+.figure--chart {
+  max-width: 54rem;
+}
+
+.figure--chart img,
+.figure--diagram img {
+  background: var(--surface);
+}
+
+@media (max-width: 47.99rem) {
+  .figure--chart {
+    max-width: 38rem;
+  }
+}
+
+@media (max-width: 59.99rem) {
+  .figure--diagram {
+    max-width: 38rem;
+  }
+}

@@ -11,13 +11,13 @@ page that has the part.
 
 - `index.html` is the front page: the view east, an introduction, each project in brief (its product, three
   things that were measured, and the ways in), experience and contact.
-- `work/caduceus/`, `work/ensemble/`, `work/overtrained/` and `work/lattice/` are the case studies. They are
+- `work/caduceus/`, `work/ensemble/`, `work/switchyard/`, `work/overtrained/` and `work/lattice/` are the case studies. They are
   written by hand like the front page and share its stylesheet and scripts, so a project's name, the line
   under it and any number shown in both places are changed in both.
 - `404.html` is what GitHub Pages serves for an address with nothing at it. Its links are written from the
   root so they work at any depth.
 - `assets/img/share/` holds the picture each case study's link unfolds into when it is shared. Serve the
-  site, then `node tools/share/build.cjs` draws the four again from the site's own fonts and screenshots.
+  site, then `node tools/share/build.cjs` draws the five again from the site's own fonts and screenshots.
 
 ## The parts that move
 
@@ -150,3 +150,20 @@ node packages/cli/dist/main.js results --runs /path/to/live-runs/runs --out /pat
 The first copy was built that way on 24 November 2026, from the two runs of 10 and 11 November. The workflow
 has written it since: last on 25 November, after the third run. The Ensemble case study links to it from the
 note under its scorecard, which says what that run measured.
+
+## Switchyard figures
+
+The three figures in the Switchyard case study, how its parts fit, what passed against what it cost, and the load
+on GKE, are drawn as SVG by `tools/charts/switchyard.html` from the numbers in `0vertrained/Switchyard`'s docs
+(commit `8d8afb2`): `docs/router.md` for the models, `docs/phase-6-results.md` for the load, and the README's
+architecture diagram. Each set of numbers in the page says where it comes from. Every figure is drawn twice, wide
+and narrow for a phone, in light and dark, and the case study picks one with `<picture>`. Serve the site, then
+
+```bash
+node tools/charts/build.mjs
+```
+
+saves all twelve to `assets/img/switchyard/` as WebP at twice their size. It needs only Chrome, which it runs
+headless (`CHROME_PATH` says where it is). The figures' colours are the site's own, and the ramp for 1, 2 and 4
+replicas was checked to read as one hue in order, its faintest step clearing 2:1 against the surface in both
+schemes.

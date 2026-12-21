@@ -1,0 +1,491 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex">
+  <title>Switchyard figures</title>
+  <!-- The figures of the Switchyard case study, drawn as SVG from the numbers in the Switchyard repository's
+       docs (each set of numbers says where it comes from). build.mjs opens this page once per figure, layout
+       and colour scheme, and saves what it draws as WebP. To see one, serve the site and open
+       tools/charts/switchyard.html?figure=models|capacity|architecture&layout=wide|narrow&theme=light|dark -->
+  <style>
+    @font-face {
+      font-family: "Archivo";
+      src: url("../../assets/fonts/archivo.woff2") format("woff2");
+      font-weight: 100 900;
+      font-stretch: 62% 125%;
+    }
+
+    html,
+    body {
+      margin: 0;
+    }
+
+    body {
+      display: inline-block;
+    }
+
+    svg {
+      display: block;
+    }
+
+    #out {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <pre id="out"></pre>
+  <script>
+    const query = new URLSearchParams(location.search);
+    const FIGURE = query.get("figure") || "models";
+    const NARROW = query.get("layout") === "narrow";
+    const DARK = query.get("theme") === "dark";
+    const SCALE = Number(query.get("scale") || 2);
+    const QUALITY = Number(query.get("quality") || 0.9);
+
+    // The site's own colours (assets/css/site.css). The replica ramp is one hue, light to dark, and its
+    // faintest step clears 2:1 against the surface in either scheme.
+    const C = DARK
+      ? {
+          surface: "#131b24", panel: "#18222d", ink: "#e6eae4", soft: "#a6afb7",
+          rule: "rgba(230,234,228,0.13)", strong: "rgba(230,234,228,0.32)", tint: "rgba(230,234,228,0.03)",
+          accent: "#5ec5bc", wash: "rgba(94,197,188,0.12)", context: "#8d969e",
+          ramp: ["#2d7a74", "#46a199", "#6fd3c9"],
+        }
+      : {
+          surface: "#f7f8f5", panel: "#ffffff", ink: "#17212b", soft: "#4a5560",
+          rule: "rgba(23,33,43,0.12)", strong: "rgba(23,33,43,0.3)", tint: "rgba(23,33,43,0.025)",
+          accent: "#0a6b67", wash: "rgba(10,107,103,0.08)", context: "#75808a",
+          ramp: ["#7db5b0", "#3f8f89", "#0a5f5b"],
+        };
+
+    // Type sizes in the figure's own pixels. A wide figure is shown about 860 px wide, a narrow one about 360.
+    const T = NARROW
+      ? { title: 30, sub: 21, axis: 21, tick: 21, label: 23, small: 20, box: 23, boxsub: 20 }
+      : { title: 25, sub: 16.5, axis: 16, tick: 16, label: 17.5, small: 15.5, box: 17, boxsub: 15 };
+
+    const CSS = `
+      text { font-family: Archivo, sans-serif; fill: ${C.ink}; font-kerning: normal; }
+      .title { font-size: ${T.title}px; font-weight: 750; font-stretch: 112%; }
+      .sub { font-size: ${T.sub}px; font-weight: 450; fill: ${C.soft}; }
+      .axis { font-size: ${T.axis}px; font-weight: 600; fill: ${C.soft}; }
+      .tick { font-size: ${T.tick}px; font-weight: 450; fill: ${C.soft}; font-variant-numeric: tabular-nums; }
+      .label { font-size: ${T.label}px; font-weight: 500; }
+      .small { font-size: ${T.small}px; font-weight: 450; fill: ${C.soft}; }
+      .box { font-size: ${T.box}px; font-weight: 650; }
+      .boxsub { font-size: ${T.boxsub}px; font-weight: 450; fill: ${C.soft}; }
+      .strong { font-weight: 680; fill: ${C.ink}; }
+      .soft { font-weight: 450; fill: ${C.soft}; }
+      .grid { stroke: ${C.rule}; stroke-width: 1; }
+      .baseline { stroke: ${C.strong}; stroke-width: 1; }
+      .reference { stroke: ${C.soft}; stroke-width: 1.5; stroke-dasharray: 6 4; fill: none; }
+    `;
+
+    const NS = "http://www.w3.org/2000/svg";
+    function el(name, attrs = {}, parent) {
+      const node = document.createElementNS(NS, name);
+      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+      if (parent) parent.append(node);
+      return node;
+    }
+
+    // Text in lines. `lines` is one line or a list of them; a line is a string, a [string, class] pair, or a
+    // list of pairs set side by side.
+    function text(parent, x, y, lines, cls, { anchor = "start", lead = 1.3 } = {}) {
+      const node = el("text", { x, y, class: cls, "text-anchor": anchor }, parent);
+      [].concat(typeof lines === "string" ? [lines] : lines).forEach((line, i) => {
+        const runs = typeof line === "string" ? [[line, null]] : typeof line[0] === "string" ? [line] : line;
+        runs.forEach(([words, own], j) => {
+          const span = el("tspan", j ? {} : { x, dy: i ? T[cls] * lead : 0 }, node);
+          if (own) span.setAttribute("class", own);
+          span.textContent = words;
+        });
+      });
+      return node;
+    }
+    // One line made of runs: runs(["Gateway ", "strong"], ["FastAPI", "soft"]).
+    const runs = (...parts) => [parts];
+
+    function figure(width, height) {
+      const svg = el("svg", { xmlns: NS, width, height, viewBox: `0 0 ${width} ${height}` });
+      el("style", {}, svg).textContent = CSS;
+      el("rect", { width, height, fill: C.surface }, svg);
+      document.body.prepend(svg);
+      return svg;
+    }
+
+    // A dot with a ring of the surface around it, so it reads where it crosses a line.
+    function dot(parent, x, y, fill, r = 6) {
+      el("circle", { cx: x, cy: y, r: r + 2, fill: C.surface }, parent);
+      return el("circle", { cx: x, cy: y, r, fill }, parent);
+    }
+
+    // ---------------------------------------------------------------------------------------------------------
+    // Pass rate against cost. Switchyard docs/router.md, "What learning found on Ensemble's traffic" (the same
+    // table is in docs/results.md): the 82 prompts of the suite ensemble-20261220 that every model answered,
+    // both judges grading, and the higher judge settling the disputes nobody graded by hand.
+    const MODELS = [
+      { name: "Claude Haiku 5.5", pass: 94, cost: 0.0037 },
+      { name: "GLM 5.4", pass: 71, cost: 0.055 },
+      { name: "Kimi K2.7 Code", pass: 70, cost: 0.022 },
+      { name: "DeepSeek V4.1 Flash", pass: 65, cost: 0.0061 },
+      { name: "Gemma 4 31B", pass: 43, cost: 0.0018 },
+    ];
+    const BEST_ROUTER = { pass: 100, cost: 0.0041 };
+
+    function models() {
+      const W = NARROW ? 600 : 1000, H = NARROW ? 840 : 620;
+      const svg = figure(W, H);
+      const pad = NARROW ? 28 : 32;
+      text(svg, pad, NARROW ? 52 : 46, NARROW ? ["What passed, and what it cost,", "on Ensemble’s own prompts"] : "What passed, and what it cost, on Ensemble’s own prompts", "title", { lead: 1.2 });
+      text(svg, pad, NARROW ? 136 : 76, NARROW
+        ? ["82 prompts every model answered, graded by", "two judges, with disputes settled by hand", "or by the higher judge"]
+        : "82 prompts every model answered, graded by two judges, with disputes settled by hand or by the higher judge", "sub");
+
+      const plot = NARROW ? { l: 82, r: 572, t: 286, b: 720 } : { l: 92, r: 960, t: 150, b: 536 };
+      const yMin = 30, yMax = 104;
+      const X = (cost) => plot.l + ((Math.log10(cost) + 3) / 2) * (plot.r - plot.l);
+      const Y = (pass) => plot.b - ((pass - yMin) / (yMax - yMin)) * (plot.b - plot.t);
+
+      text(svg, pad, plot.t - (NARROW ? 40 : 34), "Answers that passed", "axis");
+      for (const p of [40, 60, 80, 100]) {
+        el("line", { x1: plot.l, x2: plot.r, y1: Y(p), y2: Y(p), class: "grid" }, svg);
+        text(svg, plot.l - 12, Y(p) + T.tick * 0.35, `${p}%`, "tick", { anchor: "end" });
+      }
+      el("line", { x1: plot.l, x2: plot.r, y1: plot.b, y2: plot.b, class: "baseline" }, svg);
+      for (const [c, label] of [[0.001, "$0.001"], [0.003, "$0.003"], [0.01, "$0.01"], [0.03, "$0.03"], [0.1, "$0.10"]]) {
+        el("line", { x1: X(c), x2: X(c), y1: plot.b, y2: plot.b + 6, class: "baseline" }, svg);
+        const anchor = c === 0.001 ? "start" : c === 0.1 ? "end" : "middle";
+        text(svg, X(c), plot.b + 10 + T.tick, label, "tick", { anchor });
+      }
+      text(svg, plot.r, plot.b + (NARROW ? 78 : 64), "Cost a prompt, on a log scale", "axis", { anchor: "end" });
+
+      // The best router possible: a dashed ring, since no router can know beforehand which prompts a cheaper
+      // model will get right.
+      const rx = X(BEST_ROUTER.cost), ry = Y(BEST_ROUTER.pass);
+      el("circle", { cx: rx, cy: ry, r: 9, fill: C.surface }, svg);
+      el("circle", { cx: rx, cy: ry, r: 6, fill: "none", stroke: C.soft, "stroke-width": 2, "stroke-dasharray": "3 2.3" }, svg);
+      MODELS.forEach((m, i) => dot(svg, X(m.cost), Y(m.pass), i ? C.context : C.accent, i ? 6 : 7));
+
+      // Labels, placed by hand in each layout so that none meets a mark or another label.
+      const [hx, hy] = [X(MODELS[0].cost), Y(MODELS[0].pass)];
+      if (NARROW) {
+        text(svg, rx + 18, ry - 18, [["Best router possible,", "strong"], ["in hindsight: 100%, $0.0041", "soft"]], "label", { lead: 1.2 });
+        text(svg, hx + 20, hy + 8, [["Claude Haiku 5.5", "strong"], "94%, $0.0037"], "label", { lead: 1.2 });
+        text(svg, hx + 20, hy + 8 + T.label * 1.2 + 26, ["the learned policy’s pick", "for every role"], "small", { lead: 1.2 });
+      } else {
+        text(svg, rx + 18, ry - 12, runs(["Best router possible, in hindsight: ", "strong"], ["100% at $0.0041", "soft"]), "label");
+        text(svg, hx + 20, hy + 7, runs(["Claude Haiku 5.5: ", "strong"], ["94% at $0.0037", null]), "label");
+        text(svg, hx + 20, hy + 31, "and the learned policy’s pick for every role", "small");
+      }
+      const others = NARROW
+        ? [
+            [MODELS[1], 572 - X(MODELS[1].cost), -18, "end", "GLM 5.4, 71%"],
+            [MODELS[2], 0, 36, "middle", ["Kimi K2.7 Code", "70%"]],
+            [MODELS[3], -16, 8, "end", ["DeepSeek V4.1", "Flash, 65%"]],
+            [MODELS[4], 18, 8, "start", ["Gemma 4 31B, 43%:", "Ensemble’s default until then"]],
+          ]
+        : [
+            [MODELS[1], 0, -18, "middle", "GLM 5.4, 71%"],
+            [MODELS[2], 0, -18, "middle", "Kimi K2.7 Code, 70%"],
+            [MODELS[3], 16, 6, "start", "DeepSeek V4.1 Flash, 65%"],
+            [MODELS[4], 16, 6, "start", "Gemma 4 31B, 43%: Ensemble’s default until then"],
+          ];
+      for (const [m, dx, dy, anchor, lines] of others) {
+        // A label above its mark sits with its last line there.
+        const rise = dy < 0 && Array.isArray(lines) ? (lines.length - 1) * T.label * 1.2 : 0;
+        text(svg, X(m.cost) + dx, Y(m.pass) + dy - rise, lines, "label", { anchor, lead: 1.2 });
+      }
+      return svg;
+    }
+
+    // ---------------------------------------------------------------------------------------------------------
+    // Capacity. Switchyard docs/phase-6-results.md, "What the gateway sustained" (the drill's reports are in
+    // docs/results/phase-6): the Phase 1 drill against 1, 2 and 4 replicas of half a vCPU on GKE Autopilot,
+    // each request sent to the next replica in turn, with one fake provider answering 503s for 40% of each
+    // run. [asked for, delivered, the gateway's own time at p95 in ms]
+    const RUNS = [
+      { replicas: 1, points: [[50, 50, 1.0], [100, 97, 47.5], [200, 90, 44.2]] },
+      { replicas: 2, points: [[100, 100, 17.1], [200, 146, 25.5], [400, 139, 30.0]] },
+      { replicas: 4, points: [[200, 200, 6.0], [400, 246, 9.2], [800, 246, 9.3]] },
+    ];
+    const CEILING = 246; // all the drill, one Python process, could send
+
+    function capacity() {
+      const W = NARROW ? 600 : 1000, H = NARROW ? 1200 : 624;
+      const svg = figure(W, H);
+      const pad = NARROW ? 28 : 32;
+      text(svg, pad, NARROW ? 52 : 46, NARROW ? ["The gateway on GKE Autopilot,", "at 1, 2 and 4 replicas"] : "The gateway on GKE Autopilot, at 1, 2 and 4 replicas", "title", { lead: 1.2 });
+      text(svg, pad, NARROW ? 136 : 76, NARROW
+        ? ["Half a vCPU each. In every 40-second run one", "provider failed for 16 seconds, and the", "gateway moved its traffic to the other"]
+        : "Half a vCPU each. In every 40-second run one provider failed for 16 seconds, and the gateway moved its traffic to the other", "sub");
+
+      const panels = NARROW
+        ? [{ l: 84, r: 540, t: 310, b: 640 }, { l: 84, r: 540, t: 820, b: 1080 }]
+        : [{ l: 84, r: 444, t: 164, b: 520 }, { l: 592, r: 924, t: 164, b: 520 }];
+      const Xof = (p) => (rps) => p.l + (Math.log2(rps / 50) / 4) * (p.r - p.l);
+
+      const draw = (p, title, yMax, ticks, value, refs, ends) => {
+        const X = Xof(p);
+        const Y = (v) => p.b - (v / yMax) * (p.b - p.t);
+        text(svg, NARROW ? pad : p.l - 52, p.t - (NARROW ? 40 : 34), title, "axis");
+        for (const v of ticks) {
+          el("line", { x1: p.l, x2: p.r, y1: Y(v), y2: Y(v), class: v ? "grid" : "baseline" }, svg);
+          text(svg, p.l - 12, Y(v) + T.tick * 0.35, `${v}`, "tick", { anchor: "end" });
+        }
+        for (const rps of [50, 100, 200, 400, 800]) {
+          el("line", { x1: X(rps), x2: X(rps), y1: p.b, y2: p.b + 6, class: "baseline" }, svg);
+          text(svg, X(rps), p.b + 10 + T.tick, String(rps), "tick", { anchor: "middle" });
+        }
+        refs(X, Y);
+        RUNS.forEach((r, i) => {
+          const points = r.points.map(([asked, ...rest]) => `${X(asked)},${Y(value(rest))}`).join(" ");
+          el("polyline", { points, fill: "none", stroke: C.ramp[i], "stroke-width": 2.5, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+        });
+        RUNS.forEach((r, i) => r.points.forEach(([asked, ...rest]) => dot(svg, X(asked), Y(value(rest)), C.ramp[i], 5)));
+        RUNS.forEach((r, i) => {
+          const [asked, ...rest] = r.points.at(-1);
+          const [dx, dy, anchor] = ends[i];
+          text(svg, X(asked) + dx, Y(value(rest)) + dy, r.replicas === 1 ? "1 replica" : `${r.replicas} replicas`, "label", { anchor });
+        });
+        return { X, Y };
+      };
+
+      // Requests a second delivered: with room, as many as were asked for.
+      const a = draw(panels[0], "Requests a second delivered", 300, [0, 100, 200, 300], ([delivered]) => delivered, (X, Y) => {
+        // Delivered as asked. On a log scale of what was asked for, that line is a curve.
+        const asked = Array.from({ length: 41 }, (_, i) => 50 * 2 ** ((i / 40) * Math.log2(196 / 50)));
+        el("polyline", { points: asked.map((r) => `${X(r)},${Y(r)}`).join(" "), class: "reference" }, svg);
+        text(svg, X(180) - 10, Y(180) + 5, "as asked", "small", { anchor: "end" });
+        el("line", { x1: X(50), x2: X(800), y1: Y(CEILING), y2: Y(CEILING), class: "reference" }, svg);
+        text(svg, X(50), Y(CEILING) - 10, NARROW ? "The load generator’s limit, 246" : "The load generator’s own limit, 246", "small");
+      }, NARROW
+        ? [[14, 8, "start"], [0, 36, "middle"], [0, 34, "end"]]
+        : [[12, 6, "start"], [0, 32, "middle"], [0, 30, "end"]]);
+      // The one run with an error: a 504 in 5,822 requests.
+      text(svg, a.X(200) + 10, a.Y(146) - 14, "one 504", "small");
+
+      draw(panels[1], "The gateway’s own time at p95, in ms", 60, [0, 20, 40, 60], ([, overhead]) => overhead, (X, Y) => {
+        el("line", { x1: X(50), x2: X(800), y1: Y(50), y2: Y(50), class: "reference" }, svg);
+        text(svg, X(800), Y(50) - 10, "Objective, 50 ms", "small", { anchor: "end" });
+      }, NARROW
+        ? [[14, 28, "start"], [14, 8, "start"], [0, -16, "end"]]
+        : [[12, 24, "start"], [12, 6, "start"], [0, -14, "end"]]);
+
+      if (NARROW) {
+        for (const p of panels) text(svg, p.r, p.b + 76, "Requests a second asked for", "axis", { anchor: "end" });
+      } else {
+        text(svg, panels[1].r, panels[1].b + 66, "Requests a second asked for, in both", "axis", { anchor: "end" });
+      }
+      return svg;
+    }
+
+    // ---------------------------------------------------------------------------------------------------------
+    // How it fits together, redrawn from the architecture diagram in Switchyard's README.
+
+    // A path of straight segments (M, H, V and L only), with a head on its last one.
+    function arrow(parent, d, { color = C.ink, dashed = false, head = true } = {}) {
+      const path = el("path", { d, fill: "none", stroke: color, "stroke-width": 1.6, "stroke-linejoin": "round" }, parent);
+      if (dashed) path.setAttribute("stroke-dasharray", "6 4");
+      if (!head) return path;
+      const nums = d.match(/-?[\d.]+/g).map(Number);
+      let x = 0, y = 0, px = 0, py = 0, k = 0;
+      for (const cmd of d.match(/[MLHV]/g)) {
+        [px, py] = [x, y];
+        if (cmd === "M" || cmd === "L") { x = nums[k++]; y = nums[k++]; }
+        else if (cmd === "H") x = nums[k++];
+        else y = nums[k++];
+      }
+      const angle = Math.atan2(y - py, x - px), size = 9;
+      const side = (turn) => [x - size * Math.cos(angle + turn), y - size * Math.sin(angle + turn)];
+      el("path", { d: `M${side(-0.42)}L${x},${y}L${side(0.42)}Z`, fill: color, stroke: color, "stroke-linejoin": "round" }, parent);
+      return path;
+    }
+
+    // A box with a name and a line or two under it, centred.
+    function box(parent, x, y, w, h, [title, ...notes]) {
+      el("rect", { x, y, width: w, height: h, rx: 6, fill: C.panel, stroke: C.strong, "stroke-width": 1.25 }, parent);
+      const lead = 1.25;
+      const block = T.box + notes.length * T.boxsub * lead;
+      const top = y + (h - block) / 2 + T.box * 0.78;
+      text(parent, x + w / 2, top, title, "box", { anchor: "middle" });
+      notes.forEach((note, i) => text(parent, x + w / 2, top + T.box * 0.3 + T.boxsub * lead * (i + 0.9), note, "boxsub", { anchor: "middle" }));
+    }
+
+    // A box with its name and a note on one line, for the phone's stacks.
+    function bar(parent, x, y, w, h, title, note) {
+      el("rect", { x, y, width: w, height: h, rx: 6, fill: C.panel, stroke: C.strong, "stroke-width": 1.25 }, parent);
+      text(parent, x + 20, y + h / 2 + T.boxsub * 0.36, runs([`${title}  `, "strong"], [note, "soft"]), "boxsub");
+    }
+
+    function group(parent, x, y, w, h, fill, stroke) {
+      el("rect", { x, y, width: w, height: h, rx: 10, fill, stroke, "stroke-width": 1.5 }, parent);
+    }
+
+    function architecture() {
+      return NARROW ? architectureNarrow() : architectureWide();
+    }
+
+    function architectureWide() {
+      const svg = figure(1200, 760);
+      const soft = C.soft;
+      // Columns shared by the gateway's steps and what sits below them.
+      const col = [275, 445, 615, 785], cw = 150;
+      const mid = col.map((x) => x + cw / 2);
+
+      // The gateway, and the path of a request through it.
+      group(svg, 255, 40, 700, 220, C.wash, C.accent);
+      text(svg, 275, 76, runs(["Gateway  ", "strong"], ["FastAPI, one process per replica", "soft"]), "box");
+      [
+        ["Key check", "cached,", "fails closed"],
+        ["Rate limit", "and the key’s", "daily budget"],
+        ["Route", "with a policy in", "shadow or canary"],
+        ["Retries", "fallback,", "circuit breakers"],
+      ].forEach((step, i) => box(svg, col[i], 104, cw, 120, step));
+      for (let i = 0; i < 3; i++) arrow(svg, `M${col[i] + cw + 2},164H${col[i + 1] - 3}`);
+
+      box(svg, 32, 108, 172, 112, ["Client apps", "any OpenAI SDK,", "Ensemble’s agents"]);
+      arrow(svg, `M206,164H${col[0] - 3}`);
+      text(svg, 32, 248, ["tagged by task", "and session"], "small", { lead: 1.25 });
+
+      box(svg, 1010, 70, 160, 70, ["Anthropic", "Claude"]);
+      box(svg, 1010, 170, 160, 96, ["Ollama Cloud", "and any OpenAI-", "compatible API"]);
+      arrow(svg, `M${col[3] + cw + 2},164H985V105H1007`);
+      arrow(svg, `M985,164V218H1007`);
+
+      // What the gateway keeps, and what watches it.
+      const row2 = 320, h2 = 100;
+      box(svg, col[0], row2, cw, h2, ["PostgreSQL", "keys, ledger, audit,", "opt-in samples"]);
+      arrow(svg, `M${mid[0]},262V${row2 - 3}`, { color: soft });
+      text(svg, mid[0] + 8, 296, "every 1 s", "small");
+      box(svg, col[3], row2, cw, h2, ["Parquet", "request logs,", "by date and hour"]);
+      arrow(svg, `M${mid[3]},262V${row2 - 3}`, { color: soft });
+      text(svg, mid[3] + 8, 296, "every 60 s", "small");
+      box(svg, 1010, 310, 160, 96, ["Prometheus", "objectives and", "burn-rate alerts"]);
+      arrow(svg, `M1008,358H992V240H${955 + 3}`, { color: soft });
+      text(svg, 1010, 432, "scrapes /metrics", "small");
+
+      // The eval engine, and what it feeds.
+      const row3 = 520, h3 = 108;
+      group(svg, 255, 490, 530, 190, C.tint, C.strong);
+      text(svg, 275, 660, runs(["Eval engine  ", "strong"], ["on Temporal", "soft"]), "box");
+      box(svg, col[0], row3, cw, h3, ["Samples", "of real calls,", "redacted, 30 days"]);
+      box(svg, col[1], row3, cw, h3, ["Candidates", "answer the same", "prompts"]);
+      box(svg, col[2], row3, cw, h3, ["Two judges", "and a person", "where they differ"]);
+      arrow(svg, `M${col[0] + cw + 2},${row3 + h3 / 2}H${col[1] - 3}`, { color: soft });
+      arrow(svg, `M${col[1] + cw + 2},${row3 + h3 / 2}H${col[2] - 3}`, { color: soft });
+      arrow(svg, `M${mid[0]},${row2 + h2 + 2}V${row3 - 3}`, { color: soft });
+      // The candidates' calls go through the gateway like anyone's.
+      arrow(svg, `M${mid[1]},${row3 - 2}V${260 + 3}`);
+      text(svg, mid[1] + 8, 370, ["through the", "gateway"], "small", { lead: 1.25 });
+
+      box(svg, col[2], row2, cw, h2, ["Learned policy", "scored offline,", "back to Route"]);
+      arrow(svg, `M${mid[2]},${row3 - 2}V${row2 + h2 + 3}`, { color: soft });
+      arrow(svg, `M${mid[2]},${row2 - 2}V${224 + 3}`, { color: soft });
+
+      box(svg, 815, row3, 140, h3, ["Warehouse", "dbt on DuckDB", "or BigQuery"]);
+      arrow(svg, `M885,${row2 + h2 + 2}V${row3 - 3}`, { color: soft });
+      arrow(svg, `M${col[2] + cw + 2},${row3 + h3 / 2}H${815 - 3}`, { color: soft });
+      arrow(svg, `M885,${row3 + h3 + 2}V712H232V370H${col[0] - 3}`, { color: soft, dashed: true });
+      text(svg, 560, 740, "reconciled against the ledger, to the request and the cent", "small", { anchor: "middle" });
+
+      // What the lines mean.
+      const ky = 560;
+      arrow(svg, `M1010,${ky}H1052`);
+      text(svg, 1064, ky + 5, "requests", "small");
+      arrow(svg, `M1010,${ky + 32}H1052`, { color: soft });
+      text(svg, 1064, ky + 37, "data", "small");
+      arrow(svg, `M1010,${ky + 64}H1052`, { color: soft, dashed: true, head: false });
+      text(svg, 1064, ky + 69, "a check", "small");
+      return svg;
+    }
+
+    // On a phone the same system reads from the top down, in three stacks: a request's path, what the gateway
+    // keeps, and what is learned from it.
+    function architectureNarrow() {
+      const svg = figure(600, 1636);
+      const soft = C.soft;
+      const x0 = 40, w = 520, half = 250, cx = 300;
+      const heading = (y, words) => text(svg, 28, y, words, "axis");
+
+      heading(44, "Every request");
+      box(svg, x0, 64, w, 96, ["Client apps", "any OpenAI SDK, Ensemble’s agents,", "tagged by task and session"]);
+      arrow(svg, `M${cx},162V${204}`);
+      group(svg, 20, 206, 560, 470, C.wash, C.accent);
+      text(svg, 40, 246, runs(["Gateway  ", "strong"], ["FastAPI, one process per replica", "soft"]), "box");
+      [
+        ["Key check", "cached, fails closed"],
+        ["Rate limit", "and the key’s daily budget"],
+        ["Route", "a policy in shadow or canary"],
+        ["Retries", "fallback, circuit breakers"],
+      ].forEach(([title, note], i) => {
+        const y = 272 + i * 98;
+        bar(svg, x0, y, w, 72, title, note);
+        if (i < 3) arrow(svg, `M${cx},${y + 74}V${y + 98 - 3}`);
+      });
+      arrow(svg, `M${cx},${272 + 3 * 98 + 74}V700H${x0 + half / 2}V733`);
+      arrow(svg, `M${cx},700H${x0 + w - half / 2}V733`);
+      box(svg, x0, 736, half, 84, ["Anthropic", "Claude"]);
+      box(svg, x0 + w - half, 736, half, 84, ["Ollama Cloud", "any OpenAI-compatible"]);
+
+      heading(878, "What it keeps");
+      box(svg, x0, 898, half, 110, ["PostgreSQL", "keys, ledger, audit,", "opt-in samples"]);
+      box(svg, x0 + w - half, 898, half, 110, ["Parquet", "request logs, every", "60 s, by the hour"]);
+      box(svg, x0, 1026, w, 84, ["Prometheus", "objectives and burn-rate alerts"]);
+
+      heading(1168, "What it learns");
+      group(svg, 20, 1186, 560, 282, C.tint, C.strong);
+      text(svg, 40, 1226, runs(["Eval engine  ", "strong"], ["on Temporal", "soft"]), "box");
+      [
+        ["Samples", "of real calls, from PostgreSQL"],
+        ["Candidates", "answer, through the gateway"],
+        ["Two judges", "and a person where they differ"],
+      ].forEach(([title, note], i) => {
+        const y = 1250 + i * 74;
+        bar(svg, x0, y, w, 52, title, note);
+        if (i < 2) arrow(svg, `M${cx},${y + 54}V${y + 74 - 3}`, { color: soft });
+      });
+      arrow(svg, `M${cx},${1250 + 2 * 74 + 54}V1488H${x0 + half / 2}V1505`, { color: soft });
+      arrow(svg, `M${cx},1488H${x0 + w - half / 2}V1505`, { color: soft });
+      box(svg, x0, 1508, half, 100, ["Learned policy", "scored offline,", "back to Route"]);
+      box(svg, x0 + w - half, 1508, half, 100, ["Warehouse", "dbt, reconciled", "with the ledger"]);
+      return svg;
+    }
+
+    // ---------------------------------------------------------------------------------------------------------
+    const draw = { models, capacity, architecture }[FIGURE];
+
+    // With ?export, the drawing becomes a WebP at SCALE times its size, with the font inside it, written into
+    // the page for build.mjs to read.
+    async function exportWebp(svg) {
+      const bytes = new Uint8Array(await fetch("../../assets/fonts/archivo.woff2").then((r) => r.arrayBuffer()));
+      let binary = "";
+      for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+      const face = `@font-face { font-family: "Archivo"; src: url(data:font/woff2;base64,${btoa(binary)}) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }`;
+      const copy = svg.cloneNode(true);
+      copy.querySelector("style").textContent = face + copy.querySelector("style").textContent;
+      const image = new Image();
+      image.src = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(new XMLSerializer().serializeToString(copy))}`;
+      await image.decode();
+      const canvas = document.createElement("canvas");
+      canvas.width = svg.width.baseVal.value * SCALE;
+      canvas.height = svg.height.baseVal.value * SCALE;
+      const context = canvas.getContext("2d");
+      // The font inside an SVG image loads when the image is first drawn, so it is drawn twice.
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      await new Promise((resolve) => setTimeout(resolve, 500));
+      context.clearRect(0, 0, canvas.width, canvas.height);
+      context.drawImage(image, 0, 0, canvas.width, canvas.height);
+      document.getElementById("out").textContent = canvas.toDataURL("image/webp", QUALITY);
+    }
+
+    document.fonts.load("600 16px Archivo").then(() => {
+      const svg = draw();
+      if (query.has("export")) {
+        exportWebp(svg).catch((error) => { document.getElementById("out").textContent = `error: ${error.message}`; });
+      }
+    });
+  </script>
+</body>
+</html>

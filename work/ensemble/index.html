@@ -33,6 +33,7 @@
       <li><a class="sitebar__home" href="../../">Rami</a></li>
       <li><a href="../caduceus/" translate="no">Caduceus</a></li>
       <li><a href="../ensemble/" translate="no" aria-current="page">Ensemble</a></li>
+      <li><a href="../switchyard/" translate="no">Switchyard</a></li>
       <li><a href="../overtrained/" translate="no">0VERTRAINED</a></li>
       <li><a href="../lattice/" translate="no">Lattice</a></li>
       <li><a href="../../#experience">Experience</a></li>
@@ -62,6 +63,7 @@
             <p>Ensemble takes a request for a change to a codebase and hands it to a team of agents: a product owner, an architect, a designer, a tech lead, two developers, a reviewer, a QA engineer, a security reviewer and a release engineer, each a model with one job. What comes back is a tested, reviewed change, ready to open as a draft pull request. The agents don’t decide how the work goes. The process is a pipeline written in code, and they fill in its stages: every handoff is a typed document checked before anything builds on it, no change lands until it has passed review, the tests are run by the harness and never reported by a model, and nothing is written until a person approves the plan.</p>
             <p>I wrote the orchestrator myself and used no agent framework, because the questions I care about are decided there: what an agent may do, who checks whose work, what happens when a model is confidently wrong, and what a run may spend. A run is an append-only log, and every screen is worked out from the events so far. That is why a finished run plays back like a recording, and why a run that was stopped, or was going when the app closed, picks up where its log ends.</p>
             <p>It’s in progress. Since the runs on this page were recorded, it has learned to read a project in a dozen languages and map its code before the team begins, to give a small job to one developer and a reviewer, to try each change at a desk before a reviewer reads it, and to open a finished run as a draft pull request on a fork. Those parts are built and tested with scripted replies and stand-ins, and wait for their first run with a real model and against GitHub itself.</p>
+            <p>Since December its model calls have gone through <a href="../switchyard/">Switchyard</a>, a gateway I built with Ensemble as its first workload, which records what each role and run spends. Graded there on 142 of Ensemble’s own calls, the model it used by default passed 43–45% of its answers and Claude Haiku 5.5 91–94%, so Ensemble’s route now tries Haiku first.</p>
           </div>
           <ul class="actions">
             <li><a class="button button--primary" href="../../ensemble/">Replay five recorded runs</a></li>
@@ -173,12 +175,12 @@
     </article>
 
     <nav class="onward" aria-label="More work">
-      <a class="onward__next" href="../overtrained/">
+      <a class="onward__next" href="../switchyard/">
         <span class="onward__label">Next</span>
-        <span class="onward__name" translate="no">0VERTRAINED</span>
-        <span class="onward__what">A training app for people who lift and race, designed and built alone</span>
+        <span class="onward__name" translate="no">Switchyard</span>
+        <span class="onward__what">An LLM gateway that records what every call costs and tests which model the work needs</span>
       </a>
-      <a class="onward__all" href="../../#work">All four pieces of work</a>
+      <a class="onward__all" href="../../#work">All five pieces of work</a>
     </nav>
   </main>
 

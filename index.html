@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Rami, full-stack and AI engineer</title>
-  <meta name="description" content="Rami builds AI products end to end: an AI agent for insurance approvals that keeps patient data inside the clinic, a team of AI agents that can’t grade its own work, a training app for people who lift and race, and software that keeps a robot’s mission going when the plan breaks.">
+  <meta name="description" content="Rami builds AI products end to end: an AI agent for insurance approvals that keeps patient data inside the clinic, a team of AI agents that can’t grade its own work, an LLM gateway that grades models on real traffic, a training app for people who lift and race, and software that keeps a robot’s mission going when the plan breaks.">
   <meta name="theme-color" content="#edefea" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0d131a" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
@@ -91,6 +91,7 @@
       <li><a class="sitebar__home" href="#top">Rami</a></li>
       <li><a href="#caduceus" translate="no">Caduceus</a></li>
       <li><a href="#ensemble" translate="no">Ensemble</a></li>
+      <li><a href="#switchyard" translate="no">Switchyard</a></li>
       <li><a href="#overtrained" translate="no">0VERTRAINED</a></li>
       <li><a href="#lattice" translate="no">Lattice</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -117,7 +118,7 @@
 
     <section class="work" id="work" aria-labelledby="work-title">
       <h2 class="work__title" id="work-title">Work</h2>
-      <p>Four things I’ve built. Each has a case study covering what it does, how I tested it, and one thing that went wrong.</p>
+      <p>Five things I’ve built. Each has a case study covering what it does, how I tested it, and one thing that went wrong.</p>
 
       <article class="piece" id="caduceus" aria-labelledby="caduceus-title">
         <header class="piece__head">
@@ -178,6 +179,39 @@
           <li><a class="button button--primary" href="work/ensemble/" aria-label="Read the case study of Ensemble">Read the case study</a></li>
           <li><a class="button" href="ensemble/">Replay five recorded runs</a></li>
           <li><a class="button" href="https://github.com/0vertrained/Ensemble" aria-label="Read the code of Ensemble">Read the code</a></li>
+        </ul>
+      </article>
+
+      <article class="piece" id="switchyard" aria-labelledby="switchyard-title">
+        <header class="piece__head">
+          <h3 class="piece__title" id="switchyard-title" translate="no"><a href="work/switchyard/">Switchyard</a></h3>
+          <p class="piece__kind">An LLM gateway that records what every call costs and tests which model the work needs</p>
+        </header>
+        <figure class="walkthrough figure--chart piece__media">
+          <picture>
+            <source media="(max-width: 47.99rem) and (prefers-color-scheme: dark)" srcset="assets/img/switchyard/models-narrow-dark.webp" width="600" height="840">
+            <source media="(max-width: 47.99rem)" srcset="assets/img/switchyard/models-narrow.webp" width="600" height="840">
+            <source media="(prefers-color-scheme: dark)" srcset="assets/img/switchyard/models-dark.webp" width="1000" height="620">
+            <img src="assets/img/switchyard/models.webp" width="1000" height="620" loading="lazy" decoding="async" alt="A chart of answers that passed against cost a prompt, on a log scale, for 82 of Ensemble’s prompts. Claude Haiku 5.5 passed 94% at $0.0037 a prompt, and was the learned policy’s pick for every role. GLM 5.4 passed 71% at $0.055, Kimi K2.7 Code 70% at $0.022, DeepSeek V4.1 Flash 65% at $0.0061, and Gemma 4 31B, Ensemble’s default until then, 43% at $0.0018. The best router possible, in hindsight, would pass 100% at $0.0041.">
+          </picture>
+          <figcaption>Five models on the same 82 of Ensemble’s prompts, each answer graded by two judges. The second-cheapest passed the most, and a router could only beat it in hindsight.</figcaption>
+        </figure>
+        <div class="piece__text">
+          <p>Every app that calls language models ends up building the same plumbing: keys, rate limits, budgets, retries, fallback and a record of what was spent. Switchyard is that plumbing behind one OpenAI-compatible endpoint, built to answer a harder question: which model does each request need? It grades models on samples of real traffic with two AI judges, settling their disagreements by my hand grades or a rule chosen from them, and tries routing policies in shadow before trusting one. Its workload is Ensemble’s agent team, whose cheap default model turned out to be the wrong one. A learned router wasn’t worth shipping, and the page says why.</p>
+          <p class="piece__built">Built with Python, FastAPI, PostgreSQL, Temporal, dbt on DuckDB and BigQuery, Prometheus, Terraform and GKE Autopilot.</p>
+        </div>
+        <table class="scorecard piece__measured">
+          <thead><tr><th scope="col">What was measured</th><th scope="col">Result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Answers that passed on 142 of Ensemble’s real prompts, its default model against Claude Haiku 5.5</th><td>43–45%, against 91–94%</td></tr>
+            <tr><th scope="row">Client errors while a provider was down, in 2,000 requests at 50 a second</th><td>0</td></tr>
+            <tr><th scope="row">Requests a second on four half-vCPU replicas on GKE, all the load generator could send</th><td>246, with 0 errors</td></tr>
+          </tbody>
+        </table>
+        <ul class="actions">
+          <li><a class="button button--primary" href="work/switchyard/" aria-label="Read the case study of Switchyard">Read the case study</a></li>
+          <li><a class="button" href="https://github.com/0vertrained/Switchyard/blob/main/docs/results.md">Read the results</a></li>
+          <li><a class="button" href="https://github.com/0vertrained/Switchyard" aria-label="Read the code of Switchyard">Read the code</a></li>
         </ul>
       </article>
 
@@ -301,7 +335,7 @@
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <h2 class="contact__title" id="contact-title">Contact</h2>
-      <p>I’m looking for a new role. The quickest way to reach me is a message on LinkedIn, and my email is on the résumé if you’d rather write. The code for Caduceus, Ensemble, <span translate="no">0VERTRAINED</span>, Lattice and this page is on <a href="https://github.com/0vertrained">GitHub</a>.</p>
+      <p>I’m looking for a new role. The quickest way to reach me is a message on LinkedIn, and my email is on the résumé if you’d rather write. The code for Caduceus, Ensemble, Switchyard, <span translate="no">0VERTRAINED</span>, Lattice and this page is on <a href="https://github.com/0vertrained">GitHub</a>.</p>
       <ul class="actions">
         <li><a class="button button--primary" href="https://www.linkedin.com/in/rami-m-2931099b">Message me on LinkedIn</a></li>
         <li><a class="button" href="assets/Rami-Martinez-resume.pdf" download>Download the résumé (PDF)</a></li>

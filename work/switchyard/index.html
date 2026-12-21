@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Switchyard: an LLM gateway that grades models on real traffic, by Rami</title>
+  <meta name="description" content="Switchyard is an open-source, OpenAI-compatible LLM gateway: routing with fallback, circuit breakers, keys, rate limits, budgets and a cost ledger, with an eval engine that grades models on samples of real traffic. On 142 of Ensemble’s own prompts, its default model passed 43–45% of answers and Claude Haiku 5.5 91–94%.">
+  <meta name="theme-color" content="#edefea" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d131a" media="(prefers-color-scheme: dark)">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="https://0vertrained.github.io/work/switchyard/">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://0vertrained.github.io/work/switchyard/">
+  <meta property="og:title" content="Switchyard: an LLM gateway that records what every call costs and tests which model the work needs">
+  <meta property="og:description" content="A case study by Rami: the gateway, five models graded on an agent team’s real prompts, load on GKE, and the two results that came out no.">
+  <meta property="og:image" content="https://0vertrained.github.io/assets/img/share/switchyard.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A chart of five models on Ensemble’s prompts: Claude Haiku 5.5 passes 94% at $0.0037 a prompt, above models that cost more.">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="../../assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/site.css">
+  <script>document.documentElement.classList.add("js")</script>
+  <script type="module" src="../../assets/js/main.js"></script>
+</head>
+<body class="page">
+  <a class="skip" href="#main">Skip to the case study</a>
+
+  <nav class="sitebar" data-sitebar aria-label="Rami’s work">
+    <ul class="sitebar__links">
+      <li><a class="sitebar__home" href="../../">Rami</a></li>
+      <li><a href="../caduceus/" translate="no">Caduceus</a></li>
+      <li><a href="../ensemble/" translate="no">Ensemble</a></li>
+      <li><a href="../switchyard/" translate="no" aria-current="page">Switchyard</a></li>
+      <li><a href="../overtrained/" translate="no">0VERTRAINED</a></li>
+      <li><a href="../lattice/" translate="no">Lattice</a></li>
+      <li><a href="../../#experience">Experience</a></li>
+      <li><a href="../../#contact">Contact</a></li>
+    </ul>
+    <a class="sitebar__resume" href="../../assets/Rami-Martinez-resume.pdf" type="application/pdf">Résumé</a>
+  </nav>
+
+  <main id="main">
+    <article class="project" id="switchyard" aria-labelledby="switchyard-title">
+      <header class="project__head">
+        <h1 class="project__title" id="switchyard-title" translate="no">Switchyard</h1>
+        <p class="project__kind">An LLM gateway that records what every call costs and tests which model the work needs</p>
+      </header>
+
+      <figure class="walkthrough figure--diagram project__lead" id="switchyard-parts">
+        <picture>
+          <source media="(max-width: 59.99rem) and (prefers-color-scheme: dark)" srcset="../../assets/img/switchyard/architecture-narrow-dark.webp" width="600" height="1636">
+          <source media="(max-width: 59.99rem)" srcset="../../assets/img/switchyard/architecture-narrow.webp" width="600" height="1636">
+          <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/switchyard/architecture-dark.webp" width="1200" height="760">
+          <img src="../../assets/img/switchyard/architecture.webp" width="1200" height="760" decoding="async" alt="How Switchyard fits together. Client apps, any OpenAI SDK or Ensemble’s agents, tag each request by task and session and send it to the gateway, where it passes a key check that is cached and fails closed, a rate limit and the key’s daily budget, a route that can carry a policy in shadow or as a canary, and retries with fallback and circuit breakers, then goes to Anthropic or to Ollama Cloud and other OpenAI-compatible APIs. The gateway writes the ledger to PostgreSQL every second and request logs to Parquet every minute, and Prometheus scrapes it for objectives and burn-rate alerts. The eval engine on Temporal takes samples of real calls from PostgreSQL, has candidate models answer them through the gateway, and has two judges and a person grade them. Its grades feed a learned routing policy, scored offline, and a warehouse in dbt on DuckDB or BigQuery, which loads the Parquet logs and is reconciled against the ledger.">
+        </picture>
+        <figcaption>How the parts fit. Every request passes the same four steps, and what it cost goes to the ledger. The eval engine grades samples of real calls, and the models it compares answer through the gateway like any other caller. It runs on one Mac in front of Ensemble, and ran on GKE Autopilot for about an hour to be measured.</figcaption>
+      </figure>
+
+      <div class="project__body">
+        <div class="project__main">
+          <div class="prose">
+            <p>Every app that calls language models ends up building the same plumbing: keys, rate limits, budgets, retries, fallback when a provider goes down, and a record of what was spent. Switchyard is that plumbing behind one OpenAI-compatible endpoint, so any OpenAI SDK can use it, with adapters for Anthropic’s API and for any API that speaks OpenAI’s. It keeps no prompt or answer text unless a key opts in, and then only redacted, for 30 days.</p>
+            <p>I built it to answer a harder question: which model does each request need, and can I show it? Callers tag each request with what it is for, such as an agent’s role, so the ledger shows cost by task. An eval engine on Temporal samples real calls, has other models answer the same prompts, and has two models grade every answer. I graded the answers the judges disagreed on, and those grades chose the rule that settles the rest. Routing policies run in shadow first, then as canaries with a guard that switches them off, and a dbt warehouse on DuckDB or BigQuery is reconciled with the ledger to the cent.</p>
+            <p>Its real workload is <a href="../ensemble/">Ensemble</a>, my team of AI agents, whose calls go through it: a few hundred on a busy day. I built it in eight phases in December 2026 and measured as I went: failure drills, five models on Ensemble’s prompts, a learned router, load tests on GKE and a model on a GPU at home. Two of those answers were no, and they are on this page with the rest.</p>
+          </div>
+          <ul class="actions">
+            <li><a class="button button--primary" href="https://github.com/0vertrained/Switchyard/blob/main/docs/results.md">Read the results</a></li>
+            <li><a class="button" href="#switchyard-found">See what it found</a></li>
+            <li><a class="button" href="https://github.com/0vertrained/Switchyard">Read the code</a></li>
+          </ul>
+        </div>
+        <dl class="facts">
+          <div><dt>Built with</dt><dd>Python, FastAPI, PostgreSQL, Parquet, Temporal, dbt on DuckDB and BigQuery, Prometheus, OpenTelemetry, Grafana, Terraform and GKE Autopilot</dd></div>
+          <div><dt>Models</dt><dd>Claude Haiku 5.5 on Ensemble’s route, with DeepSeek V4.1 Flash behind it; Claude Sonnet 5.5 and Opus 5.5 as judges; Gemma 4 31B, Kimi K2.7 Code and GLM 5.4 compared on Ollama Cloud</dd></div>
+          <div><dt>Runs on</dt><dd>One Mac, in Docker Compose, in front of Ensemble’s server over Tailscale; GKE Autopilot for about an hour, from Terraform, then torn down</dd></div>
+          <div><dt>Status</dt><dd>Done: eight phases, December 2026. Open source, MIT</dd></div>
+        </dl>
+      </div>
+
+      <section class="product" id="switchyard-found" aria-labelledby="switchyard-title switchyard-found-title">
+        <h2 class="section-title" id="switchyard-found-title">What it found</h2>
+        <ul class="runs">
+          <li>
+            <h3>The cheap model was the wrong one</h3>
+            <p>Ensemble’s default was Gemma 4 31B on Ollama Cloud, at under a fifth of a cent a call. On 142 of Ensemble’s own calls, sampled through the gateway, it passed 43–45% of graded answers. Claude Haiku 5.5 passed 91–94% for about twice the price, a third of a cent. Ensemble’s route now tries Haiku first, with DeepSeek V4.1 Flash behind it for when Anthropic can’t answer.</p>
+            <p class="runs__measured">142 calls from 10 agent roles. Five models answered. Claude Sonnet 5.5 and Opus 5.5 graded every answer; I graded the 22 of Haiku’s they disagreed on, and a rule chosen from those grades settled the rest.</p>
+            <a href="https://github.com/0vertrained/Switchyard/blob/main/docs/phase-3-results.md">Read the comparison</a>
+          </li>
+          <li>
+            <h3>A router that wasn’t worth shipping</h3>
+            <p>In hindsight, a router that knew which prompts the cheaper models get right would have passed every one for about a tenth more than Haiku alone. But a gateway has to choose before it sends, and nothing it knows then, the agent’s role or the prompt’s size, says which prompts those are. The policy it learned sends everything to Haiku, so I shipped no router. The shadow and canary machinery is built and tested for one that does better.</p>
+            <p class="runs__measured">The learned policy, on prompts it hadn’t seen: 94% at $0.0037, the same as Haiku alone. A first, hand-written policy passed no more than Gemma at twice the cost, and was retired from shadow.</p>
+            <a href="https://github.com/0vertrained/Switchyard/blob/main/docs/router.md">Read how the router was tested</a>
+          </li>
+          <li>
+            <h3>A GPU that didn’t pay its way</h3>
+            <p>I put Gemma 4 31B on an RTX 3090 at home, reached over Tailscale and priced at its electricity. It read long prompts quickly but wrote one answer at a time, at about 35 tokens a second: slower than the cloud, and a token it wrote cost about twice what Ollama Cloud charges for the same model. It is switched off, and the gateway keeps it as a provider in no route.</p>
+            <p class="runs__measured">A 9,243-token prompt read in 8.2&nbsp;s; answers written at 32 to 35 tokens a second. Its comparison was stopped after 9 of 142 prompts.</p>
+            <a href="https://github.com/0vertrained/Switchyard/blob/main/docs/home-gpu.md">Read the GPU’s numbers</a>
+          </li>
+        </ul>
+        <p class="note">Each comparison is one workload over a few days, with its limits stated beside it. The other models answered without Ensemble’s tool definitions, which the samples don’t keep. The prompts carry Haiku’s own earlier answers, since an agent’s later calls follow its earlier ones. Anthropic models judged an Anthropic model. And 142 calls is one weekend of one workload.</p>
+      </section>
+
+      <section class="product" aria-labelledby="switchyard-title switchyard-quality-title">
+        <h2 class="section-title" id="switchyard-quality-title">Quality against cost</h2>
+        <figure class="walkthrough figure--chart">
+          <picture>
+            <source media="(max-width: 47.99rem) and (prefers-color-scheme: dark)" srcset="../../assets/img/switchyard/models-narrow-dark.webp" width="600" height="840">
+            <source media="(max-width: 47.99rem)" srcset="../../assets/img/switchyard/models-narrow.webp" width="600" height="840">
+            <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/switchyard/models-dark.webp" width="1000" height="620">
+            <img src="../../assets/img/switchyard/models.webp" width="1000" height="620" loading="lazy" decoding="async" alt="A chart of answers that passed against cost a prompt, on a log scale, for the 82 prompts every model answered. Claude Haiku 5.5 passed 94% at $0.0037 a prompt, and was the learned policy’s pick for every role. GLM 5.4 passed 71% at $0.055, Kimi K2.7 Code 70% at $0.022, DeepSeek V4.1 Flash 65% at $0.0061, and Gemma 4 31B, Ensemble’s default until then, 43% at $0.0018. The best router possible, in hindsight, would pass 100% at $0.0041.">
+          </picture>
+          <figcaption>The 82 prompts all five models answered. On the 132 the first four answered, Haiku passed 91% and Gemma 45%, which is where the ranges above come from. The best router possible takes, for each prompt, the cheapest answer that passed: a ceiling, since no router can know that beforehand.</figcaption>
+        </figure>
+      </section>
+
+      <section class="product" aria-labelledby="switchyard-title switchyard-load-title">
+        <h2 class="section-title" id="switchyard-load-title">Load on GKE</h2>
+        <figure class="walkthrough figure--chart">
+          <picture>
+            <source media="(max-width: 47.99rem) and (prefers-color-scheme: dark)" srcset="../../assets/img/switchyard/capacity-narrow-dark.webp" width="600" height="1200">
+            <source media="(max-width: 47.99rem)" srcset="../../assets/img/switchyard/capacity-narrow.webp" width="600" height="1200">
+            <source media="(prefers-color-scheme: dark)" srcset="../../assets/img/switchyard/capacity-dark.webp" width="1000" height="624">
+            <img src="../../assets/img/switchyard/capacity.webp" width="1000" height="624" loading="lazy" decoding="async" alt="Two charts of the gateway on GKE Autopilot at 1, 2 and 4 replicas of half a vCPU, against requests a second asked for. Delivered: one replica 50 of 50, 97 of 100 and 90 of 200; two replicas 100 of 100, 146 of 200 with one 504 error, and 139 of 400; four replicas 200 of 200, then 246 at both 400 and 800, which was the load generator’s own limit. The gateway’s own time at p95: one replica 1.0, 47.5 and 44.2 ms; two replicas 17.1, 25.5 and 30.0 ms; four replicas 6.0, 9.2 and 9.3 ms, against an objective of 50 ms.">
+          </picture>
+          <figcaption>The failure drill against 1, 2 and 4 replicas, each request sent to the next replica in turn. Every run also checked the ledger against what each provider served, and it matched to the request and the token. Past about 100 requests a second a replica, the extra time is queueing, and four replicas took everything one load-generator process could send.</figcaption>
+        </figure>
+        <p class="note">The first sweep crashed five drills. A gateway busy with load missed its liveness probe’s one-second timeout, and Kubernetes restarted it in the middle of a run, turning a slow minute into refused connections. Readiness now takes a busy replica out of the Service, liveness waits a minute, and a test checks both.</p>
+      </section>
+
+      <dl class="features" aria-label="What the gateway does with a request">
+        <div><dt>Fallback before the first token</dt><dd>A route is an ordered list of models. An error is retried once with jittered backoff, a timeout moves on at once, and nothing is retried after the first streamed token.</dd></div>
+        <div><dt>Circuit breakers</dt><dd>After repeated failures a provider is skipped for a cooldown, then tried with one request. Results of calls that began before it opened are ignored, so stale timeouts can’t keep a recovered provider out.</dd></div>
+        <div><dt>Nothing waits on the database</dt><dd>Keys, rate limits and budgets are checked in memory and refreshed every few seconds, and the ledger is written in batches. If the database goes away, keys already known work for a grace period and unknown ones are refused.</dd></div>
+        <div><dt>Budgets that hold</dt><dd>Every model a key can reach must have a price, so a budget can’t be dodged. A batch sent at half price reserves its worst case until its cost is counted.</dd></div>
+        <div><dt>Content only by opt-in</dt><dd>The ledger keeps cost, tokens, timings and a keyed hash of the prompt, never its text. A key can opt in to keeping a share of its calls for grading, redacted and deleted after 30 days; a sensitive key never can.</dd></div>
+        <div><dt>Shadow, then canary</dt><dd>A policy is first asked on every request and its pick recorded, never followed. Then it gets a share of the traffic, with a guard that switches it off when its errors, latency or cost get worse.</dd></div>
+        <div><dt>Objectives</dt><dd>99.5% of requests answered, and 99% with at most 50&nbsp;ms of the gateway’s own time, with burn-rate alerts that need enough requests before they page.</dd></div>
+        <div><dt>A warehouse that agrees</dt><dd>15 dbt models and 23 tests on DuckDB or BigQuery, with no prompt or answer text in them, and a reconcile against the ledger that caught a request lost on restart.</dd></div>
+      </dl>
+
+      <section class="evidence" aria-labelledby="switchyard-title switchyard-checked">
+        <h2 class="section-title" id="switchyard-checked">How it’s checked</h2>
+        <table class="scorecard">
+          <thead>
+            <tr><th scope="col">What was measured</th><th scope="col">Result</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Client errors while a provider was down, in 2,000 requests at 50 a second</th><td>0</td></tr>
+            <tr><th scope="row">Time for traffic to go back to a provider once it recovered</th><td>Half a second</td></tr>
+            <tr><th scope="row">The ledger against the providers’ own counts, in every drill on Compose and on GKE</th><td>Exact, to the token</td></tr>
+            <tr><th scope="row">The gateway’s own time at 50 requests a second, one replica on GKE, p50 and p95</th><td>0.5&nbsp;ms, 1.0&nbsp;ms</td></tr>
+            <tr><th scope="row">Requests a second one replica of half a vCPU carries before its own time nears 50&nbsp;ms</th><td>About 100</td></tr>
+            <tr><th scope="row">Four replicas, at all one load-generator process could send</th><td>246 a second, 0 errors</td></tr>
+            <tr><th scope="row">Requests loaded into BigQuery from GKE that agreed with the ledger, to the cent</th><td>86,654 of 86,654</td></tr>
+            <tr><th scope="row">Answers the two judges scored within a point of each other</th><td>92% of 142</td></tr>
+            <tr><th scope="row">Disputes settled the way I graded them, by the higher judge’s score, against the two judges’ mean</th><td>19 of 22, against 2 of 22</td></tr>
+          </tbody>
+        </table>
+        <p class="note">The model calls behind all of this came to $75.63 at list prices over four days, by the gateway’s own ledger: $56.37 for 1,922 judgments, $18.26 for the other models’ answers to Ensemble’s prompts, and $1.00 for Ensemble’s own 296 calls. The time on GKE cost about a dollar, and BigQuery stayed in its free tier. The failure drill runs in CI against the Compose stack on every push, and <a href="https://github.com/0vertrained/Switchyard/blob/main/docs/results.md">the write-up</a> links each result to the page with its detail.</p>
+      </section>
+
+      <section class="product" aria-labelledby="switchyard-title switchyard-faults-title">
+        <h2 class="section-title" id="switchyard-faults-title">Eight faults found by measuring</h2>
+        <p class="prose">Each of these would have quietly made a number wrong. All but one were found by running the system on real traffic or real infrastructure, not by its tests.</p>
+        <dl class="features" aria-label="Faults found by measuring, and their fixes">
+          <div><dt>A recovered provider stayed skipped</dt><dd>Found by the drill that makes a provider hang: timeouts from calls started before its circuit opened kept restarting the cooldown. The breaker now ignores them.</dd></div>
+          <div><dt>A connection closed under a client</dt><dd>Found as one error in a drill at 100 requests a second: a client could reuse a connection the server was closing. The server now keeps idle connections longer than clients do.</dd></div>
+          <div><dt>Answers cut off at a judge’s length</dt><dd>Found when GLM 5.4 and Kimi K2.7 Code scored far below Haiku: every answer was held to 4,096 tokens. Answers may now run to 32,000.</dd></div>
+          <div><dt>Empty answers dropped</dt><dd>Found reading the first comparison’s counts: an empty answer was left out, not graded, taking a model’s worst prompts with it. It is now judged as the nothing it is.</dd></div>
+          <div><dt>Tool calls read as empty</dt><dd>Found by sending one of Kimi’s “empty” prompts again: a reply asking to call a tool was graded as no answer. Such replies are now counted apart.</dd></div>
+          <div><dt>A canary stopped by noise</dt><dd>Found by a test that failed at random: the guard judged latency by ratio alone, so noise on fast requests could switch a canary off. It now needs a real margin too, half a second.</dd></div>
+          <div><dt>A probe that restarted busy pods</dt><dd>Found by the capacity sweep on GKE: Kubernetes took a busy gateway for a dead one. Readiness now takes it out of the Service, and liveness waits a minute.</dd></div>
+          <div><dt>A record lost on restart</dt><dd>Found by the warehouse’s reconcile on BigQuery: a request answered just before a restart was in the ledger but not the request logs. Docker now waits 45 seconds for the gateway to finish.</dd></div>
+        </dl>
+      </section>
+
+      <section class="lesson" aria-labelledby="switchyard-lesson">
+        <h2 class="section-title" id="switchyard-lesson">The comparison that cut the answers short</h2>
+        <div class="prose">
+          <p>The first comparison of models on Ensemble’s prompts said what I expected: Haiku passed 88%, GLM 5.4 51% and Kimi K2.7 Code 47%. Then I looked at why. Every answer had been held to 4,096 tokens, the length of a judgment, not the 32,000 Ensemble’s calls allow. The models that think before they answer ran out first: 96 of GLM’s 142 answers and 32 of Kimi’s stopped at the limit, most with nothing written yet.</p>
+          <p>Looking closer found two more faults. An empty answer was dropped instead of graded, which took a model’s worst prompts out of the comparison, and a reply asking to call a tool was scored as an empty answer. I fixed and tested all three, and threw the run away: $6.22 of answers and $14.39 of judging. Run again, Kimi and GLM each passed 69% to Haiku’s 91%. Haiku still led, but by 22 points where it had led by 37 and 41, and a routing decision is made on the size of that gap.</p>
+        </div>
+      </section>
+    </article>
+
+    <nav class="onward" aria-label="More work">
+      <a class="onward__next" href="../overtrained/">
+        <span class="onward__label">Next</span>
+        <span class="onward__name" translate="no">0VERTRAINED</span>
+        <span class="onward__what">A training app for people who lift and race, designed and built alone</span>
+      </a>
+      <a class="onward__all" href="../../#work">All five pieces of work</a>
+    </nav>
+  </main>
+
+  <footer class="colophon">
+    <p>© 2026 Rami. Set in Archivo and Source Serif&nbsp;4. Nothing about your visit is tracked.</p>
+  </footer>
+</body>
+</html>

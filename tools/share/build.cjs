@@ -13,6 +13,7 @@ const out = process.argv[2] || path.join(__dirname, '../../assets/img/share');
 const CARDS = [
   { project: 'caduceus', title: 'Caduceus', kind: 'An AI agent for insurance approvals that keeps patient data inside the clinic', shots: ['assets/img/caduceus/fax-check.webp'] },
   { project: 'ensemble', title: 'Ensemble', kind: 'A team of AI agents that writes software and isn’t allowed to grade its own work', shots: ['assets/img/ensemble/run.webp'] },
+  { project: 'switchyard', title: 'Switchyard', kind: 'An LLM gateway that records what every call costs and tests which model the work needs', shots: ['assets/img/switchyard/models.webp'], width: 800 },
   { project: 'overtrained', title: '0VERTRAINED', kind: 'A training app for people who lift and race, designed and built alone', shots: ['assets/img/overtrained/today.webp', 'assets/img/overtrained/recovery.webp', 'assets/img/overtrained/session.webp'] },
   { project: 'lattice', title: 'Lattice', kind: 'Software that keeps a robot’s mission going when the route is blocked or the robot changes', shots: ['assets/img/lattice/tour-opening-poster.webp'], width: 770 },
 ];
