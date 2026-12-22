@@ -71,8 +71,11 @@ h2 {
 .stack, .detail { color: var(--soft); }
 .detail { font: 500 9.4pt/1.3 "Archivo", sans-serif; }
 
-ul { margin: 0.1rem 0 0; padding-left: 1.05rem; }
+/* The browser's own bullet sits half outside the page box and prints as a half-circle, so each is drawn here, in
+   the line. Not with `position`: positioned boxes are painted last, and a parser would read them out of order. */
+ul { margin: 0.1rem 0 0; padding-left: 1.05rem; list-style: none; }
 li { margin: 0 0 0.05rem; }
+li::before { content: ""; display: inline-block; border: 0.17em solid var(--ink); border-radius: 50%; margin: 0 calc(0.8rem - 0.34em) 0 -0.8rem; vertical-align: 0.17em; }
 
 .skills { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0.1rem 0.7rem; }
 .skills dt { font: 600 9.4pt/1.45 "Archivo", sans-serif; }

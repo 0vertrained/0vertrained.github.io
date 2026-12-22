@@ -20,7 +20,7 @@ SOFT = RGBColor(0x4A, 0x55, 0x60)
 ACCENT = '0A6B67'
 BODY = 'Calibri'
 SIZE = Pt(10)
-LINE = Pt(12.5)
+LINE = Pt(12)
 
 
 def run(paragraph, text, *, bold=False, size=SIZE, color=INK):
@@ -59,18 +59,20 @@ def hyperlink(paragraph, text, url, *, size=SIZE):
     paragraph._p.append(link)
 
 
-def para(doc, *, before=0.0, after=0.0, right_tab=False):
+def para(doc, *, before=0.0, after=0.0, line=LINE, right_tab=False):
+    """A paragraph whose lines are exactly `line` high. Letters too tall for that lose their tops, so text larger
+    than the body needs a larger `line`."""
     p = doc.add_paragraph()
     p.paragraph_format.space_before = Pt(before)
     p.paragraph_format.space_after = Pt(after)
-    p.paragraph_format.line_spacing = LINE
+    p.paragraph_format.line_spacing = line
     if right_tab:
         p.paragraph_format.tab_stops.add_tab_stop(Inches(7.5), WD_TAB_ALIGNMENT.RIGHT)
     return p
 
 
 def heading(doc, text):
-    p = para(doc, before=6, after=2)
+    p = para(doc, before=5, after=2)
     run(p, text.upper(), bold=True, size=Pt(8.5), color=SOFT)
     # The rule under a heading is a paragraph border, not a table or a shape.
     border = OxmlElement('w:pBdr')
@@ -93,16 +95,16 @@ def build(r: dict) -> Path:
     doc = Document()
     for section in doc.sections:
         section.page_width, section.page_height = Inches(8.5), Inches(11)
-        section.top_margin = section.bottom_margin = Inches(0.45)
+        section.top_margin = section.bottom_margin = Inches(0.4)
         section.left_margin = section.right_margin = Inches(0.5)
     for style in (doc.styles['Normal'], doc.styles['List Bullet']):
         style.font.name = BODY
         style.font.size = SIZE
     doc.styles['Normal'].element.rPr.rFonts.set(qn('w:eastAsia'), BODY)
 
-    p = para(doc)
+    p = para(doc, line=Pt(24))
     run(p, r['name'], bold=True, size=Pt(20))
-    p = para(doc, after=2)
+    p = para(doc, after=2, line=Pt(15))
     run(p, r['headline'], bold=True, size=Pt(12), color=SOFT)
     p = para(doc, after=1)
     run(p, f"{r['location']}  ·  ", color=SOFT)
@@ -118,7 +120,7 @@ def build(r: dict) -> Path:
 
     heading(doc, 'Experience')
     for job in r['experience']:
-        p = para(doc, before=4, right_tab=True)
+        p = para(doc, before=3, line=Pt(13.5), right_tab=True)
         run(p, job['company'], bold=True, size=Pt(11))
         run(p, f"\t{job['location']}", color=SOFT)
         for role in job['roles']:
@@ -130,7 +132,7 @@ def build(r: dict) -> Path:
 
     heading(doc, 'Projects')
     for project in r['projects']:
-        p = para(doc, before=4, after=1, right_tab=True)
+        p = para(doc, before=3, after=1, line=Pt(13.5), right_tab=True)
         run(p, project['name'], bold=True, size=Pt(11))
         run(p, f"  |  {project['stack']}", color=SOFT)
         run(p, '\t')
@@ -146,7 +148,7 @@ def build(r: dict) -> Path:
 
     heading(doc, 'Education')
     for school in r['education']:
-        p = para(doc, before=3, right_tab=True)
+        p = para(doc, before=3, line=Pt(13.5), right_tab=True)
         run(p, school['school'], bold=True, size=Pt(11))
         run(p, f"  ·  {school['detail']}", color=SOFT)
         run(p, f"\t{school['dates']}", color=SOFT)
