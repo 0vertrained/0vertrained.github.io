@@ -5,9 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Rami Martinez, full-stack AI engineer</title>
   <meta name="description" content="Rami Martinez is a full-stack AI engineer. I build AI that has to show its work: agents, evals, and the screens people use to check them. Four years at JPMorgan Chase, nearly five in a hospital system.">
-  <meta name="theme-color" content="#edefea" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d131a" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#6c9ddb">
   <link rel="canonical" href="https://0vertrained.github.io/">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
@@ -32,344 +31,306 @@
   }
   </script>
   <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="assets/css/site.css">
-  <link rel="modulepreload" href="assets/js/hero.js">
+  <link rel="stylesheet" href="assets/css/day.css">
+  <link rel="modulepreload" href="assets/js/day.js">
   <link rel="modulepreload" href="assets/js/scene.js">
+  <link rel="modulepreload" href="assets/js/plaster.js">
   <link rel="modulepreload" href="assets/js/sky.js">
   <link rel="modulepreload" href="assets/js/skyline.js">
   <link rel="modulepreload" href="assets/js/skyline-data.js">
   <link rel="modulepreload" href="assets/js/land.js">
-  <link rel="modulepreload" href="assets/js/stars.js">
-  <link rel="modulepreload" href="assets/js/stars-data.js">
   <link rel="modulepreload" href="assets/js/palette.js">
-  <script>document.documentElement.classList.add("js")</script>
-  <noscript><style>
-    #caduceus video { background: url("assets/img/caduceus/walkthrough.webp") center / cover; }
-    #ensemble video { background: url("assets/img/ensemble/run.webp") center / cover; }
-    #lattice video { background: url("assets/img/lattice/tour-opening-poster.webp") center / cover; }
-  </style></noscript>
-  <script type="module" src="assets/js/main.js"></script>
+  <script>
+    // The page opens in the colours of the hour in Santa Fe; day.js takes over from there.
+    (function (html) {
+      html.classList.add("js");
+      var hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "America/Denver", hour: "2-digit" }).format(new Date()));
+      if (hour < 7 || hour > 17) html.classList.add("dark", "sky-dark");
+    })(document.documentElement);
+  </script>
+  <noscript><style>video[data-play] { display: none }</style></noscript>
+  <script type="module" src="assets/js/day.js"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to the work</a>
 
-  <header class="hero" id="top" data-hero data-land-base="assets/img/land/">
-    <canvas class="hero__relief" data-relief aria-hidden="true"></canvas>
-    <canvas class="hero__track" data-track aria-hidden="true"></canvas>
-    <p class="hero__flat" data-relief-flat aria-hidden="true">RAMI</p>
-
-    <h1 class="hero__name">Rami Martinez</h1>
-
-    <nav class="hero__nav" aria-label="Elsewhere">
-      <a href="#work">Work</a>
-      <a href="#experience">Experience</a>
-      <a href="assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
-      <a class="hero__nav-wide" href="https://github.com/0vertrained">GitHub</a>
-      <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
-    </nav>
-
-    <div class="hero__label">
-      <p class="hero__headline">I build AI that has to show its work.</p>
-      <p class="hero__line">Full-stack AI engineer. Four years shipping banking software at JPMorgan Chase, nearly five inside a hospital system. Now agents, evals, and the screens people use to check them.</p>
-      <p class="hero__open">Open to roles in San Francisco, remote or New Mexico</p>
-    </div>
-
-    <div class="sunpath">
-      <p class="sunpath__caption" id="light-caption" data-light-caption>Santa Fe, New Mexico.</p>
-      <div class="sunpath__track">
-        <input class="sunpath__input" id="light-time" type="range" min="0" max="1439" step="5" value="720" data-light-time aria-describedby="light-caption">
-        <svg class="sunpath__graph" data-sun-path viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <defs>
-            <clipPath id="sunpath-above"><rect x="0" y="0" width="1440" height="50" data-horizon-clip></rect></clipPath>
-          </defs>
-          <line class="sunpath__horizon" x1="0" x2="1440" y1="50" y2="50" data-horizon-line></line>
-          <polyline class="sunpath__night" data-path-all points=""></polyline>
-          <polyline class="sunpath__day" data-path-day points="" clip-path="url(#sunpath-above)"></polyline>
-        </svg>
-        <span class="sunpath__marker" data-sun-marker aria-hidden="true"></span>
-        <span class="sunpath__tick" data-sunrise hidden></span>
-        <span class="sunpath__tick" data-sunset hidden></span>
-      </div>
-      <div class="sunpath__foot">
-        <label class="sunpath__label" for="light-time">Drag along the sun’s path to change the hour</label>
-        <span class="sunpath__buttons">
-          <button type="button" class="sunpath__quiet" data-track-toggle hidden title="The boxes follow the brightest things in the view. The numbers are each one’s bearing and its height above the horizon.">Hide blob tracking</button>
-          <button type="button" class="sunpath__now" data-light-now hidden>Back to now</button>
-        </span>
-      </div>
+  <header class="top" data-top>
+    <div class="top__in">
+      <a class="top__name" href="#top">Rami Martinez<span class="top__clock" data-clock aria-hidden="true"></span></a>
+      <nav class="path" data-path aria-label="On this page">
+        <svg class="path__line" viewBox="0 0 720 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="" vector-effect="non-scaling-stroke"></polyline></svg>
+        <ul class="path__stops">
+          <li><a href="#ensemble"><b translate="no">Ensemble</b> <span>AI agent team</span></a></li>
+          <li><a href="#caduceus"><b translate="no">Caduceus</b> <span>Insurance approvals</span></a></li>
+          <li><a href="#switchyard"><b translate="no">Switchyard</b> <span>LLM gateway</span></a></li>
+          <li><a href="#experience"><b>Experience</b> <span>Bank and hospital</span></a></li>
+          <li><a href="#more"><b>More</b> <span>Training app, robots</span></a></li>
+          <li><a href="#about"><b>About</b> <span>And how to reach me</span></a></li>
+        </ul>
+        <span class="path__sun" data-sun aria-hidden="true" hidden></span>
+      </nav>
+      <nav class="top__links" aria-label="Elsewhere">
+        <a href="https://github.com/0vertrained">GitHub</a>
+        <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+        <a href="assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      </nav>
+      <button class="top__menu" type="button" data-menu-open aria-haspopup="dialog">Menu</button>
     </div>
   </header>
 
-  <nav class="sitebar" data-sitebar aria-label="On this page">
-    <ul class="sitebar__links">
-      <li><a class="sitebar__home" href="#top"><span>Rami<span class="sitebar__surname"> Martinez</span></span></a></li>
-      <li><a href="#caduceus"><span translate="no">Caduceus</span> <span class="sitebar__what">Insurance approvals</span></a></li>
-      <li><a href="#ensemble"><span translate="no">Ensemble</span> <span class="sitebar__what">AI agent team</span></a></li>
-      <li><a href="#switchyard"><span translate="no">Switchyard</span> <span class="sitebar__what">LLM gateway</span></a></li>
-      <li><a href="#overtrained"><span translate="no">0VERTRAINED</span> <span class="sitebar__what">Training app</span></a></li>
-      <li><a href="#lattice"><span translate="no">Lattice</span> <span class="sitebar__what">Robot missions</span></a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
+  <dialog class="menu" data-menu aria-label="Menu">
+    <div class="menu__head">
+      <p>Rami Martinez</p>
+      <button class="top__menu" type="button" data-menu-close>Close</button>
+    </div>
+    <ul class="menu__stops">
+      <li><a href="#ensemble"><time>2:10 am</time><span><b translate="no">Ensemble</b> A team of AI agents that writes software</span></a></li>
+      <li><a href="#caduceus"><time>10:40 am</time><span><b translate="no">Caduceus</b> An agent for insurance approvals</span></a></li>
+      <li><a href="#switchyard"><time>12:00 pm</time><span><b translate="no">Switchyard</b> An LLM gateway that tests which model to use</span></a></li>
+      <li><a href="#experience"><time>4:18 pm</time><span><b>Experience</b> A bank for four years, a hospital system for nearly five</span></a></li>
+      <li><a href="#more"><time>8:49 pm</time><span><b>More</b> A training app, and robots that keep to their mission</span></a></li>
+      <li><a href="#about"><time>7:32 am</time><span><b>About</b> Who I am, and how to reach me</span></a></li>
     </ul>
-    <a class="sitebar__resume" href="assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
-  </nav>
+    <p class="menu__links">
+      <a href="assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+      <a href="https://github.com/0vertrained">GitHub</a>
+    </p>
+  </dialog>
 
-  <main id="main">
-    <section class="intro" aria-label="About">
-      <div class="intro__about">
-        <p class="intro__lede">I learned why in a hospital. For nearly five years at Presbyterian Healthcare Services I helped more than 600 people learn software they needed that day, with patients waiting. Nobody cared how clever a tool was. They cared whether they could trust it.</p>
-        <div class="prose">
-          <p>Then I spent four years at JPMorgan Chase, building for customers who had the same question about their money. I helped launch an account-opening application that cut the average time from more than an hour to about fifteen minutes. I was on call for three services, was interim lead of our team of eight for six months, and wrote the agent skills the team used when we started coding with AI.</p>
-          <p>Now I build AI products from the database to the screen and hold them to that standard. I work with coding agents every day, set the architecture and the tests myself, and check what comes back. I test on cases a model has never seen, keep private data where it belongs, and publish what fails. When my team of agents turned out no better than a single agent on small jobs, I said so, and changed the product.</p>
-          <p>I’m looking for a team building AI that people have to rely on.</p>
-        </div>
-      </div>
-      <ul class="proofs" aria-label="Three results, each linked to where it comes from">
-        <li><a href="#experience">At JPMorgan Chase I helped cut account opening from <strong>over an hour to about fifteen minutes</strong></a></li>
-        <li><a href="work/ensemble/#ensemble-checked">My agents solved <strong>11 of 11 real code changes</strong>, scored by hidden tests</a></li>
-        <li><a href="work/switchyard/#switchyard-checked">My LLM gateway lost <strong>none of 2,000 requests</strong> while a provider was down</a></li>
-      </ul>
-      <dl class="facts glance">
-        <div><dt>Based in</dt><dd>Santa Fe, New Mexico</dd></div>
-        <div><dt>Background</dt><dd>Four years as a software engineer at JPMorgan Chase, after nearly five in a hospital system</dd></div>
-        <div><dt>Looking for</dt><dd>A new role, starting now: AI, full-stack or front-end engineering, or forward-deployed and solutions work</dd></div>
-        <div><dt>Where</dt><dd>On site in San Francisco (I’m open to relocating), Santa Fe or Albuquerque, or remote</dd></div>
-        <div><dt>Résumé</dt><dd><a href="assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">One page, PDF</a></dd></div>
-        <div><dt>Elsewhere</dt><dd><a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a> and <a href="https://github.com/0vertrained">GitHub</a></dd></div>
-      </dl>
-    </section>
+  <div class="day" data-day data-land="assets/img/land/">
+    <canvas class="stage" data-stage aria-hidden="true"></canvas>
+    <canvas class="front" data-front aria-hidden="true"></canvas>
 
-    <section class="work" id="work" aria-labelledby="work-title">
-      <h2 class="work__title" id="work-title">Work</h2>
-      <p>Five things I’ve built. Each has a case study covering what it does, how I tested it, and one thing that went wrong.</p>
-
-      <article class="piece" id="caduceus" aria-labelledby="caduceus-title">
-        <header class="piece__head">
-          <h3 class="piece__title" id="caduceus-title" translate="no"><a href="work/caduceus/">Caduceus</a></h3>
-          <p class="piece__kind">An AI agent for insurance approvals that keeps patient data inside the clinic</p>
-        </header>
-        <figure class="walkthrough piece__media">
-          <video controls preload="none" playsinline width="1280" height="800" data-poster="assets/img/caduceus/walkthrough.webp" aria-label="Recording of the Caduceus walkthrough, from a faxed referral to the insurer’s answer">
-            <source src="assets/media/caduceus-walkthrough.mp4" type="video/mp4">
-            <a href="assets/media/caduceus-walkthrough.mp4">Download the walkthrough</a>.
-          </video>
-          <figcaption>The 2½-minute walkthrough, from a faxed referral to the insurer’s answer, with captions on screen and no sound.</figcaption>
-        </figure>
-        <div class="piece__text">
-          <p>Before a clinic can book an MRI, the patient’s insurer has to approve it. That step is called prior authorization, and it means someone reads the chart against the insurer’s rules and chases the doctor for whatever is missing. Caduceus does the reading and drafts the request. The hard part is privacy: anything that names a patient stays with a small model inside the clinic’s network, and names, dates and record numbers are swapped for placeholders before any text reaches the larger model outside. A person approves every request. The clinic is simulated and the patients are made up.</p>
-          <p class="piece__built">Built with Python, FastAPI, Postgres, React, TypeScript, Tesseract and Docker.</p>
-        </div>
-        <table class="scorecard piece__measured">
-          <thead><tr><th scope="col">What was measured</th><th scope="col">Result</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Made-up patient details I planted in the records that reached the outside model</th><td>0 of 181</td></tr>
-            <tr><th scope="row">Insurer’s criteria judged correctly on 36 messy cases, at first sight and then after fixes</th><td>88.5% with 4 unsafe errors, then 94.2% with 2</td></tr>
-            <tr><th scope="row">Accessibility problems found by automated checks against WCAG 2.2 AA</th><td>0 on 50 screens</td></tr>
-          </tbody>
-        </table>
-        <ul class="actions">
-          <li><a class="button button--primary" href="work/caduceus/" aria-label="Read the case study of Caduceus">Read the case study</a></li>
-          <li><a class="button" href="https://caduceusdemo.netlify.app/">Try the live demo</a></li>
-          <li><a class="button" href="https://github.com/0vertrained/Caduceus" aria-label="Read the code of Caduceus">Read the code</a></li>
-        </ul>
-      </article>
-
-      <article class="piece" id="ensemble" aria-labelledby="ensemble-title">
-        <header class="piece__head">
-          <h3 class="piece__title" id="ensemble-title" translate="no"><a href="work/ensemble/">Ensemble</a></h3>
-          <p class="piece__kind">A team of AI agents that writes software and isn’t allowed to grade its own work</p>
-        </header>
-        <figure class="walkthrough piece__media">
-          <video controls preload="none" playsinline width="1280" height="800" data-poster="assets/img/ensemble/run.webp" aria-label="Recording of the Ensemble app playing back one run, from the request to the release note">
-            <source src="assets/video/ensemble-run.mp4" type="video/mp4">
-            <a href="assets/video/ensemble-run.mp4">Download the recording</a>.
-          </video>
-          <figcaption>One real run, played back by the app from its own log, from the requirements to the release note. The tests fail once on the way. 30 seconds, no sound.</figcaption>
-        </figure>
-        <div class="piece__text">
-          <p>You give Ensemble a change you want made to a codebase, and a team of AI agents takes it from requirements to a tested, reviewed result: an architect, developers, a reviewer, a tester and more, each a model with one job. What keeps them honest is that the process isn’t theirs to decide. It’s a pipeline I wrote in code. Every handoff is a document checked against a schema, the tests are run by the system instead of reported by a model, and the team writes nothing until a person approves its plan. It solved 11 of 11 real changes to public projects. So did one agent alone, for a quarter of the cost. Now every job goes to one agent first, and to the team when it proves too much.</p>
-          <p class="piece__built">Built with TypeScript, Node, React, Vite and Vitest, and no agent framework.</p>
-        </div>
-        <table class="scorecard piece__measured">
-          <thead><tr><th scope="col">What was measured</th><th scope="col">Result</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Real changes to public projects the team solved with Claude Haiku 5.5, scored by tests it never sees</th><td>11 of 11, for $0.49</td></tr>
-            <tr><th scope="row">The same changes given to one agent alone</th><td>11 of 11, for $0.11</td></tr>
-            <tr><th scope="row">Times the team reported success and a hidden check disagreed, in every benchmark so far</th><td>0 of 40</td></tr>
-          </tbody>
-        </table>
-        <ul class="actions">
-          <li><a class="button button--primary" href="work/ensemble/" aria-label="Read the case study of Ensemble">Read the case study</a></li>
-          <li><a class="button" href="ensemble/">Replay five recorded runs</a></li>
-          <li><a class="button" href="https://github.com/0vertrained/Ensemble" aria-label="Read the code of Ensemble">Read the code</a></li>
-        </ul>
-      </article>
-
-      <article class="piece" id="switchyard" aria-labelledby="switchyard-title">
-        <header class="piece__head">
-          <h3 class="piece__title" id="switchyard-title" translate="no"><a href="work/switchyard/">Switchyard</a></h3>
-          <p class="piece__kind">An LLM gateway that records what every call costs and tests which model the work needs</p>
-        </header>
-        <figure class="walkthrough figure--chart piece__media">
-          <picture>
-            <source media="(max-width: 47.99rem) and (prefers-color-scheme: dark)" srcset="assets/img/switchyard/models-narrow-dark.webp" width="600" height="840">
-            <source media="(max-width: 47.99rem)" srcset="assets/img/switchyard/models-narrow.webp" width="600" height="840">
-            <source media="(prefers-color-scheme: dark)" srcset="assets/img/switchyard/models-dark.webp" width="1000" height="620">
-            <img src="assets/img/switchyard/models.webp" width="1000" height="620" loading="lazy" decoding="async" alt="A chart of answers that passed against cost a prompt, on a log scale, for 82 of Ensemble’s prompts. Claude Haiku 5.5 passed 94% at $0.0037 a prompt, and was the learned policy’s pick for every role. GLM 5.4 passed 71% at $0.055, Kimi K2.7 Code 70% at $0.022, DeepSeek V4.1 Flash 65% at $0.0061, and Gemma 4 31B, Ensemble’s default until then, 43% at $0.0018. The best router possible, in hindsight, would pass 100% at $0.0041.">
-          </picture>
-          <figcaption>Five models on the same 82 of Ensemble’s prompts, each answer graded by two judges. The second-cheapest passed the most, and a router could only beat it in hindsight.</figcaption>
-        </figure>
-        <div class="piece__text">
-          <p>Every app that calls language models ends up building the same plumbing: keys, rate limits, budgets, retries, fallback and a record of what was spent. Switchyard is that plumbing behind one OpenAI-compatible endpoint, built to answer a harder question: which model does each request need? It grades models on samples of real traffic with two AI judges, settling their disagreements by my hand grades or a rule chosen from them, and tries routing policies in shadow before trusting one. Its workload is Ensemble’s agent team, whose cheap default model turned out to be the wrong one. A learned router wasn’t worth shipping, and the page says why.</p>
-          <p class="piece__built">Built with Python, FastAPI, PostgreSQL, Temporal, dbt on DuckDB and BigQuery, Prometheus, Terraform and GKE Autopilot.</p>
-        </div>
-        <table class="scorecard piece__measured">
-          <thead><tr><th scope="col">What was measured</th><th scope="col">Result</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Answers that passed on 142 of Ensemble’s real prompts, its default model against Claude Haiku 5.5</th><td>43–45%, against 91–94%</td></tr>
-            <tr><th scope="row">Client errors while a provider was down, in 2,000 requests at 50 a second</th><td>0</td></tr>
-            <tr><th scope="row">Requests a second on four half-vCPU replicas on GKE, all the load generator could send</th><td>246, with 0 errors</td></tr>
-          </tbody>
-        </table>
-        <ul class="actions">
-          <li><a class="button button--primary" href="work/switchyard/" aria-label="Read the case study of Switchyard">Read the case study</a></li>
-          <li><a class="button" href="https://github.com/0vertrained/Switchyard/blob/main/docs/results.md">Read the results</a></li>
-          <li><a class="button" href="https://github.com/0vertrained/Switchyard" aria-label="Read the code of Switchyard">Read the code</a></li>
-        </ul>
-      </article>
-
-      <article class="piece" id="overtrained" aria-labelledby="overtrained-title">
-        <header class="piece__head">
-          <h3 class="piece__title" id="overtrained-title" translate="no"><a href="work/overtrained/">0VERTRAINED</a></h3>
-          <p class="piece__kind">A training app for people who lift and race, designed and built alone</p>
-        </header>
-        <figure class="piece__media">
-          <ul class="piece__phones">
-            <li><img src="assets/img/overtrained/today.webp" width="540" height="1169" loading="lazy" decoding="async" alt="The Today screen on a Monday: the morning check-in, then the day’s call, Push at 97, Green light, load the bar, over Upper A, push and triceps, with a Start session button; below it, yesterday’s daytime stress from Oura, today’s lift and run, and tomorrow’s session."></li>
-            <li><img src="assets/img/overtrained/recovery.webp" width="540" height="1169" loading="lazy" decoding="async" alt="Recovery, below the day’s call: the score’s seven-day trend, rising to 97, then heart-rate variability, resting heart rate, sleep and temperature from Oura, each against its baseline, and Oura’s resilience over the last 14 days, Strong."></li>
-            <li><img src="assets/img/overtrained/session.webp" width="540" height="1169" loading="lazy" decoding="async" alt="A session on barbell bench press: last time 240 pounds for four sets of six, and today’s target, 245, since every set reached six reps without a technique flag."></li>
+    <main class="page" id="main" data-page>
+      <section class="scene opening" id="top" data-scene data-word="RAMI" data-pan="-0.8" aria-labelledby="top-title" style="--flat: #eadfd5">
+        <picture class="still"><source media="(max-width: 47.99rem)" srcset="assets/img/day/top-narrow.webp"><img src="assets/img/day/top.webp" alt="" loading="lazy" decoding="async"></picture>
+        <div class="wall">
+          <div>
+            <h1 id="top-title"><span class="said">Rami Martinez. </span>I build AI that has to show its work.</h1>
+            <p class="lede">Full-stack AI engineer. Four years shipping banking software at JPMorgan Chase, nearly five inside a hospital system. Now agents, evals, and the screens people use to check them.</p>
+            <div class="acts">
+              <a class="button button--main" href="#ensemble">See the work</a>
+              <a class="button" href="assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé<span class="wide">, one page</span></a>
+              <p class="opening__open">Open to roles in San Francisco, remote or New Mexico</p>
+            </div>
+          </div>
+          <ul class="proofs" aria-label="Three results, each linked to where it comes from">
+            <li><a href="#experience">At JPMorgan Chase I helped cut account opening from <strong>over an hour to about fifteen minutes</strong></a></li>
+            <li><a href="work/ensemble/#ensemble-checked">My agents solved <strong>11 of 11 real code changes</strong>, scored by hidden tests</a></li>
+            <li><a href="work/switchyard/#switchyard-checked">My LLM gateway lost <strong>none of 2,000 requests</strong> while a provider was down</a></li>
           </ul>
-          <figcaption>Today, Recovery and a session under way, captured from the app’s demo build with seeded, made-up data.</figcaption>
-        </figure>
-        <div class="piece__text">
-          <p>A private training log for people who lift weights and also race. It records strength work, cardio, food and recovery, typed in or pulled from a wearable, and answers one question each morning: how hard should today be? The answer comes from a week of heart-rate variability measured against your own four-week baseline, never from one rough night. It runs on the web and as an iPhone app, with an Apple Watch app that logs a set with a double tap. I train this way myself, and I designed and built all of it: the data model, the wearable integrations, the AI coach, the watch app and every screen. It’s in beta on the web, with a cap on sign-ups, and in a private beta on the iPhone and watch.</p>
-          <p class="piece__built">Built with React, Vite, Supabase and Netlify Functions, Capacitor for the iPhone and SwiftUI for the watch, with Oura, Whoop and Strava over OAuth.</p>
         </div>
-        <table class="scorecard piece__measured">
-          <thead><tr><th scope="col">What was measured</th><th scope="col">Result</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Automated tests, all passing</th><td>3,617 in 330 files</td></tr>
-            <tr><th scope="row">Database tables where the database itself decides who may read each row (row-level security)</th><td>28 of 28</td></tr>
-            <tr><th scope="row">Passwords and keys found in the built app by the pre-release scan</th><td>0</td></tr>
-          </tbody>
-        </table>
-        <ul class="actions">
-          <li><a class="button button--primary" href="work/overtrained/" aria-label="Read the case study of 0VERTRAINED">Read the case study</a></li>
-          <li><a class="button" href="https://0vertrained.netlify.app/#/demo">See the demo</a></li>
-          <li><a class="button" href="https://github.com/0vertrained/0vertrained.exe" aria-label="Read the code of 0VERTRAINED">Read the code</a></li>
-        </ul>
-      </article>
+      </section>
 
-      <article class="piece" id="lattice" aria-labelledby="lattice-title">
-        <header class="piece__head">
-          <h3 class="piece__title" id="lattice-title" translate="no"><a href="work/lattice/">Lattice</a></h3>
-          <p class="piece__kind">Software that keeps a robot’s mission going when the route is blocked or the robot changes</p>
-        </header>
-        <figure class="walkthrough piece__media">
-          <video controls preload="none" playsinline width="1280" height="800" data-poster="assets/img/lattice/tour-opening-poster.webp" aria-label="Recording of the Lattice tour’s opening on the blocked aisle">
-            <source src="assets/video/lattice-tour-opening.mp4" type="video/mp4">
-            <a href="assets/video/lattice-tour-opening.mp4">Download the recording</a>.
-          </video>
-          <figcaption>The tour’s opening: the warehouse plan, the stretch of aisle the lidar found blocked, and the detour the planner found. 22 seconds, no sound.</figcaption>
-        </figure>
-        <div class="piece__text">
-          <p>Telling a robot what to do is the easy part. Keeping the goal when the plan breaks is the hard one. Here a rover inspecting a warehouse finds its aisle blocked. Lattice holds the mission, works out a detour and waits for a person to approve it, without repeating the inspection already done. At the stairs it hands over to a four-legged robot, which checks the rover’s camera evidence before carrying on. Every command is signed and expires, so a robot can’t act on a forged or stale order. The robots are simulated, and every run is recorded.</p>
-          <p class="piece__built">Built with Rust, React, TypeScript, C++20, ROS&nbsp;2, Nav2, Gazebo, MuJoCo, Python and PostgreSQL.</p>
+      <section class="scene scene--night" data-scene data-word="ENSEMBLE" data-at="2026-12-26T02:10:00-07:00" data-pan="-0.4" aria-labelledby="ensemble-title" style="--flat: #2e3751">
+        <div class="scene__gap"><picture class="still"><source media="(max-width: 47.99rem)" srcset="assets/img/day/ensemble-narrow.webp"><img src="assets/img/day/ensemble.webp" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="wall pair" id="ensemble">
+          <div id="work">
+            <h2 id="ensemble-title"><span class="said">Ensemble. </span>It solved 11 of 11 real changes. So did one agent, for a quarter of the cost.</h2>
+            <p class="lede"><span translate="no">Ensemble</span> is a team of AI agents that writes software and can’t grade its own work. I gave it real changes from open-source projects, scored by tests it never saw. Then I gave one agent the same jobs. <strong>Now every job goes to one agent first.</strong></p>
+            <div class="acts">
+              <a class="button button--main" href="work/ensemble/" aria-label="Read the case study of Ensemble"><span class="wide">Read the case study</span><span class="tight">Case study</span></a>
+              <a class="button" href="ensemble/"><span class="wide">Watch a recorded run</span><span class="tight">Watch a run</span></a>
+            </div>
+          </div>
+          <figure class="hung hung--lit" data-lamp="0.075">
+            <div class="hung__frame">
+              <video controls muted loop playsinline preload="none" width="1280" height="800" data-play data-poster="assets/img/ensemble/run.webp" aria-label="The Ensemble app playing back one run, from the request to the release note">
+                <source src="assets/video/ensemble-run.mp4" type="video/mp4">
+              </video>
+              <noscript><a href="assets/video/ensemble-run.mp4"><img src="assets/img/ensemble/run.webp" width="1280" height="800" loading="lazy" alt="Play the recording: the Ensemble app playing back one run, from the request to the release note"></a></noscript>
+            </div>
+            <figcaption class="hung__foot">One real run, played back by the app from its own log <button type="button" data-play-toggle hidden>Pause</button></figcaption>
+          </figure>
         </div>
-        <table class="scorecard piece__measured">
-          <thead><tr><th scope="col">What was measured</th><th scope="col">Result</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Finished inspections repeated after a detour or a handoff</th><td>0</td></tr>
-            <tr><th scope="row">Unclear, unsupported or hostile instructions that were refused or questioned instead of obeyed</th><td>24 of 24</td></tr>
-            <tr><th scope="row">Time to stop after the central system was cut off mid-drive, and drift afterward</th><td>0.34&nbsp;s, 1.76&nbsp;cm</td></tr>
-          </tbody>
-        </table>
-        <ul class="actions">
-          <li><a class="button button--primary" href="work/lattice/" aria-label="Read the case study of Lattice">Read the case study</a></li>
-          <li><a class="button" href="lattice/#adaptive">Explore the guided tour</a></li>
-          <li><a class="button" href="https://github.com/0vertrained/Lattice" aria-label="Read the code of Lattice">Read the code</a></li>
-        </ul>
-      </article>
-    </section>
+      </section>
 
-    <section class="experience" id="experience" aria-labelledby="experience-title">
-      <h2 class="experience__title" id="experience-title">Experience</h2>
-      <p>Four years as a software engineer at a bank. Nearly five before that in a hospital system, getting people through new software. I left JPMorgan Chase in October 2026 and have been building the projects above since.</p>
-      <ol class="roles" aria-label="Roles, most recent first">
-        <li>
-          <div class="roles__head">
-            <h3>JPMorgan Chase</h3>
-            <p class="roles__when">Plano, Texas · Oct 2022 – Oct 2026</p>
+      <section class="scene" data-scene data-word="CADUCEUS" data-at="2026-12-26T10:40:00-07:00" data-pan="0" aria-labelledby="caduceus-title" style="--flat: #adb3bb; --dx: -44px; --dy: 24px; --shade: 0.4">
+        <div class="scene__gap"><picture class="still"><source media="(max-width: 47.99rem)" srcset="assets/img/day/caduceus-narrow.webp"><img src="assets/img/day/caduceus.webp" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="wall pair" id="caduceus">
+          <div>
+            <h2 id="caduceus-title"><span class="said">Caduceus. </span>100% on clean cases. So I wrote messy ones.</h2>
+            <p class="lede"><span translate="no">Caduceus</span> reads a faxed referral, checks the chart against the insurer’s rules and drafts the approval request. On 36 messy cases it fell to 88.5%, with four unsafe errors. After fixes it’s 94.2%. <strong>The last two errors need a clinician’s decision, not mine.</strong></p>
+            <div class="acts">
+              <a class="button button--main" href="https://caduceusdemo.netlify.app/">Try the live demo</a>
+              <a class="button" href="work/caduceus/" aria-label="Read the case study of Caduceus"><span class="wide">Read the case study</span><span class="tight">Case study</span></a>
+            </div>
           </div>
-          <p class="roles__title">Software Engineer I, then Software Engineer II from January 2024</p>
-          <dl class="facts roles__marks">
-            <div><dt>Helped launch</dt><dd>A customer-facing application that brought the average time to open an account down from more than an hour to about fifteen minutes</dd></div>
-            <div><dt>Led</dt><dd>A team of eight for about six months, as interim lead</dd></div>
-            <div><dt>Built with</dt><dd>Java, Spring Boot, Kafka, server-sent events, React, TypeScript</dd></div>
-          </dl>
-          <div class="roles__story">
-            <p>I started on the back end: Java and Spring Boot services wired to the bank’s internal systems, and the React and TypeScript screens in front of them, which I designed, tested and released. As an Engineer II I helped launch a customer-facing application that cut the average time to open an account from more than an hour to about fifteen minutes. I sat with bankers while they opened accounts, then fixed what confused them.</p>
-            <p>My team owned three of the services behind it until we handed them off, and I was on call for them. One was a proxy. One gathered everything a new application needs from the bank’s internal systems and returned it in a single response, so the page made one request instead of many. The third listened to a stream of status events in Kafka and pushed each one to the browser as it happened, over server-sent events, so a customer saw their application move without refreshing the page.</p>
-            <p>We also built something for the engineers who came after us: a drag-and-drop page builder for the bank’s internal UI library. You arrange components on a canvas and download a starter project with the code already written, so a new developer picks up the syntax and the coding standards from something that works.</p>
-            <p>For about six months I was interim lead of the team of eight: code review, mentoring, running the sprints, and planning with product management what to build next. In that time we shipped the first version of a tool for one of the harder moments a bank handles. A customer or a beneficiary reports a death online in a few steps, and a member of the bank’s staff takes it from there, collecting the documents and seeing the accounts closed or transferred.</p>
-            <p>From the second half of 2025 I worked with AI coding agents every day, and the team used the skills I wrote for them.</p>
-          </div>
-        </li>
-        <li>
-          <div class="roles__head">
-            <h3>Presbyterian Healthcare Services</h3>
-            <p class="roles__when">Albuquerque, New Mexico · Oct 2016 – Jul 2021</p>
-          </div>
-          <p class="roles__title">Business Informatics III</p>
-          <dl class="facts roles__marks">
-            <div><dt>Trained</dt><dd>More than 600 staff across 100 departments</dd></div>
-            <div><dt>Systems</dt><dd>Epic Referrals and Cadence, in the specialty clinics and radiology</dd></div>
-            <div><dt>Tested</dt><dd>Epic upgrades, in user acceptance testing</dd></div>
-          </dl>
-          <div class="roles__story">
-            <p>Nearly five years on the hospital side of the screen. My work was the gap between a doctor ordering a referral and the patient getting an appointment, in the specialty clinics and in radiology. I found out what the clinics needed, worked with the analysts who configure Epic, the hospital’s records system, until its referral and scheduling tools did it, and then trained more than 600 staff across 100 departments to use them. That is where I learned that software only counts once the person at the desk reaches for it. I also took part in testing Epic upgrades before they went live, writing up defects and helping see them resolved.</p>
-            <p>Referrals are where prior authorization begins. Caduceus is the tool I would have wanted beside that desk.</p>
-          </div>
-        </li>
-        <li>
-          <div class="roles__head">
-            <h3>App Academy</h3>
-            <p class="roles__when">2022</p>
-          </div>
-          <p class="roles__title">Full-stack software engineering program, 1,000 hours</p>
-          <div class="roles__story">
-            <p>My bridge from the hospital side to the engineering side.</p>
-          </div>
-        </li>
-      </ol>
-      <ul class="actions">
-        <li><a class="button" href="assets/Rami-Martinez-AI-Engineer.pdf" download>Download the résumé (PDF)</a></li>
-      </ul>
-    </section>
+          <figure class="hung" data-lamp="0.05">
+            <div class="hung__frame">
+              <video controls muted loop playsinline preload="none" width="1280" height="800" data-play data-poster="assets/img/caduceus/evidence-loop.webp" aria-label="A case in Caduceus. On the left are the insurer’s criteria, three of four met. Choosing one opens the page of the chart behind it on the right, with the sentence that supports it highlighted">
+                <source src="assets/video/caduceus-evidence.mp4" type="video/mp4">
+              </video>
+              <noscript><a href="assets/video/caduceus-evidence.mp4"><img src="assets/img/caduceus/evidence-loop.webp" width="1280" height="800" loading="lazy" alt="Play the recording: a case in Caduceus. On the left are the insurer’s criteria, three of four met. Choosing one opens the page of the chart behind it on the right, with the sentence that supports it highlighted"></a></noscript>
+            </div>
+            <figcaption class="hung__foot">Every judgment opens the sentence behind it. The patients are made up <button type="button" data-play-toggle hidden>Pause</button></figcaption>
+          </figure>
+        </div>
+      </section>
 
-    <section class="contact" id="contact" aria-labelledby="contact-title">
-      <h2 class="contact__title" id="contact-title">Contact</h2>
-      <p>If you’re building AI that people have to rely on, I’d like to hear about it. The quickest way to reach me is a message on LinkedIn, and my email is on the résumé if you’d rather write. The code for Caduceus, Ensemble, Switchyard, <span translate="no">0VERTRAINED</span>, Lattice and this page is on <a href="https://github.com/0vertrained">GitHub</a>.</p>
-      <ul class="actions">
-        <li><a class="button button--primary" href="https://www.linkedin.com/in/rami-m-2931099b">Message me on LinkedIn</a></li>
-        <li><a class="button" href="assets/Rami-Martinez-AI-Engineer.pdf" download>Download the résumé (PDF)</a></li>
-      </ul>
-    </section>
-  </main>
+      <section class="scene" data-scene data-word="SWITCHYARD" data-at="2026-12-26T12:00:00-07:00" data-pan="0.2" aria-labelledby="switchyard-title" style="--flat: #d4d5d6; --dx: -39px; --dy: 27px; --shade: 0.4">
+        <div class="scene__gap"><picture class="still"><source media="(max-width: 47.99rem)" srcset="assets/img/day/switchyard-narrow.webp"><img src="assets/img/day/switchyard.webp" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="wall pair" id="switchyard">
+          <div>
+            <h2 id="switchyard-title"><span class="said">Switchyard. </span>It proved my own default model wrong.</h2>
+            <p class="lede"><span translate="no">Switchyard</span> is an LLM gateway that grades models on real traffic. On 142 of Ensemble’s own calls, the cheap model passed 43–45%. The one it uses now passes 91–94%, for a third of a cent a call. <strong>I also built a router that learns which model to pick. It couldn’t beat the best single model, so I didn’t ship it.</strong></p>
+            <div class="acts">
+              <a class="button button--main" href="work/switchyard/" aria-label="Read the case study of Switchyard"><span class="wide">Read the case study</span><span class="tight">Case study</span></a>
+              <a class="button" href="https://github.com/0vertrained/Switchyard/blob/main/docs/results.md">See every result</a>
+            </div>
+          </div>
+          <figure class="pegs" aria-labelledby="pegs-title">
+            <p class="pegs__title" id="pegs-title">Answers that passed, against the cost of a prompt</p>
+            <table class="said">
+              <caption>Five models on the same 82 of Ensemble’s prompts</caption>
+              <thead><tr><th scope="col">Model</th><th scope="col">Passed</th><th scope="col">Cost a prompt</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Claude Haiku 5.5, the one it uses now</th><td>94%</td><td>$0.0037</td></tr>
+                <tr><th scope="row">GLM 5.4</th><td>71%</td><td>$0.055</td></tr>
+                <tr><th scope="row">Kimi K2.7 Code</th><td>70%</td><td>$0.022</td></tr>
+                <tr><th scope="row">DeepSeek V4.1 Flash</th><td>65%</td><td>$0.0061</td></tr>
+                <tr><th scope="row">Gemma 4 31B, the default until then</th><td>43%</td><td>$0.0018</td></tr>
+                <tr><th scope="row">The best router possible, in hindsight</th><td>100%</td><td>$0.0041</td></tr>
+              </tbody>
+            </table>
+            <div class="pegs__board" aria-hidden="true">
+              <p class="pegs__line" style="--v:100"><span>100%</span></p>
+              <p class="pegs__line" style="--v:80"><span>80%</span></p>
+              <p class="pegs__line" style="--v:60"><span>60%</span></p>
+              <p class="pegs__line" style="--v:40"><span>40%</span></p>
+              <p class="pegs__cost" style="--h:0">$0.001</p>
+              <p class="pegs__cost pegs__cost--between" style="--h:23.9">$0.003</p>
+              <p class="pegs__cost" style="--h:50">$0.01</p>
+              <p class="pegs__cost pegs__cost--between" style="--h:73.9">$0.03</p>
+              <p class="pegs__cost" style="--h:97">$0.10</p>
+              <p class="peg peg--ghost" style="--h:30.6;--v:100"><i></i><span class="peg__right">The best router possible, in hindsight</span></p>
+              <p class="peg peg--best" style="--h:28.4;--v:94"><i></i><span class="peg__right">Claude Haiku 5.5, 94%</span></p>
+              <p class="peg peg--deepseek" style="--h:39.3;--v:65"><i></i><span class="peg__up">DeepSeek V4.1 Flash, 65%</span></p>
+              <p class="peg peg--kimi" style="--h:67.1;--v:70"><i></i><span class="peg__up">Kimi K2.7 Code, 70%</span></p>
+              <p class="peg peg--glm" style="--h:87;--v:71"><i></i><span class="peg__up">GLM 5.4, 71%</span></p>
+              <p class="peg peg--old" style="--h:12.8;--v:43"><i></i><span class="peg__right">Gemma 4 31B, 43%: my default until then</span></p>
+            </div>
+          </figure>
+        </div>
+      </section>
 
-  <footer class="colophon">
-    <p>© 2026 Rami Martinez. Set in Archivo and Source Serif&nbsp;4. The light on my name is the light in Santa Fe right now: the sun’s position comes from NOAA’s solar equations and the moon’s from a short series, worked out in your browser. Nothing about your visit is tracked.</p>
-  </footer>
+      <section class="scene" data-scene data-word="EXPERIENCE" data-at="2026-12-26T16:18:00-07:00" data-pan="-0.2" aria-labelledby="experience-title" style="--flat: #e9e2d9">
+        <div class="scene__gap"><picture class="still"><source media="(max-width: 47.99rem)" srcset="assets/img/day/experience-narrow.webp"><img src="assets/img/day/experience.webp" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="wall" id="experience">
+          <div class="pair">
+            <div>
+              <h2 id="experience-title"><span class="said">Experience. </span>The work I can’t screenshot.</h2>
+              <p class="lede">Four years at JPMorgan Chase, on the application customers use to open an account. I was on call for three services, and interim lead of our team of eight for six months. <strong>I sat with bankers while they opened accounts, then fixed what confused them.</strong></p>
+              <p class="lede">Before that, nearly five years at Presbyterian Healthcare Services, training more than 600 people on software they needed that day.</p>
+              <div class="acts">
+                <a class="button button--main" href="work/experience/">Read about the work</a>
+                <a class="button" href="assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé<span class="wide">, one page</span></a>
+              </div>
+            </div>
+            <figure class="plan" aria-labelledby="plan-title">
+              <p class="plan__title" id="plan-title">Two of the services behind the page</p>
+              <p class="said">Four internal systems feed the aggregator, which turns many calls into one response for the customer’s page. Kafka carries status events as an application moves, and the event adapter pushes each one to the browser as it happens. The average time to open an account went from more than an hour to about 15 minutes.</p>
+              <div class="plan__board" aria-hidden="true">
+                <div class="plan__sources"><p class="plate">Internal system</p><p class="plate">Internal system</p><p class="plate">Internal system</p><p class="plate">Internal system</p></div>
+                <svg class="plan__wire plan__wire--in" viewBox="0 0 48 100" preserveAspectRatio="none"><path d="M0 10H24V50M0 37H24M0 63H24M0 90H24V50H48"/></svg><i class="plan__head plan__wire--in"></i>
+                <p class="plate plan__aggregator"><b>Aggregator</b>Many calls become one response</p>
+                <svg class="plan__wire plan__wire--out" viewBox="0 0 48 100" preserveAspectRatio="none"><path d="M0 50H48"/></svg><i class="plan__head plan__wire--out"></i>
+                <p class="plate plan__events"><b>Kafka</b>Status events, as an application moves</p>
+                <svg class="plan__wire plan__wire--events" viewBox="0 0 48 100" preserveAspectRatio="none"><path d="M0 50H48"/></svg><i class="plan__head plan__wire--events"></i>
+                <p class="plate plan__adapter"><b>Event adapter</b>Pushes each one to the browser as it happens</p>
+                <svg class="plan__wire plan__wire--push" viewBox="0 0 48 100" preserveAspectRatio="none"><path d="M0 50H48"/></svg><i class="plan__head plan__wire--push"></i>
+                <i class="plan__turn plan__turn--down"></i><i class="plan__turn plan__turn--up"></i>
+                <div class="plate plan__page">
+                  <p><b>The customer’s page</b>Average time to open an account:</p>
+                  <div class="plan__times"><p class="plan__was">More than <b>an hour</b></p><svg viewBox="0 0 16 28" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 0V26M2.5 19 8 26.5 13.5 19"/></svg><p>About <b>15 minutes</b></p></div>
+                </div>
+              </div>
+            </figure>
+          </div>
+          <ol class="posts" aria-label="Where I’ve worked, most recent first">
+            <li><h3>JPMorgan Chase</h3><p>Software Engineer I, then II from January 2024</p><p class="posts__when">Oct 2022 – Oct 2026, Plano, Texas</p></li>
+            <li><h3>Presbyterian Healthcare Services</h3><p>Business Informatics III</p><p class="posts__when">Oct 2016 – Jul 2021, Albuquerque, New Mexico</p></li>
+            <li><h3>App Academy</h3><p>Full-stack software engineering, 1,000 hours</p><p class="posts__when">2022, between the two</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="scene scene--night" data-scene data-word="MORE" data-at="2026-12-26T20:49:00-07:00" data-pan="1" aria-label="More work" style="--flat: #293357">
+        <div class="scene__gap"><picture class="still"><source media="(max-width: 47.99rem)" srcset="assets/img/day/more-narrow.webp"><img src="assets/img/day/more.webp" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="wall pair pair--more" id="more">
+          <article id="lattice" aria-labelledby="lattice-title">
+            <div class="more__show">
+              <figure class="hung hung--lit" data-lamp="0.06">
+                <div class="hung__frame">
+                  <video controls muted loop playsinline preload="none" width="1280" height="800" data-play data-poster="assets/img/lattice/tour-dark.webp" aria-label="The opening of the Lattice tour: a warehouse plan, the stretch of aisle found blocked, and the detour">
+                    <source src="assets/video/lattice-tour-dark.mp4" type="video/mp4">
+                  </video>
+                  <noscript><a href="assets/video/lattice-tour-dark.mp4"><img src="assets/img/lattice/tour-dark.webp" width="1280" height="800" loading="lazy" alt="Play the recording: the opening of the Lattice tour: a warehouse plan, the stretch of aisle found blocked, and the detour"></a></noscript>
+                </div>
+                <figcaption class="hung__foot">The robots are simulated, and every run is recorded <button type="button" data-play-toggle hidden>Pause</button></figcaption>
+              </figure>
+            </div>
+            <h3 id="lattice-title"><span class="said">Lattice. </span>The robot is blocked. The mission isn’t.</h3>
+            <p class="lede"><span translate="no">Lattice</span> keeps a robot’s mission going when the plan breaks. A rover finds its aisle blocked; Lattice works out a detour and waits for a person to approve it. At the stairs it hands over to a four-legged robot, and nothing is inspected twice.</p>
+            <div class="acts">
+              <a class="button button--main" href="lattice/#adaptive">Take the guided tour</a>
+              <a class="button" href="work/lattice/" aria-label="Read the case study of Lattice"><span class="wide">Read the case study</span><span class="tight">Case study</span></a>
+            </div>
+          </article>
+          <article id="overtrained" aria-labelledby="overtrained-title">
+            <div class="more__show">
+              <ul class="phones">
+                <li class="hung hung--lit" data-lamp="0.03"><div class="hung__frame"><img src="assets/img/overtrained/recovery-dark.webp" width="540" height="1169" loading="lazy" decoding="async" alt="Recovery in 0VERTRAINED: the score’s seven-day trend, then heart-rate variability, resting heart rate, sleep and temperature, each against its baseline."></div></li>
+                <li class="hung hung--lit" data-lamp="0.03"><div class="hung__frame"><img src="assets/img/overtrained/today-dark.webp" width="540" height="1169" loading="lazy" decoding="async" alt="The Today screen on a Monday: the day’s call, Push at 97, over the session it suggests."></div></li>
+                <li class="hung hung--lit" data-lamp="0.03"><div class="hung__frame"><img src="assets/img/overtrained/session-dark.webp" width="540" height="1169" loading="lazy" decoding="async" alt="A session on barbell bench press, with last time’s sets and today’s target."></div></li>
+              </ul>
+            </div>
+            <h3 id="overtrained-title"><span class="said">0VERTRAINED. </span>One number each morning: how hard to train.</h3>
+            <p class="lede"><span translate="no">0VERTRAINED</span> is a training app for people who lift and race. Its number comes from a week of heart-rate variability against your own four-week baseline, never from one rough night. I designed and built all of it, down to the watch app and the AI coach.</p>
+            <div class="acts">
+              <a class="button button--main" href="https://0vertrained.netlify.app/#/demo">See the demo</a>
+              <a class="button" href="work/overtrained/" aria-label="Read the case study of 0VERTRAINED"><span class="wide">Read the case study</span><span class="tight">Case study</span></a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="scene" data-scene data-word="MARTINEZ" data-at="2026-12-27T07:32:00-07:00" data-pan="1" aria-labelledby="about-title" style="--flat: #9a90a3">
+        <div class="scene__gap"><picture class="still"><source media="(max-width: 47.99rem)" srcset="assets/img/day/about-narrow.webp"><img src="assets/img/day/about.webp" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="wall pair pair--about" id="about">
+          <div class="about__text">
+            <h2 id="about-title">Why it has to show its work.</h2>
+            <p>I learned that in a hospital. For nearly five years at Presbyterian Healthcare Services I helped more than 600 people learn software they needed that day, with patients waiting. Nobody cared how clever a tool was. They cared whether they could trust it.</p>
+            <p>Then I spent four years at JPMorgan Chase, building for customers who had the same question about their money. I helped launch an account-opening application that cut the average time from more than an hour to about fifteen minutes. I was on call for three services, was interim lead of our team of eight for six months, and wrote the agent skills the team used when we started coding with AI.</p>
+            <p>Now I build AI products from the database to the screen and hold them to that standard. I work with coding agents every day, set the architecture and the tests myself, and check what comes back. I test on cases a model has never seen, keep private data where it belongs, and publish what fails. When my team of agents turned out no better than a single agent on small jobs, I said so, and changed the product.</p>
+          </div>
+          <div>
+            <dl class="facts">
+              <div><dt>Based in</dt><dd>Santa Fe, New Mexico</dd></div>
+              <div><dt>Looking for</dt><dd>A new role, starting now: AI, full-stack or front-end engineering, or forward-deployed and solutions work</dd></div>
+              <div><dt>Where</dt><dd>On site in San Francisco (I’m open to relocating), Santa Fe or Albuquerque, or remote</dd></div>
+            </dl>
+            <div class="contact" id="contact">
+              <h3>Building AI that people have to rely on?</h3>
+              <p>I’d like to hear about it. The quickest way to reach me is a message on LinkedIn, and my email is on the résumé.</p>
+              <div class="acts">
+                <a class="button button--main" href="https://www.linkedin.com/in/rami-m-2931099b">Message me on LinkedIn</a>
+                <a class="button" href="assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé<span class="wide">, one page</span></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="colophon page">
+      <div class="colophon__in">
+        <p><span class="live">The top of this page is lit by the sun or moon over Santa Fe as it stands right now, and each scene after it by its own hour of December 26, 2026. NOAA’s solar equations, a short series for the moon and the Hipparcos star catalog are worked out in your browser.</span><span class="stills">These are stills of December 26, 2026 in Santa Fe. In a browser that can draw it, the light is live.</span> The ridgeline is the real one, from elevation data; its snow and trees were painted with an image model.</p>
+        <p>© 2026 Rami Martinez. Set in Archivo. Nothing about your visit is tracked. The code for all of it is on <a href="https://github.com/0vertrained">GitHub</a>.</p>
+        <button type="button" data-track-toggle hidden>Show what a computer picks out of the view</button>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>

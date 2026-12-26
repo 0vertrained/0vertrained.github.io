@@ -1,9 +1,9 @@
-// Blob tracking over the view east. Each time the hero draws, this looks at the picture itself, wherever the
-// view shows past the plaster, and finds the things that stand out bright against what is round them: snow on
-// the peaks, a lit window, the moon, a star. It keeps a few of them boxed, labels each with its bearing and its
-// height above the horizon, and joins them with lines. Every few seconds it lets one go and takes up another,
-// and it follows them when the hour is dragged. The reader's pointer over the view is followed the same way.
-// Nothing it draws covers the plaster: the boxes and lines pass behind the name, as the view does.
+// Blob tracking over the view east, for a reader who asks for it at the foot of the page. When the picture comes
+// to rest, this looks at the picture itself, wherever the view shows past the plaster, and finds the things that
+// stand out bright against what is round them: snow on the peaks, a lit window, the moon, a star. It keeps a few
+// of them boxed, labels each with its bearing and its height above the horizon, and joins them with lines. Every
+// few seconds it lets one go and takes up another. The reader's pointer over the view is followed the same way.
+// Nothing it draws covers the plaster: the boxes and lines pass behind the letters, as the view does.
 
 const SLOTS = { wide: 6, narrow: 3 }; // how many it follows at once
 const DWELL = 3600; // milliseconds between letting one go and taking up another
@@ -20,7 +20,7 @@ const bearing = (az) => `${(((az % 360) + 360) % 360).toFixed(1).padStart(5, "0"
 const height = (alt) => `${alt < 0 ? "−" : "+"}${Math.abs(alt).toFixed(1)}°`;
 
 /**
- * `scene` is the hero's scene (scene.js), which hands over small copies of the picture it has drawn, and `layer`
+ * `scene` is the page's scene (scene.js), which hands over small copies of the picture it has drawn, and `layer`
  * the canvas over it that the boxes go on. `landmarks` are named things with a bearing and a height, such as
  * the summits; a find that lands on one takes its name. `skyline` gives the height of the land at a bearing,
  * which is where the scene's sky ends.
@@ -70,25 +70,16 @@ export function createTracker(root, scene, layer, { landmarks = [], skyline = nu
     }
   }
 
-  /** The plaster's outline at a third of the scene's size, from the coverage the scene baked. */
+  /** The plaster's outline, a cell for every few pixels of the scene, as the scene gives it. */
   function outline(g) {
-    const step = 3;
-    const w = Math.ceil(g.width / step);
-    const h = Math.ceil(g.height / step);
+    const { w, h, step, alpha } = g.cover;
     const image = new ImageData(w, h);
-    const baked = g.plaster.data;
-    for (let y = 0; y < h; y++) {
-      const row = Math.min(g.height - 1, y * step + 1) * g.width;
-      for (let x = 0; x < w; x++) {
-        const covered = baked[(row + Math.min(g.width - 1, x * step + 1)) * 4 + 2];
-        image.data[(y * w + x) * 4 + 3] = covered > 0.02 ? 255 : 0;
-      }
-    }
+    for (let i = 0; i < alpha.length; i++) image.data[i * 4 + 3] = alpha[i];
     cover = document.createElement("canvas");
     cover.width = w;
     cover.height = h;
     cover.getContext("2d").putImageData(image, 0, 0);
-    coverData = { alpha: image.data, w, h, step };
+    coverData = { alpha, w, h, step };
     plan = null;
   }
 
@@ -100,19 +91,19 @@ export function createTracker(root, scene, layer, { landmarks = [], skyline = nu
       const dy = i === 3 ? -room : i === 4 ? room : 0;
       const x = clamp(Math.round((px + dx) / step), 0, w - 1);
       const y = clamp(Math.round((py + dy) / step), 0, h - 1);
-      if (alpha[(y * w + x) * 4 + 3]) return false;
+      if (alpha[y * w + x]) return false;
     }
     return true;
   }
 
   /**
    * What each cell of a copy `aw` by `ah` (its top rows, down to the wall) shows: sky, land, the ridge between
-   * them, or nothing to look at, which is the plaster, a margin round it, the hero's edges and what lies behind
-   * its links. With that go running counts of the sky cells and of the land cells, so that how many lie in any
+   * them, or nothing to look at, which is the plaster, a margin round it, the window's edges and what lies behind
+   * the links. With that go running counts of the sky cells and of the land cells, so that how many lie in any
    * rectangle is four look-ups.
    */
   function planFor(g, aw, ah, cellX, cellY) {
-    const key = `${aw}x${ah}:${clear.map((r) => `${Math.round(r.x0)},${Math.round(r.y0)},${Math.round(r.x1)},${Math.round(r.y1)}`).join(";")}`;
+    const key = `${aw}x${ah}:${g.top}:${clear.map((r) => `${Math.round(r.x0)},${Math.round(r.y0)},${Math.round(r.x1)},${Math.round(r.y1)}`).join(";")}`;
     if (plan?.key === key) return plan;
     const k = g.width / box.width;
     const stride = aw + 1;
@@ -132,7 +123,7 @@ export function createTracker(root, scene, layer, { landmarks = [], skyline = nu
       let land = 0;
       for (let x = 0; x < aw; x++) {
         const px = (x + 0.5) * cellX;
-        const edge = y < 2 || y >= ah - 1 || x < 2 || x >= aw - 2;
+        const edge = py < g.top + 2 * cellY || y >= ah - 1 || x < 2 || x >= aw - 2;
         if (!edge && open(px, py, 10 * k) && !clear.some((r) => px > r.x0 && px < r.x1 && py > r.y0 && py < r.y1)) {
           const highest = Math.min(crest[Math.max(0, x - 1)], crest[x], crest[Math.min(aw - 1, x + 1)]);
           const lowest = Math.max(crest[Math.max(0, x - 1)], crest[x], crest[Math.min(aw - 1, x + 1)]);
@@ -160,8 +151,8 @@ export function createTracker(root, scene, layer, { landmarks = [], skyline = nu
   const live = () => tracks.filter((t) => !t.leaving);
 
   /**
-   * While the hour is dragged the scene draws every frame; a look every tenth of a second is plenty, and on a
-   * slow machine fewer, so that reading never takes more than a sixth of the time.
+   * A look every tenth of a second is plenty, and on a slow machine fewer, so that reading never takes more
+   * than a sixth of the time.
    */
   function lookSoon() {
     if (!lookTimer) lookTimer = setTimeout(look, Math.max(0, Math.max(110, reading * 6) - (performance.now() - lastLook)));
@@ -195,7 +186,7 @@ export function createTracker(root, scene, layer, { landmarks = [], skyline = nu
     const cellX = g.width / aw;
     const cellY = g.height / rows;
     // Only the rows above the top of the wall hold any view.
-    const ah = Math.min(rows, Math.floor(g.plaster.parapet / cellY));
+    const ah = Math.min(rows, Math.floor(g.parapet / cellY));
     if (ah < 8) return;
     const { kind, skyCount, landCount } = planFor(g, aw, ah, cellX, cellY);
 
@@ -423,7 +414,7 @@ export function createTracker(root, scene, layer, { landmarks = [], skyline = nu
   function turn() {
     if (!enabled || !visible || document.hidden || calm.matches) return;
     const now = performance.now();
-    if (now - lastScene < 1500) return; // the hour is being moved: the picture is doing the changing
+    if (now - lastScene < 1500) return; // the picture has only just come to rest
     const held = live();
     const gap = Math.max(60, box.width * 0.07);
     const another = finds.some((f) => held.every((t) => apart(f, { x: t.tx, y: t.ty }, gap)));
@@ -468,10 +459,11 @@ export function createTracker(root, scene, layer, { landmarks = [], skyline = nu
     return work.lum[row * grid.aw + column];
   }
 
-  /** Whether a rectangle of the page lies wholly over the view: clear of the plaster, the hero's edges and its links. */
+  /** Whether a rectangle of the page lies wholly over the view: clear of the plaster, the window's edges and the links. */
   function overView({ x0, x1, y0, y1 }) {
-    if (!geometry || x0 < 6 || x1 > box.width - 6 || y0 < 6) return false;
+    if (!geometry) return false;
     const k = geometry.width / box.width;
+    if (x0 < 6 || x1 > box.width - 6 || y0 < geometry.top / k + 6) return false;
     if (clear.some((r) => x1 * k > r.x0 && x0 * k < r.x1 && y1 * k > r.y0 && y0 * k < r.y1)) return false;
     for (const fx of [0, 0.5, 1]) {
       for (const fy of [0, 1]) {
@@ -628,7 +620,8 @@ export function createTracker(root, scene, layer, { landmarks = [], skyline = nu
     // Rub out whatever fell on the plaster, so everything passes behind the name.
     if (cover) {
       ctx.globalCompositeOperation = "destination-out";
-      ctx.drawImage(cover, 0, 0, box.width, box.height);
+      const cell = (coverData.step * box.width) / geometry.width;
+      ctx.drawImage(cover, 0, 0, cover.width * cell, cover.height * cell);
       ctx.globalCompositeOperation = "source-over";
     }
 
@@ -660,7 +653,7 @@ export function createTracker(root, scene, layer, { landmarks = [], skyline = nu
     const x = event.clientX - box.left;
     const y = event.clientY - box.top;
     const overControl = event.target instanceof Element && event.target.closest("a, button, input");
-    const inside = !overControl && x > 0 && x < box.width && y > 0 && y * k < g.plaster.parapet && open(x * k, y * k, 4 * k);
+    const inside = !overControl && x > 0 && x < box.width && y * k > g.top && y * k < g.parapet && open(x * k, y * k, 4 * k);
     if (!pointer) pointer = { x, y, w: 0, h: 0, presence: 0, inside: false, name: "" };
     pointer.inside = inside;
     if (inside) {
@@ -701,7 +694,7 @@ export function createTracker(root, scene, layer, { landmarks = [], skyline = nu
       pictures++;
       lookSoon();
     },
-    /** The hero has changed size: start again from the next picture. */
+    /** The picture is moving, or has changed size: start again from the next one that rests. */
     resize() {
       measure();
       tracks.length = 0;

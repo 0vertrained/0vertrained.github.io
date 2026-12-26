@@ -1,0 +1,1636 @@
+/* The front page: one day in Santa Fe. A plaster wall stands in front of the mountains, a word stands on its
+   parapet, and what I've made hangs below, lit by the hour it belongs to. The picture is drawn by day.js on a
+   canvas that stays put while the page scrolls over it; this file lays the page on the wall.
+
+   Everything vertical is measured from the parapet: --parapet in the opening, --dock once the wall has come up. */
+
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+/* The same file, pinned to its widest, heaviest instance for the letters cast in plaster. */
+@font-face {
+  font-family: "Archivo Relief";
+  src: url("../fonts/archivo.woff2") format("woff2");
+  font-weight: 900;
+  font-stretch: 125%;
+  font-display: block;
+}
+
+:root {
+  color-scheme: light;
+  --ink: #141a21;
+  --soft-share: 82%;
+  --soft: color-mix(in srgb, var(--ink) var(--soft-share), transparent);
+  --line: color-mix(in srgb, var(--ink) 26%, transparent);
+  --wall: #dcd8d1;
+  --paper: #ffffff; /* what the ink stands on at its clearest: the label of a filled button leans to it */
+  --sky-ink: #141a21;
+  --sky-halo: 226 232 240;
+  --sun: #e3a91f;
+  --plate: #fbf8f1;
+  --plate-ink: #141a21;
+  --plate-soft: #4a4f55;
+
+  /* Where a shadow falls on the wall, and how dark; day.js moves it with the sun. */
+  --dx: 0px;
+  --dy: 10px;
+  --shade: 0.3;
+
+  --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --gutter: clamp(1.25rem, 3.9vw, 3.5rem);
+  --wide: 96rem;
+  --bar: 4.75rem;
+  --dock: clamp(9.5rem, 32svh, 24rem);
+  --parapet: max(var(--dock), min(54.7svh, 100svh - 26.25rem));
+  --below: 4rem; /* from the parapet down to the words */
+  --rest: calc(var(--dock) + var(--below));
+  --gap: 62svh; /* bare wall between two scenes, while the hours pass */
+}
+
+/* On a large screen the whole page grows a little with it. */
+html {
+  font-size: clamp(100%, 50% + 0.55vw, 137.5%);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  background: var(--wall);
+  scroll-padding-top: var(--rest);
+}
+
+html.dark {
+  --ink: #eef1ec;
+  --wall: #2c3450;
+  --paper: #0a0e1a;
+}
+
+html.sky-dark {
+  --sky-ink: #eef1ec;
+  --sky-halo: 10 14 26;
+}
+
+@media (max-width: 78rem) {
+  :root {
+    --parapet: max(var(--dock), min(54.7svh, 100svh - 27.75rem));
+  }
+}
+
+@media (max-width: 47.99rem) {
+  :root {
+    --bar: 3.75rem;
+    --dock: clamp(8.25rem, 23.5svh, 13rem);
+    --parapet: max(var(--dock), 43svh);
+    --below: 2.75rem;
+    --gap: 58svh;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font: 450 1.125rem/1.5 var(--sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+  padding: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+img,
+video,
+svg,
+canvas {
+  display: block;
+}
+
+h1,
+h2 {
+  font: 680 2.75rem/1.06 var(--sans);
+  font-stretch: 106%;
+  letter-spacing: -0.014em;
+  text-wrap: balance;
+}
+
+h3 {
+  font: 680 1.75rem/1.12 var(--sans);
+  font-stretch: 105%;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Said to people who listen to the page, where the eye has the plaster or the picture. */
+.said {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip {
+  position: fixed;
+  z-index: 10;
+  left: 1rem;
+  top: 1rem;
+  padding: 0.75rem 1rem;
+  background: #141a21;
+  color: #eef1ec;
+  font-weight: 620;
+  text-decoration: none;
+  transform: translateY(-300%);
+}
+
+.skip:focus-visible {
+  outline-color: #eef1ec;
+  outline-offset: -6px;
+  transform: none;
+}
+
+/* ---------- The picture, and the page over it ---------- */
+
+.day {
+  position: relative;
+  overflow-x: clip;
+  background: var(--wall); /* until the picture is there, and under it */
+}
+
+/* The picture is taller than the window by as much as the wall has to come up. It scrolls with the page until
+   the parapet reaches its place near the top, and stays there; the browser does that itself, so the words and
+   the wall move as one. The front copies the picture down to the letters' feet, and the page slides under it. */
+.stage,
+.front {
+  position: sticky;
+  z-index: 0;
+  top: calc(var(--dock) - var(--parapet));
+  width: 100%;
+  height: calc(100lvh + var(--parapet) - var(--dock));
+  margin-bottom: calc(-100lvh - var(--parapet) + var(--dock));
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.front {
+  z-index: 2;
+  height: calc(var(--parapet) + var(--below));
+  margin-bottom: calc(-1 * (var(--parapet) + var(--below)));
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 2rem), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 2rem), transparent);
+}
+
+.drawn .stage,
+.drawn .front {
+  opacity: 1;
+}
+
+/* The boxes of the blob tracking (track.js), over the view and behind the letters. */
+.watch {
+  position: sticky;
+  z-index: 2;
+  top: calc(var(--dock) - var(--parapet));
+  width: 100%;
+  height: calc(var(--parapet) + var(--below));
+  margin-bottom: calc(-1 * (var(--parapet) + var(--below)));
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.day--watched .watch {
+  opacity: 1;
+}
+
+.page {
+  position: relative;
+  z-index: 1;
+  transition: opacity 0.16s ease;
+}
+
+.page--away {
+  opacity: 0;
+}
+
+.scene {
+  position: relative;
+}
+
+/* day.js sets the ink, and how strong the quieter text is, on each scene in sight, so what follows from them is
+   worked out there. */
+.scene,
+.colophon {
+  --soft: color-mix(in srgb, var(--ink) var(--soft-share), transparent);
+  --line: color-mix(in srgb, var(--ink) 26%, transparent);
+  color: var(--ink);
+}
+
+.scene__gap {
+  position: relative;
+  height: var(--gap);
+}
+
+.wall {
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 3.5rem;
+  align-items: start;
+}
+
+.lede {
+  max-width: 47ch;
+  margin-top: 1.125rem;
+  color: var(--soft);
+}
+
+.lede + .lede {
+  margin-top: 1rem;
+}
+
+.lede strong,
+.proofs strong {
+  color: var(--ink);
+  font-weight: 650;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.625rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 3rem;
+  padding: 0 1.25rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  color: var(--ink);
+  font: 650 1rem/1.2 var(--sans);
+  font-stretch: 103%;
+  text-decoration: none;
+}
+
+.tight {
+  display: none;
+}
+
+.button--main {
+  background: var(--ink);
+  color: color-mix(in srgb, var(--wall) 40%, var(--paper));
+}
+
+.button:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+}
+
+/* ---------- The bar over the sky ---------- */
+
+.top {
+  position: fixed;
+  z-index: 3;
+  inset: 0 0 auto;
+  height: calc(var(--bar) + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
+  color: var(--sky-ink);
+  pointer-events: none;
+  text-shadow: 0 0 0.25rem rgb(var(--sky-halo) / 0.5), 0 0 1rem rgb(var(--sky-halo) / 0.5);
+}
+
+.top__in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  height: var(--bar);
+  max-width: var(--wide);
+  margin-inline: auto;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
+}
+
+.top a,
+.top button {
+  pointer-events: auto;
+}
+
+.top :focus-visible {
+  outline-color: var(--sky-ink);
+}
+
+.top__name {
+  display: grid;
+  align-content: center;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 2.75rem;
+  font: 750 1.0625rem/1.2 var(--sans);
+  font-stretch: 112%;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.top__clock {
+  min-height: 1.35em;
+  font: 540 0.8125rem/1.35 var(--sans);
+  font-stretch: 100%;
+  font-variant-numeric: tabular-nums;
+}
+
+.top__links {
+  display: flex;
+  flex: 1 1 0;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  margin-right: -0.75rem;
+}
+
+.top__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0 0.75rem;
+  font: 620 1rem/1 var(--sans);
+  font-stretch: 104%;
+  text-decoration: none;
+}
+
+.top a:hover b,
+.top__links a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+/* The sun's path through the page: a stop for each scene, and the sun, or what is left of it, on its way
+   between them. */
+.path {
+  position: relative;
+  flex: 0 0 auto;
+  width: 45rem;
+  height: 3.75rem;
+}
+
+.path__line {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.path__line polyline {
+  fill: none;
+  stroke: var(--sky-ink);
+  stroke-width: 1.5;
+  opacity: 0.6;
+}
+
+.path__stops {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  height: 100%;
+}
+
+.path__stops a {
+  position: relative;
+  display: grid;
+  align-content: end;
+  justify-items: center;
+  height: 100%;
+  font: 620 0.8125rem/1.2 var(--sans);
+  font-stretch: 98%;
+  text-align: center;
+  text-decoration: none;
+}
+
+.path__stops b {
+  font-weight: 650;
+}
+
+.path__stops a span {
+  font-weight: 500;
+  font-size: 0.75rem;
+  line-height: 1.25;
+}
+
+.path__stops a::before {
+  content: "";
+  position: absolute;
+  top: calc(var(--y, 40) * 1%);
+  left: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin: -0.25rem 0 0 -0.25rem;
+  border: 1.5px solid var(--sky-ink);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.path__stops a[aria-current] b {
+  font-weight: 780;
+}
+
+.path__sun {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  top: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  margin: -1.375rem 0 0 -1.375rem;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+  pointer-events: auto;
+}
+
+.path__sun::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 0.4375rem);
+  border: 1.5px solid var(--sky-ink);
+  border-radius: 50%;
+  background: var(--sun);
+}
+
+.path__sun[data-down="true"]::before {
+  background: var(--sky-ink);
+}
+
+.path__sun:active {
+  cursor: grabbing;
+}
+
+.top__menu {
+  display: none;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-right: -0.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: 650 1rem/1 var(--sans);
+  text-shadow: inherit;
+  cursor: pointer;
+}
+
+@media (max-width: 78rem) {
+  .path {
+    width: 33rem;
+  }
+
+  .path__stops a span {
+    display: none;
+  }
+}
+
+@media (max-width: 69rem) {
+  .path,
+  .top__links {
+    display: none;
+  }
+
+  .top__menu {
+    display: inline-flex;
+  }
+}
+
+/* ---------- The menu, on small screens ---------- */
+
+.menu {
+  position: fixed;
+  z-index: 6;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: env(safe-area-inset-top) max(var(--gutter), env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  background: #1b2138;
+  color: #eef1ec;
+  --ink: #eef1ec;
+  --line: rgb(238 241 236 / 0.24);
+}
+
+.menu__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--bar);
+}
+
+.menu__head p {
+  font: 750 1.0625rem/1.2 var(--sans);
+  font-stretch: 112%;
+}
+
+.menu__head .top__menu {
+  display: inline-flex;
+}
+
+.menu__stops a {
+  display: grid;
+  grid-template-columns: 5.25rem minmax(0, 1fr);
+  align-items: baseline;
+  padding: 0.75rem 0 0.8125rem;
+  border-top: 1px solid var(--line);
+  text-decoration: none;
+}
+
+.menu__stops time {
+  color: rgb(238 241 236 / 0.8);
+  font-size: 0.9375rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu__stops b {
+  display: block;
+  font: 680 1.375rem/1.15 var(--sans);
+  font-stretch: 106%;
+}
+
+.menu__stops span {
+  display: block;
+  margin-top: 0.125rem;
+  color: rgb(238 241 236 / 0.84);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.menu__stops [aria-current] b {
+  color: #f0c14f;
+}
+
+.menu__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.menu__links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 620;
+}
+
+/* ---------- The opening ---------- */
+
+.opening {
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  padding-top: calc(var(--parapet) + var(--below));
+  padding-bottom: 2.75rem;
+}
+
+.opening .wall {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 6fr);
+  gap: 1.5rem 4.5rem;
+  align-items: end;
+  width: 100%;
+}
+
+.opening h1 {
+  font-size: 3.375rem;
+  line-height: 1.05;
+  max-width: 11em;
+}
+
+.opening .lede {
+  max-width: 33.5em;
+}
+
+.opening .acts {
+  align-items: center;
+}
+
+.opening__open {
+  max-width: 14rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.proofs {
+  justify-self: end;
+  width: min(100%, 33rem);
+  color: var(--soft);
+  font-size: 1.0625rem;
+  line-height: 1.42;
+}
+
+.proofs li {
+  border-top: 1px solid var(--line);
+}
+
+.proofs a {
+  display: block;
+  padding: 0.8125rem 0;
+  text-decoration: none;
+  text-wrap: balance;
+}
+
+.proofs a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Things hung on the wall ---------- */
+
+.hung {
+  position: relative;
+}
+
+/* The shadow stays the size and softness it is and only moves, as the sun does. */
+.hung__frame {
+  position: relative;
+  border-radius: 3px;
+}
+
+.hung__frame::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.375rem;
+  border-radius: 6px;
+  background: rgb(14 18 28 / var(--shade));
+  filter: blur(0.8125rem);
+  transform: translate3d(var(--dx), var(--dy), 0);
+}
+
+.hung__frame img,
+.hung__frame video {
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+
+.hung__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 2.75rem;
+  margin-top: 0.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+
+.hung__foot button {
+  flex: none;
+  min-height: 2.75rem;
+  margin-right: -0.75rem;
+  padding: 0 0.75rem;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 620 0.9375rem/1 var(--sans);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.hung__foot button:hover {
+  text-decoration-thickness: 2px;
+}
+
+html:not(.js) .hung__foot button {
+  display: none;
+}
+
+/* A screen that is on after dark: a thin line of its own light round its edge. */
+.hung--lit .hung__frame > * {
+  box-shadow: 0 0 0 1px rgb(190 210 190 / 0.16);
+}
+
+/* ---------- Switchyard's results, as pegs in the wall ---------- */
+
+.pegs {
+  --left: 3.25rem;
+  position: relative;
+  container: pegs / inline-size;
+}
+
+.pegs__title,
+.pegs__board {
+  margin-left: var(--left);
+  margin-right: 0.75rem;
+}
+
+.pegs__title {
+  margin-bottom: 0.875rem;
+  font-weight: 650;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.pegs__board {
+  position: relative;
+  container-type: inline-size;
+  height: min(26rem, 100svh - var(--rest) - 7.5rem);
+  min-height: 19rem;
+}
+
+.pegs__line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc((104 - var(--v)) / 68 * 100%);
+  border-top: 1px solid var(--line);
+}
+
+.pegs__line span {
+  position: absolute;
+  right: 100%;
+  top: 0;
+  padding-right: 0.875rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1;
+  transform: translateY(-50%);
+  font-variant-numeric: tabular-nums;
+}
+
+.pegs__cost {
+  position: absolute;
+  left: calc(var(--h) * 1%);
+  top: 100%;
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1;
+  transform: translate(-50%, 0.25rem);
+  font-variant-numeric: tabular-nums;
+}
+
+.peg {
+  position: absolute;
+  left: calc(var(--h) * 1%);
+  top: calc((104 - var(--v)) / 68 * 100%);
+  width: 0;
+  height: 0;
+}
+
+.peg i {
+  position: absolute;
+  inset: -0.8125rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 66% 28%, #8d99a4 0 0.25rem, #5b6875 0.3125rem);
+}
+
+.peg::before {
+  content: "";
+  position: absolute;
+  inset: -0.8125rem;
+  border-radius: 50%;
+  background: rgb(14 18 28 / calc(var(--shade) * 1.5));
+  filter: blur(0.375rem);
+  transform: translate3d(calc(var(--dx) * 0.55), calc(var(--dy) * 0.55), 0);
+}
+
+/* A label can run over a peg's shadow, so a little of the wall goes with it. */
+.peg span {
+  position: absolute;
+  white-space: nowrap;
+  font-weight: 560;
+  font-size: 1rem;
+  line-height: 1.25;
+  text-shadow: 0 0 0.125rem var(--wall), 0 0 0.25rem var(--wall), 0 0 0.375rem var(--wall);
+}
+
+.peg--best i,
+.peg--best::before {
+  inset: -1.0625rem;
+}
+
+.peg--best i {
+  background: radial-gradient(circle at 66% 28%, #6fb5ae 0 0.3125rem, #0a6b67 0.375rem);
+}
+
+.peg--best span {
+  font-weight: 680;
+}
+
+.peg--ghost::before {
+  display: none;
+}
+
+.peg--ghost i {
+  inset: -0.625rem;
+  border: 2px dashed var(--ink);
+  background: none;
+}
+
+.peg--ghost span {
+  color: var(--soft);
+  font-weight: 450;
+  font-size: 0.9375rem;
+}
+
+.peg__right {
+  left: 1.625rem;
+  top: 0.125rem;
+}
+
+.peg__up {
+  bottom: 1.25rem;
+  left: 0;
+  transform: translateX(-50%);
+}
+
+.peg--kimi .peg__up {
+  transform: translateX(-74%);
+}
+
+.peg--ghost .peg__right {
+  left: 1.25rem;
+  top: -1.375rem;
+}
+
+/* On a narrow board three of the pegs stand close together: one label goes over them and two under. */
+@container pegs (max-width: 34rem) {
+  .peg span {
+    font-size: 0.9375rem;
+  }
+
+  .peg--glm .peg__up,
+  .peg--kimi .peg__up {
+    right: calc(-1cqw * (100 - var(--h)));
+    left: auto;
+    transform: none;
+  }
+
+  .peg--kimi .peg__up,
+  .peg--deepseek .peg__up {
+    top: 1.125rem;
+    bottom: auto;
+  }
+
+  .peg--deepseek .peg__up {
+    transform: translateX(-40%);
+  }
+}
+
+@container pegs (max-width: 26rem) {
+  .peg span {
+    font-size: 0.875rem;
+  }
+
+  .peg--ghost span {
+    width: 11rem;
+    font-size: 0.8125rem;
+    white-space: normal;
+  }
+
+  .peg--ghost .peg__right {
+    top: -1.75rem;
+  }
+
+  .peg--old span {
+    width: 10.5rem;
+    white-space: normal;
+  }
+}
+
+/* ---------- What I built at the bank, as plates on the wall ---------- */
+
+.plan__title {
+  margin-bottom: 1.375rem;
+  font-weight: 650;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+
+.plan__board {
+  display: grid;
+  grid-template-columns: minmax(0, 11rem) minmax(1.5rem, 3rem) minmax(0, 12.5rem) minmax(1.5rem, 1fr) minmax(0, 12.75rem);
+  grid-template-rows: auto minmax(2rem, 2.75rem) auto;
+  align-items: center;
+}
+
+.plate {
+  position: relative;
+  padding: 0.75rem 1.0625rem 0.8125rem;
+  border-radius: 2px;
+  background: var(--plate);
+  color: var(--plate-soft);
+  font-size: 0.875rem;
+  line-height: 1.36;
+}
+
+.plate::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.125rem;
+  border-radius: 3px;
+  background: rgb(14 18 28 / var(--shade));
+  filter: blur(0.3125rem);
+  transform: translate3d(calc(var(--dx) * 0.4), calc(var(--dy) * 0.4), 0);
+}
+
+.plate b {
+  display: block;
+  color: var(--plate-ink);
+  font-weight: 680;
+  font-size: 1rem;
+  line-height: 1.35;
+}
+
+.plan__sources {
+  display: grid;
+  gap: 0.6875rem;
+}
+
+.plan__sources .plate {
+  padding: 0.25rem 0.8125rem;
+}
+
+.plan__events {
+  grid-area: 3 / 1 / 4 / 2;
+}
+
+.plan__aggregator {
+  grid-area: 1 / 3 / 2 / 4;
+}
+
+.plan__adapter {
+  grid-area: 3 / 3 / 4 / 4;
+}
+
+.plan__page {
+  grid-area: 1 / 5 / 4 / 6;
+  align-self: stretch;
+  display: grid;
+  align-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1.25rem;
+}
+
+.plan__times {
+  color: var(--plate-ink);
+  font-size: 1.125rem;
+  line-height: 1.15;
+}
+
+.plan__times b {
+  font-size: 1.8125rem;
+  font-weight: 720;
+  line-height: 1.1;
+}
+
+.plan__times .plan__was {
+  color: var(--plate-soft);
+}
+
+.plan__times .plan__was b {
+  color: inherit;
+  font-size: 1.5rem;
+  font-weight: 640;
+}
+
+.plan__times svg {
+  width: 1rem;
+  height: 1.75rem;
+  margin: 0.6875rem 0 0.75rem 0.125rem;
+}
+
+.plan__wire {
+  position: relative;
+  align-self: stretch;
+  contain: size; /* the plates set how high a row is, never the wires */
+  overflow: visible;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+.plan__wire--in {
+  grid-area: 1 / 2 / 2 / 3;
+}
+
+.plan__wire--out {
+  grid-area: 1 / 4 / 2 / 5;
+}
+
+.plan__wire--events {
+  grid-area: 3 / 2 / 4 / 3;
+}
+
+.plan__wire--push {
+  grid-area: 3 / 4 / 4 / 5;
+}
+
+.plan__wire path {
+  vector-effect: non-scaling-stroke;
+}
+
+.plan__head {
+  align-self: center;
+  justify-self: end;
+  width: 0;
+  height: 0;
+  border: 0.375rem solid transparent;
+  border-right: 0;
+  border-left: 0.6875rem solid var(--ink);
+}
+
+/* On a phone the customer's page stands between the two services, and these lead to it from above and below. */
+.plan__turn {
+  display: none;
+  position: relative;
+  z-index: -1;
+  margin-top: -2rem;
+  align-self: stretch;
+  justify-self: center;
+  width: 1.5px;
+  background: var(--ink);
+}
+
+.plan__turn::after {
+  content: "";
+  position: absolute;
+  left: -0.3125rem;
+  bottom: 0;
+  border: 0.375rem solid transparent;
+  border-bottom: 0;
+  border-top: 0.6875rem solid var(--ink);
+}
+
+.plan__turn--up {
+  transform: scaleY(-1);
+}
+
+/* ---------- Where I've worked ---------- */
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 3.5rem;
+  margin-top: 2.25rem;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.posts li {
+  padding-top: 0.875rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+}
+
+.posts h3 {
+  color: var(--ink);
+  font: 680 1.0625rem/1.35 var(--sans);
+  font-stretch: 103%;
+  letter-spacing: 0;
+}
+
+.posts .posts__when {
+  color: var(--ink);
+}
+
+/* ---------- More ---------- */
+
+.pair--more {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 4.5rem;
+}
+
+.pair--more > article {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+}
+
+.more__show {
+  align-self: center;
+  min-width: 0;
+  margin-bottom: 1.5rem;
+}
+
+.phones {
+  --tall: min(27rem, 100svh - var(--rest) - 2.5rem);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4%;
+}
+
+.phones li {
+  flex: 0 1 auto;
+  width: min(29%, var(--tall) * 0.41);
+}
+
+.phones li:nth-child(2) {
+  width: min(33%, var(--tall) * 0.462);
+}
+
+.phones img {
+  border-radius: 0.875rem;
+}
+
+.phones .hung__frame::before {
+  border-radius: 1.25rem;
+}
+
+/* ---------- About ---------- */
+
+.pair--about {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 5rem;
+}
+
+.about__text p {
+  max-width: 40rem;
+  margin-top: 1.125rem;
+  color: var(--soft);
+}
+
+.facts {
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.facts div {
+  display: grid;
+  grid-template-columns: 6.5rem minmax(0, 1fr);
+  gap: 1rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.facts dt {
+  font-weight: 650;
+}
+
+.facts dd {
+  color: var(--soft);
+}
+
+.contact {
+  margin-top: 1.75rem;
+}
+
+.contact h3 {
+  font-size: 1.5rem;
+}
+
+.contact p {
+  margin-top: 0.625rem;
+  color: var(--soft);
+  font-size: 1.0625rem;
+}
+
+.colophon {
+  max-width: var(--wide);
+  margin: 4.5rem auto 0;
+  padding: 0 max(var(--gutter), env(safe-area-inset-right)) max(2.5rem, env(safe-area-inset-bottom)) max(var(--gutter), env(safe-area-inset-left));
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.colophon__in {
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--line);
+}
+
+.colophon p {
+  max-width: 62rem;
+}
+
+.colophon p + p {
+  margin-top: 0.5rem;
+}
+
+.colophon button {
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 620 0.9375rem/1.4 var(--sans);
+  text-align: left;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 69rem) {
+  .wide {
+    display: none;
+  }
+
+  .tight {
+    display: inline;
+  }
+
+  h1,
+  h2 {
+    font-size: 2.25rem;
+  }
+
+  .opening h1 {
+    font-size: 2.875rem;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  .pair {
+    gap: 2.5rem;
+  }
+
+  .pair--more {
+    gap: 0 3rem;
+  }
+
+  .pair--about {
+    gap: 3.5rem;
+  }
+
+  .plan__board {
+    grid-template-columns: minmax(0, 8rem) minmax(1.25rem, 1.75rem) minmax(0, 9.5rem) minmax(1.25rem, 1fr) minmax(0, 11.5rem);
+  }
+
+  .plate {
+    padding-inline: 0.8125rem;
+    font-size: 0.8125rem;
+  }
+
+  .plan__times b {
+    font-size: 1.5rem;
+  }
+
+  .plan__times .plan__was b {
+    font-size: 1.25rem;
+  }
+
+  .lede,
+  .about__text p {
+    font-size: 1.0625rem;
+  }
+}
+
+@media (max-width: 55.99rem) {
+  .pair,
+  .pair--more,
+  .pair--about,
+  .opening .wall {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+
+  .opening .wall {
+    align-items: start;
+    gap: 1.75rem;
+  }
+
+  .proofs {
+    justify-self: stretch;
+    width: auto;
+  }
+
+  /* The picture first, then what it shows. */
+  .pair > .hung,
+  .pair > .pegs {
+    order: -1;
+  }
+
+  .posts {
+    grid-template-columns: minmax(0, 1fr);
+    margin-top: 2.25rem;
+  }
+
+  .posts li {
+    padding-bottom: 1rem;
+  }
+
+  .pair--more {
+    gap: 0;
+  }
+
+  .pair--more > article {
+    display: block;
+  }
+
+  .pair--more > article + article {
+    margin-top: 4rem;
+  }
+
+  .phones {
+    --tall: 25rem;
+  }
+
+  .pegs__board {
+    height: 24rem;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  h1,
+  h2,
+  .opening h1 {
+    font-size: 2.0625rem;
+    line-height: 1.06;
+  }
+
+  h3 {
+    font-size: 1.625rem;
+  }
+
+  .lede,
+  .about__text p {
+    font-size: 1.03125rem;
+    line-height: 1.46;
+  }
+
+  .lede {
+    margin-top: 0.875rem;
+  }
+
+  .acts {
+    gap: 0.625rem;
+    margin-top: 1.25rem;
+  }
+
+  .button {
+    padding: 0 1.0625rem;
+  }
+
+  .opening {
+    padding-bottom: 0;
+  }
+
+  .opening__open {
+    max-width: none;
+    margin-top: 0.125rem;
+  }
+
+  .pegs {
+    --left: 2.75rem;
+  }
+
+  .pegs__title,
+  .pegs__board {
+    margin-right: 0.25rem;
+  }
+
+  .pegs__board {
+    height: 21.5rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .pegs__line span,
+  .pegs__cost {
+    font-size: 0.8125rem;
+  }
+
+  .pegs__line span {
+    padding-right: 0.5rem;
+  }
+
+  .plan__board {
+    grid-template-columns: minmax(0, 1fr) 1.75rem minmax(0, 1fr);
+    grid-template-rows: auto 2rem auto 2rem auto;
+  }
+
+  .plan__page {
+    grid-area: 3 / 1 / 4 / 4;
+  }
+
+  .plan__events {
+    grid-area: 5 / 1 / 6 / 2;
+  }
+
+  .plan__adapter {
+    grid-area: 5 / 3 / 6 / 4;
+  }
+
+  .plan__wire--events {
+    grid-area: 5 / 2 / 6 / 3;
+  }
+
+  .plan__wire--out,
+  .plan__wire--push {
+    display: none;
+  }
+
+  .plan__turn {
+    display: block;
+    grid-area: 2 / 3 / 3 / 4;
+  }
+
+  .plan__turn--up {
+    grid-area: 4 / 3 / 5 / 4;
+  }
+
+  .plan__times {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .plan__times svg {
+    margin: 0;
+    transform: rotate(-90deg);
+  }
+
+  .phones {
+    gap: 3%;
+  }
+
+  .phones li,
+  .phones li:nth-child(2) {
+    width: 31.3%;
+  }
+
+  .phones img {
+    border-radius: 0.625rem;
+  }
+
+  .facts div {
+    grid-template-columns: 5.25rem minmax(0, 1fr);
+    gap: 0.75rem;
+  }
+
+  .colophon {
+    margin-top: 3rem;
+  }
+}
+
+/* ---------- Where the light can't run ----------
+   Without JavaScript, without WebGL 2, or where the picture would have to be drawn in software, each scene is a
+   still at its own hour with its words on a plain wall under it. */
+
+.js:not(.flat) :is(.still, .stills),
+:root:is(.flat, :not(.js)) :is(.live, .top__clock) {
+  display: none;
+}
+
+.still {
+  position: absolute;
+  inset: 0 0 auto;
+  height: calc(var(--dock) + 3rem);
+}
+
+.opening .still {
+  height: calc(var(--parapet) + 3rem);
+}
+
+.still img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 100%;
+  -webkit-mask-image: linear-gradient(#000 calc(100% - 2.25rem), transparent);
+  mask-image: linear-gradient(#000 calc(100% - 2.25rem), transparent);
+}
+
+:root:is(.flat, :not(.js)) {
+  --gap: var(--rest);
+  --ink: #141a21;
+  --sky-ink: #141a21;
+  --sky-halo: 226 232 240;
+  scroll-padding-top: 1.5rem;
+}
+
+:root:is(.flat, :not(.js)) .stage,
+:root:is(.flat, :not(.js)) .front,
+:root:is(.flat, :not(.js)) .path__line {
+  display: none;
+}
+
+:root:is(.flat, :not(.js)) .path__stops a::before {
+  display: none;
+}
+
+:root:is(.flat, :not(.js)) .path__stops a {
+  align-content: center;
+}
+
+:root:is(.flat, :not(.js)) .top {
+  position: absolute;
+}
+
+:root:is(.flat, :not(.js)) .scene {
+  --wall: var(--flat);
+  --soft: color-mix(in srgb, var(--ink) 90%, transparent);
+  --line: color-mix(in srgb, var(--ink) 26%, transparent);
+  padding-bottom: 5rem;
+  background: var(--flat);
+  color: var(--ink);
+}
+
+:root:is(.flat, :not(.js)) .scene--night {
+  --ink: #eef1ec;
+  --paper: #0a0e1a;
+}
+
+:root:is(.flat, :not(.js)) .scene:last-child {
+  padding-bottom: 0;
+}
+
+:root:is(.flat, :not(.js)) .colophon {
+  --soft: color-mix(in srgb, var(--ink) 92%, transparent);
+  margin: 0;
+  max-width: none;
+  padding-top: 4.5rem;
+  background: #9a90a3;
+}
+
+:root:is(.flat, :not(.js)) .colophon__in {
+  max-width: calc(var(--wide) - 2 * var(--gutter));
+  margin-inline: auto;
+}
+
+/* Without scripts there is no menu to open, so the links go in its place. */
+@media (max-width: 69rem) {
+  html:not(.js) .top__menu {
+    display: none;
+  }
+
+  html:not(.js) .top__links {
+    display: flex;
+  }
+}
+
+@media (max-width: 30rem) {
+  html:not(.js) .top__links a:not(:last-child) {
+    display: none;
+  }
+}
+
+@media print {
+  .top,
+  .hung__foot button,
+  .colophon button {
+    display: none;
+  }
+}

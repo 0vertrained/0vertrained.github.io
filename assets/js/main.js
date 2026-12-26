@@ -1,7 +1,6 @@
-// Each part of a page brings its own script, and only a page that has the part loads it: the view east on the
-// front page is most of the code here, and a case study has no use for it.
+// The case studies' scripts. Each part of a page brings its own, and only a page that has the part loads it.
+// (The front page has one script to itself, day.js.)
 const parts = [
-  ["[data-hero]", () => import("./hero.js").then((m) => m.initHero)],
   ["[data-leaves]", () => import("./leaves.js").then((m) => m.initLeaves)],
   ["[data-screens]", () => import("./screens.js").then((m) => m.initScreens)],
   ["[data-lattice-replay]", () => import("./lattice.js").then((m) => m.initLattice)],
