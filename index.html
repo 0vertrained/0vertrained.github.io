@@ -17,7 +17,7 @@
   <meta property="og:image" content="https://0vertrained.github.io/assets/img/og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The name RAMI in plaster relief, lit low by the evening sun over Santa Fe.">
+  <meta property="og:image:alt" content="The name RAMI in plaster relief, lit low by the evening sun over Santa Fe, over the words: I build AI that has to show its work.">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">
   {
@@ -59,6 +59,8 @@
     <canvas class="hero__track" data-track aria-hidden="true"></canvas>
     <p class="hero__flat" data-relief-flat aria-hidden="true">RAMI</p>
 
+    <h1 class="hero__name">Rami Martinez</h1>
+
     <nav class="hero__nav" aria-label="Elsewhere">
       <a href="#work">Work</a>
       <a href="#experience">Experience</a>
@@ -68,12 +70,13 @@
     </nav>
 
     <div class="hero__label">
-      <h1 class="hero__name">Rami</h1>
-      <p class="hero__role">Full-stack and AI engineer</p>
-      <p class="hero__caption" id="light-caption" data-light-caption>Santa Fe, New Mexico.</p>
+      <p class="hero__headline">I build AI that has to show its work.</p>
+      <p class="hero__line">Full-stack AI engineer. Four years shipping banking software at JPMorgan Chase, nearly five inside a hospital system. Now agents, evals, and the screens people use to check them.</p>
+      <p class="hero__open">Open to roles in San Francisco, remote or New Mexico</p>
     </div>
 
     <div class="sunpath">
+      <p class="sunpath__caption" id="light-caption" data-light-caption>Santa Fe, New Mexico.</p>
       <div class="sunpath__track">
         <input class="sunpath__input" id="light-time" type="range" min="0" max="1439" step="5" value="720" data-light-time aria-describedby="light-caption">
         <svg class="sunpath__graph" data-sun-path viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true" focusable="false">
@@ -114,14 +117,23 @@
 
   <main id="main">
     <section class="intro" aria-label="About">
-      <div class="intro__lede">
-        <p>I build AI products end to end: the database, the code that talks to the model, and the screen a person actually uses.</p>
-        <p>I got here sideways. I spent five years in a hospital system getting software used by people who had patients waiting and no wish to learn it, then four at JPMorgan Chase building the services and screens of a customer-facing banking application. So I care most about the parts that are easy to skip. I test a model on cases it has never seen. I keep private data where it belongs. And I try to make the tool fit the work, because nobody at a busy desk wants one more thing to learn.</p>
+      <div class="intro__about">
+        <p class="intro__lede">I learned why in a hospital. For nearly five years at Presbyterian Healthcare Services I helped more than 600 people learn software they needed that day, with patients waiting. Nobody cared how clever a tool was. They cared whether they could trust it.</p>
+        <div class="prose">
+          <p>Then I spent four years at JPMorgan Chase, building for customers who had the same question about their money. I helped launch an account-opening application that cut the average time from more than an hour to about fifteen minutes. I was on call for three services, was interim lead of our team of eight for six months, and wrote the agent skills the team used when we started coding with AI.</p>
+          <p>Now I build AI products from the database to the screen and hold them to that standard. I work with coding agents every day, set the architecture and the tests myself, and check what comes back. I test on cases a model has never seen, keep private data where it belongs, and publish what fails. When my team of agents turned out no better than a single agent on small jobs, I said so, and changed the product.</p>
+          <p>I’m looking for a team building AI that people have to rely on.</p>
+        </div>
       </div>
+      <ul class="proofs" aria-label="Three results, each linked to where it comes from">
+        <li><a href="#experience">At JPMorgan Chase I helped cut account opening from <strong>over an hour to about fifteen minutes</strong></a></li>
+        <li><a href="work/ensemble/#ensemble-checked">My agents solved <strong>11 of 11 real code changes</strong>, scored by hidden tests</a></li>
+        <li><a href="work/switchyard/#switchyard-checked">My LLM gateway lost <strong>none of 2,000 requests</strong> while a provider was down</a></li>
+      </ul>
       <dl class="facts glance">
         <div><dt>Based in</dt><dd>Santa Fe, New Mexico</dd></div>
-        <div><dt>Background</dt><dd>Nine years: five inside a hospital system, then four as a software engineer at JPMorgan Chase</dd></div>
-        <div><dt>Looking for</dt><dd>A new role, starting now: full-stack, front-end or applied AI engineering, or forward-deployed and solutions work</dd></div>
+        <div><dt>Background</dt><dd>Four years as a software engineer at JPMorgan Chase, after nearly five in a hospital system</dd></div>
+        <div><dt>Looking for</dt><dd>A new role, starting now: AI, full-stack or front-end engineering, or forward-deployed and solutions work</dd></div>
         <div><dt>Where</dt><dd>On site in San Francisco (I’m open to relocating), Santa Fe or Albuquerque, or remote</dd></div>
         <div><dt>Résumé</dt><dd><a href="assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">One page, PDF</a></dd></div>
         <div><dt>Elsewhere</dt><dd><a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a> and <a href="https://github.com/0vertrained">GitHub</a></dd></div>
@@ -293,7 +305,7 @@
 
     <section class="experience" id="experience" aria-labelledby="experience-title">
       <h2 class="experience__title" id="experience-title">Experience</h2>
-      <p>Nine years of building software and getting people to use it: five inside a hospital system, then four at a bank. I left JPMorgan Chase this year and have been building the projects above since.</p>
+      <p>Four years as a software engineer at a bank. Nearly five before that in a hospital system, getting people through new software. I left JPMorgan Chase in October 2026 and have been building the projects above since.</p>
       <ol class="roles" aria-label="Roles, most recent first">
         <li>
           <div class="roles__head">
@@ -308,9 +320,10 @@
           </dl>
           <div class="roles__story">
             <p>I started on the back end: Java and Spring Boot services wired to the bank’s internal systems, and the React and TypeScript screens in front of them, which I designed, tested and released. As an Engineer II I helped launch a customer-facing application that cut the average time to open an account from more than an hour to about fifteen minutes.</p>
-            <p>My team owned three of the services behind it until we handed them off. One was a proxy. One gathered everything a new application needs from the bank’s internal systems and returned it in a single response, so the page made one request instead of many. The third listened to a stream of status events in Kafka and pushed each one to the browser as it happened, over server-sent events, so a customer saw their application move without refreshing the page.</p>
+            <p>My team owned three of the services behind it until we handed them off, and I was on call for them. One was a proxy. One gathered everything a new application needs from the bank’s internal systems and returned it in a single response, so the page made one request instead of many. The third listened to a stream of status events in Kafka and pushed each one to the browser as it happened, over server-sent events, so a customer saw their application move without refreshing the page.</p>
             <p>We also built something for the engineers who came after us: a drag-and-drop page builder for the bank’s internal UI library. You arrange components on a canvas and download a starter project with the code already written, so a new developer picks up the syntax and the coding standards from something that works.</p>
             <p>For about six months I was interim lead of the team of eight: code review, mentoring, running the sprints, and planning with product management what to build next. In that time we shipped the first version of a tool for one of the harder moments a bank handles. A customer or a beneficiary reports a death online in a few steps, and a member of the bank’s staff takes it from there, collecting the documents and seeing the accounts closed or transferred.</p>
+            <p>From the second half of 2025 I worked with AI coding agents every day, and the team used the skills I wrote for them.</p>
           </div>
         </li>
         <li>
@@ -325,7 +338,7 @@
             <div><dt>Tested</dt><dd>Epic upgrades, in user acceptance testing</dd></div>
           </dl>
           <div class="roles__story">
-            <p>Five years on the hospital side of the screen. My work was the gap between a doctor ordering a referral and the patient getting an appointment, in the specialty clinics and in radiology. I found out what the clinics needed, worked with the analysts who configure Epic, the hospital’s records system, until its referral and scheduling tools did it, and then trained more than 600 staff across 100 departments to use them. That is where I learned that software only counts once the person at the desk reaches for it. I also took part in testing Epic upgrades before they went live, writing up defects and helping see them resolved.</p>
+            <p>Nearly five years on the hospital side of the screen. My work was the gap between a doctor ordering a referral and the patient getting an appointment, in the specialty clinics and in radiology. I found out what the clinics needed, worked with the analysts who configure Epic, the hospital’s records system, until its referral and scheduling tools did it, and then trained more than 600 staff across 100 departments to use them. That is where I learned that software only counts once the person at the desk reaches for it. I also took part in testing Epic upgrades before they went live, writing up defects and helping see them resolved.</p>
             <p>Referrals are where prior authorization begins. Caduceus is the tool I would have wanted beside that desk.</p>
           </div>
         </li>
@@ -347,7 +360,7 @@
 
     <section class="contact" id="contact" aria-labelledby="contact-title">
       <h2 class="contact__title" id="contact-title">Contact</h2>
-      <p>I’m looking for a new role. The quickest way to reach me is a message on LinkedIn, and my email is on the résumé if you’d rather write. The code for Caduceus, Ensemble, Switchyard, <span translate="no">0VERTRAINED</span>, Lattice and this page is on <a href="https://github.com/0vertrained">GitHub</a>.</p>
+      <p>If you’re building AI that people have to rely on, I’d like to hear about it. The quickest way to reach me is a message on LinkedIn, and my email is on the résumé if you’d rather write. The code for Caduceus, Ensemble, Switchyard, <span translate="no">0VERTRAINED</span>, Lattice and this page is on <a href="https://github.com/0vertrained">GitHub</a>.</p>
       <ul class="actions">
         <li><a class="button button--primary" href="https://www.linkedin.com/in/rami-m-2931099b">Message me on LinkedIn</a></li>
         <li><a class="button" href="assets/Rami-Martinez-AI-Engineer.pdf" download>Download the résumé (PDF)</a></li>

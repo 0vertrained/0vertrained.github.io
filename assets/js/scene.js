@@ -115,9 +115,10 @@ function valueNoise(w, h, cell, seed, out, amplitude, stretchX = 1) {
 
 /**
  * Bakes the plaster: R height in pixels, G ambient occlusion, B coverage. The letters stand out from the wall's
- * face; the wall stops at the parapet, whose top edge is rounded, and above it the letters stand alone.
+ * face; the wall stops at the parapet, whose top edge is rounded, and above it the letters stand alone. `floor`
+ * is the lowest the letters may reach, in pixels from the top; they never leave the picture for it.
  */
-export function bakePlaster(w, h, { text, family, weight = 900, tracking = 0.04, widthShare, centreY, parapetShare }) {
+export function bakePlaster(w, h, { text, family, weight = 900, tracking = 0.04, widthShare, centreY, parapetShare, floor = h }) {
   const canvas = document.createElement("canvas");
   canvas.width = w;
   canvas.height = h;
@@ -136,7 +137,7 @@ export function bakePlaster(w, h, { text, family, weight = 900, tracking = 0.04,
   const metrics = ctx.measureText(text);
   const cap = metrics.actualBoundingBoxAscent;
   const nudge = "letterSpacing" in ctx ? (tracking * size) / 2 : 0;
-  const top = h * centreY - cap / 2;
+  const top = Math.max(h * 0.1, Math.min(h * centreY - cap / 2, floor - cap));
   const baseline = top + cap;
   ctx.fillStyle = "#fff";
   ctx.fillText(text, w / 2 + nudge, baseline);

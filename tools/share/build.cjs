@@ -1,5 +1,6 @@
-// Makes the picture a link to each case study unfolds into (assets/img/share/<project>.jpg, 1200 × 630) from
-// card.html, which draws it with the site's own fonts and screenshots. The site must be served; SITE_URL
+// Makes the picture a link to each page unfolds into, 1200 × 630. A case study's (assets/img/share/<project>.jpg)
+// is drawn by card.html with the site's own fonts and screenshots. The front page's (assets/img/og.jpg) is its
+// hero on a November evening, with the words a small picture can carry. The site must be served; SITE_URL
 // overrides the default. Usage: node build.cjs [out-dir]
 const fs = require('node:fs');
 const path = require('node:path');
@@ -7,6 +8,7 @@ const { chromium } = require('playwright');
 
 const SITE = process.env.SITE_URL || 'http://127.0.0.1:8030/';
 const out = process.argv[2] || path.join(__dirname, '../../assets/img/share');
+const front = process.argv[2] ? path.join(out, 'og.jpg') : path.join(__dirname, '../../assets/img/og.jpg');
 
 // The name and the line under it are the ones each case study opens with. A screenshot is drawn 900 px wide and
 // runs off the card; width draws it smaller where more of it should show.
@@ -18,9 +20,33 @@ const CARDS = [
   { project: 'lattice', title: 'Lattice', kind: 'Software that keeps a robot’s mission going when the route is blocked or the robot changes', shots: ['assets/img/lattice/tour-opening-poster.webp'], width: 770 },
 ];
 
+// The front page's hero at twenty to five on a November evening, the light the picture has always had.
+const EVENING = '2026-11-10T16:40:00-07:00';
+const FRONT_CSS = `
+  .hero__nav, .hero__name, .hero__open, .sunpath { display: none !important; }
+  .hero__label { max-width: none; }
+  .hero__headline { font-size: 53px; }
+  .hero__line { margin-top: 14px; color: var(--hero-ink); font-size: 28px; font-weight: 600; }
+`;
+
+/** The hero, with its words swapped for a picture's and its name laid out again above them. */
+async function drawFront(page) {
+  await page.setViewportSize({ width: 1200, height: 800 });
+  await page.goto(`${SITE}?at=${EVENING}&still`, { waitUntil: 'load' });
+  await page.addStyleTag({ content: FRONT_CSS });
+  await page.evaluate(() => { document.querySelector('.hero__line').textContent = 'Rami Martinez, full-stack AI engineer'; });
+  await page.waitForSelector('.hero--relief[data-land="ready"]', { timeout: 60000 });
+  await page.setViewportSize({ width: 1200, height: 630 }); // a change this large lays the scene out again
+  await page.waitForTimeout(4000);
+  await page.screenshot({ path: front, type: 'jpeg', quality: 86 });
+  console.log(front, `${Math.round(fs.statSync(front).size / 1024)} KB`);
+}
+
 (async () => {
   fs.mkdirSync(out, { recursive: true });
-  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args: ['--no-sandbox'] });
+  // The hero is drawn in WebGL 2, in software where there is no graphics card.
+  const args = ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args });
   try {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
     const errors = [];
@@ -38,6 +64,7 @@ const CARDS = [
       await page.screenshot({ path: file, type: 'jpeg', quality: 86 });
       console.log(file, `${Math.round(fs.statSync(file).size / 1024)} KB`);
     }
+    await drawFront(page);
     if (errors.length) throw new Error(errors.join('\n'));
   } finally {
     await browser.close();

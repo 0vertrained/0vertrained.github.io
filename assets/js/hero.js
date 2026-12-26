@@ -95,6 +95,7 @@ function paintFlat(element, light) {
 export function initHero(root) {
   const canvas = root.querySelector("[data-relief]");
   const flat = root.querySelector("[data-relief-flat]");
+  const wallWords = [...root.querySelectorAll(".hero__label, .sunpath")];
   const caption = root.querySelector("[data-light-caption]");
   const range = root.querySelector("[data-light-time]");
   const nowButton = root.querySelector("[data-light-now]");
@@ -251,12 +252,12 @@ export function initHero(root) {
     marker.dataset.below = String(light.sun.elevation < 0);
   }
 
-  // Boxes round the links over the sky, in canvas pixels, where no star should sit behind the text.
+  // Boxes round the name and the links over the sky, in canvas pixels, where no star should sit behind the text.
   function starFree() {
     const box = canvas.getBoundingClientRect();
     if (!box.width) return [];
     const k = canvas.width / box.width;
-    return [...root.querySelectorAll(".hero__nav a")].map((a) => {
+    return [...root.querySelectorAll(".hero__name, .hero__nav a")].map((a) => {
       const r = a.getBoundingClientRect();
       return { x0: (r.left - box.left - 8) * k, x1: (r.right - box.left + 8) * k, y0: (r.top - box.top - 8) * k, y1: (r.bottom - box.top + 8) * k };
     });
@@ -362,8 +363,12 @@ export function initHero(root) {
   render();
 
   // The relief: bake once fonts are ready, fade it in over the flat version, then let the light arrive.
+  // The name stands where the frame puts it, or higher where the words on the wall need the room.
+  const CLEAR = 28;
   const bake = () => {
     const box = canvas.getBoundingClientRect();
+    const shown = wallWords.map((words) => words.getBoundingClientRect()).filter((words) => words.height);
+    const wordsTop = Math.min(...shown.map((words) => words.top)); // Infinity where there are none
     let scale = Math.min(window.devicePixelRatio || 1, 1.5);
     const budget = plate ? 9e6 : 2.3e6;
     if (box.width * box.height * scale * scale > budget) scale = Math.sqrt(budget / (box.width * box.height));
@@ -374,6 +379,7 @@ export function initHero(root) {
       text: "RAMI",
       family: '"Archivo Relief", "Archivo", sans-serif',
       ...frame,
+      floor: (wordsTop - box.top - CLEAR) * scale,
       pixelRatio: scale,
     });
   };
@@ -386,7 +392,7 @@ export function initHero(root) {
       land.pair(settle.elevation, settle.azimuth < 180);
     }
     try {
-      await document.fonts.load('900 100px "Archivo Relief"');
+      await Promise.all([document.fonts.load('900 100px "Archivo Relief"'), document.fonts.ready]);
     } catch {
       // The fallback stack still draws legible letters.
     }

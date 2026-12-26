@@ -9,8 +9,9 @@ page that has the part.
 
 ## The pages
 
-- `index.html` is the front page: the view east, an introduction, each project in brief (its product, three
-  things that were measured, and the ways in), experience and contact.
+- `index.html` is the front page: the view east, an introduction with three results that each link to where
+  they come from, each project in brief (its product, three things that were measured, and the ways in),
+  experience and contact.
 - `work/caduceus/`, `work/ensemble/`, `work/switchyard/`, `work/overtrained/` and `work/lattice/` are the case studies. They are
   written by hand like the front page and share its stylesheet and scripts, so a project's name, the line
   under it and any number shown in both places are changed in both.
@@ -31,7 +32,8 @@ page that has the part.
   shadow traced across the relief. The skyline is traced from USGS elevation data (`assets/js/skyline-data.js`),
   and the land below it is fifteen photographs of the view, one per light of the day, blended by the sun's
   height (`assets/js/land.js`, `assets/img/land/`). `assets/js/hero.js` ties it to the hour control, which is a
-  native range input, so it works by keyboard and screen reader. Where WebGL 2 is missing, the name is drawn
+  native range input, so it works by keyboard and screen reader. The plaster name moves up the view where the
+  words on the wall need the room. Where WebGL 2 is missing, the name is drawn
   in CSS with a shadow cast the same way. `tools/sky/` holds the tools that made the skyline and the
   photographs, and says how to make another set.
 - **Blob tracking.** `assets/js/track.js` looks at the view the way a blob tracker looks at film. Each time
