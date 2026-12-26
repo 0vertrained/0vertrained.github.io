@@ -1,6 +1,226 @@
 {
-  "builtAt": "2026-12-25T22:45:06.626Z",
+  "builtAt": "2026-12-26T21:47:03.159Z",
   "runs": [
+    {
+      "name": "20261226-214638-benchmark8",
+      "number": 8,
+      "startedAt": "2026-12-26T21:33:06.635Z",
+      "finished": true,
+      "cutOff": 0,
+      "models": {
+        "strong": "switchyard/ensemble",
+        "fast": "switchyard/ensemble",
+        "roles": {}
+      },
+      "answered": [
+        "switchyard/anthropic/claude-haiku-5-5"
+      ],
+      "repeats": 1,
+      "crews": [
+        {
+          "crew": "team",
+          "scored": 11,
+          "solved": 11,
+          "tasks": 11,
+          "rate": 1,
+          "margin": 0,
+          "checksPassed": 23,
+          "checksTotal": 23,
+          "modelCalls": 89,
+          "tokens": 1280765,
+          "durationSec": 1458
+        }
+      ],
+      "tasks": [
+        {
+          "id": "click-command-suggestions",
+          "title": "Suggest commands for a misspelled command name",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 3,
+          "checksTotal": 3,
+          "modelCalls": 9,
+          "tokens": 163005,
+          "durationSec": 235,
+          "source": {
+            "repo": "pallets/click",
+            "link": "https://github.com/pallets/click/pull/3228"
+          }
+        },
+        {
+          "id": "click-default-map-nargs",
+          "title": "A string in default_map is not split for options that take several values",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 4,
+          "tokens": 34865,
+          "durationSec": 54,
+          "source": {
+            "repo": "pallets/click",
+            "link": "https://github.com/pallets/click/pull/3364"
+          }
+        },
+        {
+          "id": "click-func-type-message",
+          "title": "A parameter type function's error message is thrown away",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 3,
+          "tokens": 19624,
+          "durationSec": 40,
+          "source": {
+            "repo": "pallets/click",
+            "link": "https://github.com/pallets/click/pull/3211"
+          }
+        },
+        {
+          "id": "click-prompt-ansi",
+          "title": "prompt and confirm keep color codes when color is off",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 16,
+          "tokens": 206535,
+          "durationSec": 203,
+          "source": {
+            "repo": "pallets/click",
+            "link": "https://github.com/pallets/click/pull/3653"
+          }
+        },
+        {
+          "id": "cobra-completion-os-args",
+          "title": "Shell completion writes into os.Args",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 5,
+          "tokens": 40477,
+          "durationSec": 46,
+          "source": {
+            "repo": "spf13/cobra",
+            "link": "https://github.com/spf13/cobra/pull/2356"
+          }
+        },
+        {
+          "id": "cobra-no-duplicate-args",
+          "title": "A validator that refuses repeated arguments",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 7,
+          "tokens": 57092,
+          "durationSec": 65,
+          "source": {
+            "repo": "spf13/cobra",
+            "link": "https://github.com/spf13/cobra/pull/2397"
+          }
+        },
+        {
+          "id": "commander-help-group-conflict",
+          "title": "The help option leaves its group when one of its flags is taken",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 6,
+          "tokens": 72450,
+          "durationSec": 83,
+          "source": {
+            "repo": "tj/commander.js",
+            "link": "https://github.com/tj/commander.js/pull/2637"
+          }
+        },
+        {
+          "id": "commander-inspect-ipv6",
+          "title": "The inspector port is not moved on for an IPv6 host",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 5,
+          "tokens": 51942,
+          "durationSec": 83,
+          "source": {
+            "repo": "tj/commander.js",
+            "link": "https://github.com/tj/commander.js/pull/2636"
+          }
+        },
+        {
+          "id": "commander-unicode-variadic",
+          "title": "Option placeholders in other scripts are not recognised as variadic",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 4,
+          "tokens": 36696,
+          "durationSec": 76,
+          "source": {
+            "repo": "tj/commander.js",
+            "link": "https://github.com/tj/commander.js/pull/2615"
+          }
+        },
+        {
+          "id": "ron-char-apostrophe",
+          "title": "An unescaped apostrophe is accepted as a char and a byte literal",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 20,
+          "tokens": 390726,
+          "durationSec": 368,
+          "source": {
+            "repo": "ron-rs/ron",
+            "link": "https://github.com/ron-rs/ron/pull/656"
+          }
+        },
+        {
+          "id": "ron-implicit-some",
+          "title": "implicit_some drops a Some that has no parentheses",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 10,
+          "tokens": 207353,
+          "durationSec": 205,
+          "source": {
+            "repo": "ron-rs/ron",
+            "link": "https://github.com/ron-rs/ron/pull/655"
+          }
+        }
+      ]
+    },
     {
       "name": "20261225-224444-benchmark7",
       "number": 7,
@@ -1496,6 +1716,7 @@
         }
       ],
       "runs": [
+        8,
         7,
         6
       ],
@@ -1513,12 +1734,12 @@
         {
           "model": "switchyard/ensemble (anthropic/claude-haiku-5-5)",
           "crew": "team",
-          "runs": 2,
-          "scored": 22,
-          "solved": 22,
-          "modelCalls": 330,
-          "tokens": 6422954,
-          "durationSec": 4373
+          "runs": 3,
+          "scored": 33,
+          "solved": 33,
+          "modelCalls": 419,
+          "tokens": 7703719,
+          "durationSec": 5831
         }
       ]
     },
