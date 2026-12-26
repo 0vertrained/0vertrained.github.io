@@ -148,8 +148,8 @@ node packages/cli/dist/main.js results --runs /path/to/live-runs/runs --out /pat
 ```
 
 The first copy was built that way on 24 November 2026, from the two runs of 10 and 11 November. The workflow
-has written it since: last on 25 November, after the third run. The Ensemble case study links to it from the
-note under its scorecard, which says what that run measured.
+has written it since: last on 25 December, after three runs that day. The Ensemble case study links to it from
+the note under its scorecard, which says what those runs measured.
 
 ## Switchyard figures
 

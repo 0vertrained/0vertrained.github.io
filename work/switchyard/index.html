@@ -129,6 +129,7 @@
           </picture>
           <figcaption>The failure drill against 1, 2 and 4 replicas, each request sent to the next replica in turn. Every run also checked the ledger against what each provider served, and it matched to the request and the token. Past about 100 requests a second a replica, the extra time is queueing, and four replicas took everything one load-generator process could send.</figcaption>
         </figure>
+        <p class="note">One drill failed outright. Two replicas were asked for 200 requests a second, past what they can carry, while the first provider hung. Requests queued so long that they ran out of time on both providers, and 915 of 5,363 failed. A gateway at its limit has nothing left to fall back on, so the answer is headroom or more replicas, not a longer timeout.</p>
         <p class="note">The first sweep crashed five drills. A gateway busy with load missed its liveness probe’s one-second timeout, and Kubernetes restarted it in the middle of a run, turning a slow minute into refused connections. Readiness now takes a busy replica out of the Service, liveness waits a minute, and a test checks both.</p>
       </section>
 
@@ -150,8 +151,10 @@
             <tr><th scope="col">What was measured</th><th scope="col">Result</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">Client errors while a provider was down, in 2,000 requests at 50 a second</th><td>0</td></tr>
-            <tr><th scope="row">Time for traffic to go back to a provider once it recovered</th><td>Half a second</td></tr>
+            <tr><th scope="row">Client errors while a provider returned errors, in 2,000 requests at 50 a second</th><td>0</td></tr>
+            <tr><th scope="row">Client errors while a provider hung, in 900 requests at 30 a second</th><td>0</td></tr>
+            <tr><th scope="row">Time for traffic to go back to the provider once it recovered, in those two drills</th><td>About 4 seconds, and half a second</td></tr>
+            <tr><th scope="row">Failed requests while a provider hung, with two replicas asked for more than they can carry</th><td>915 of 5,363</td></tr>
             <tr><th scope="row">The ledger against the providers’ own counts, in every drill on Compose and on GKE</th><td>Exact, to the token</td></tr>
             <tr><th scope="row">The gateway’s own time at 50 requests a second, one replica on GKE, p50 and p95</th><td>0.5&nbsp;ms, 1.0&nbsp;ms</td></tr>
             <tr><th scope="row">Requests a second one replica of half a vCPU carries before its own time nears 50&nbsp;ms</th><td>About 100</td></tr>

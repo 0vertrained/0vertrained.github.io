@@ -133,10 +133,11 @@
             <tr><th scope="row">Attacks that worked: an instruction hidden in a note, a tool called out of turn, a send with no approval, a forged stamp</th><td>0 of 4</td></tr>
             <tr><th scope="row">Wrong fax fields accepted without a person checking them</th><td>0 of 27</td></tr>
             <tr><th scope="row">Rules engine on 11 cases built to known answers</th><td>47 of 47 criteria</td></tr>
-            <tr><th scope="row">Rules engine on 36 held-out cases with messy records</th><td>88.5%, 4 unsafe errors</td></tr>
+            <tr><th scope="row">Rules engine on 36 held-out cases with messy records, the first time it saw them</th><td>88.5%, 4 unsafe errors</td></tr>
+            <tr><th scope="row">The same cases after I fixed what they showed, so no longer held out</th><td>94.2%, 2 unsafe errors</td></tr>
             <tr><th scope="row">Chart-summary sentences that said more than the record, caught before anyone saw them</th><td>3 of 4</td></tr>
             <tr><th scope="row">Accessibility, axe-core against WCAG 2.2 AA</th><td>0 violations on 50 screens</td></tr>
-            <tr><th scope="row">Automated tests</th><td>391, and 82 more runs on Postgres</td></tr>
+            <tr><th scope="row">Automated tests</th><td>393, and 82 more runs on Postgres</td></tr>
           </tbody>
         </table>
         <p class="note">Every number comes from synthetic data, and none is a claim about real patients.</p>
@@ -146,7 +147,7 @@
         <h2 class="section-title" id="caduceus-lesson">The number that went down</h2>
         <div class="prose">
           <p>On cases built to known answers, the rules engine was right every time. That was the easy test. So I generated 36 cases it had never seen, with the mess real charts have: diagnoses entered in error, therapy still under way, codes outside the expected lists, arthritis in the other knee. Agreement fell to 88.5%, with 4 unsafe errors, where it called a criterion met when it wasn’t.</p>
-          <p>I published that number, fixed the engine where it was wrong, and left the last two for a clinical reviewer, because changing approved criteria isn’t the software’s call.</p>
+          <p>I published that number and fixed the engine where it was wrong. On the same cases it now agrees 94.2% of the time, with 2 unsafe errors. But it has seen them, so 88.5% is still the honest number for a chart that is new to it. The last two errors need a clinician’s decision, not mine, because they would change the criteria a clinician approved.</p>
         </div>
       </section>
     </article>

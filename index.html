@@ -140,7 +140,7 @@
           <thead><tr><th scope="col">What was measured</th><th scope="col">Result</th></tr></thead>
           <tbody>
             <tr><th scope="row">Made-up patient details I planted in the records that reached the outside model</th><td>0 of 181</td></tr>
-            <tr><th scope="row">Insurer’s criteria judged correctly on 36 messy cases it had never seen</th><td>88.5%, with 4 unsafe errors</td></tr>
+            <tr><th scope="row">Insurer’s criteria judged correctly on 36 messy cases, at first sight and then after fixes</th><td>88.5% with 4 unsafe errors, then 94.2% with 2</td></tr>
             <tr><th scope="row">Accessibility problems found by automated checks against WCAG 2.2 AA</th><td>0 on 50 screens</td></tr>
           </tbody>
         </table>
@@ -164,15 +164,15 @@
           <figcaption>One real run, played back by the app from its own log, from the requirements to the release note. The tests fail once on the way. 30 seconds, no sound.</figcaption>
         </figure>
         <div class="piece__text">
-          <p>You give Ensemble a change you want made to a codebase, and a team of AI agents takes it from requirements to a tested, reviewed result: an architect, developers, a reviewer, a tester and more, each a model with one job. What keeps them honest is that the process isn’t theirs to decide. It’s a pipeline I wrote in code. Every handoff is a document checked against a schema, the tests are run by the system instead of reported by a model, and nothing is written until a person approves the plan. It’s still in progress.</p>
+          <p>You give Ensemble a change you want made to a codebase, and a team of AI agents takes it from requirements to a tested, reviewed result: an architect, developers, a reviewer, a tester and more, each a model with one job. What keeps them honest is that the process isn’t theirs to decide. It’s a pipeline I wrote in code. Every handoff is a document checked against a schema, the tests are run by the system instead of reported by a model, and the team writes nothing until a person approves its plan. It solved 11 of 11 real changes to public projects. So did one agent alone, for a quarter of the cost. Now every job goes to one agent first, and to the team when it proves too much.</p>
           <p class="piece__built">Built with TypeScript, Node, React, Vite and Vitest, and no agent framework.</p>
         </div>
         <table class="scorecard piece__measured">
           <thead><tr><th scope="col">What was measured</th><th scope="col">Result</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Benchmark tasks solved with <span translate="no">glm-5.3</span>, each scored by checks the agents never see</th><td>7 of 7</td></tr>
-            <tr><th scope="row">The same tasks with <span translate="no">gemma4:31b</span></th><td>4 of 7</td></tr>
-            <tr><th scope="row">Times the team reported success and a hidden check disagreed</th><td>0 of 11</td></tr>
+            <tr><th scope="row">Real changes to public projects the team solved with Claude Haiku 5.5, scored by tests it never sees</th><td>11 of 11, for $0.49</td></tr>
+            <tr><th scope="row">The same changes given to one agent alone</th><td>11 of 11, for $0.11</td></tr>
+            <tr><th scope="row">Times the team reported success and a hidden check disagreed, in every benchmark so far</th><td>0 of 40</td></tr>
           </tbody>
         </table>
         <ul class="actions">
@@ -235,7 +235,7 @@
         <table class="scorecard piece__measured">
           <thead><tr><th scope="col">What was measured</th><th scope="col">Result</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Automated tests, all passing</th><td>3,540 in 324 files</td></tr>
+            <tr><th scope="row">Automated tests, all passing</th><td>3,617 in 330 files</td></tr>
             <tr><th scope="row">Database tables where the database itself decides who may read each row (row-level security)</th><td>28 of 28</td></tr>
             <tr><th scope="row">Passwords and keys found in the built app by the pre-release scan</th><td>0</td></tr>
           </tbody>
