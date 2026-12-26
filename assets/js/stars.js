@@ -1,48 +1,30 @@
-// Where the catalogue's stars stand over Santa Fe at an instant: precessed from J2000 to the date, turned to
-// azimuth and altitude with the sidereal time, raised by refraction and dimmed by the air near the horizon.
+// The catalogue's stars as points on the sky of a date, with their brightness and colour. The graphics card turns
+// them over Santa Fe (scene.js).
 
-import { STARS } from "./stars-data.js";
+import { PACKED } from "./stars-data.js";
 
 const RAD = Math.PI / 180;
 const ARCSEC = RAD / 3600;
-const mod = (x, m) => ((x % m) + m) % m;
 
-function refraction(altitude) {
-  if (altitude < -1) return 0;
-  // Saemundsson's formula, in degrees, for an apparent altitude from a true one.
-  return 1.02 / Math.tan((altitude + 10.3 / (altitude + 5.11)) * RAD) / 60;
-}
-
-/** Each star above `minAltitude`: azimuth and altitude in degrees, apparent magnitude after extinction, B-V. */
-export function starsAt(date, { lat, lon }, minAltitude = -1) {
-  const jd = date.getTime() / 86400000 + 2440587.5;
-  const T = (jd - 2451545) / 36525;
+/** Every star as a unit vector in the equatorial frame of the date, with its magnitude and B-V. */
+export function precessed(date) {
+  const T = (date.getTime() / 86400000 + 2440587.5 - 2451545) / 36525;
   // IAU 1976 precession angles.
   const zeta = (2306.2181 * T + 0.30188 * T * T) * ARCSEC;
   const z = (2306.2181 * T + 1.09468 * T * T) * ARCSEC;
   const theta = (2004.3109 * T - 0.42665 * T * T) * ARCSEC;
-  const gmst = mod(280.46061837 + 360.98564736629 * (jd - 2451545) + 0.000387933 * T * T, 360);
-  const lst = (gmst + lon) * RAD;
-  const sinLat = Math.sin(lat * RAD);
-  const cosLat = Math.cos(lat * RAD);
+  const bytes = Uint8Array.from(atob(PACKED), (c) => c.charCodeAt(0));
+  const view = new DataView(bytes.buffer);
   const out = [];
-  for (let i = 0; i < STARS.length; i += 4) {
-    const ra0 = STARS[i] * RAD;
-    const dec0 = STARS[i + 1] * RAD;
+  for (let i = 0; i < bytes.length; i += 6) {
+    const ra0 = (view.getUint16(i, true) / 65536) * 2 * Math.PI;
+    const dec0 = ((view.getUint16(i + 2, true) / 65535) * 180 - 90) * RAD;
     const A = Math.cos(dec0) * Math.sin(ra0 + zeta);
     const B = Math.cos(theta) * Math.cos(dec0) * Math.cos(ra0 + zeta) - Math.sin(theta) * Math.sin(dec0);
     const C = Math.sin(theta) * Math.cos(dec0) * Math.cos(ra0 + zeta) + Math.cos(theta) * Math.sin(dec0);
     const ra = Math.atan2(A, B) + z;
-    const dec = Math.asin(C);
-    const H = lst - ra;
-    const sinAlt = sinLat * Math.sin(dec) + cosLat * Math.cos(dec) * Math.cos(H);
-    const altitude = Math.asin(sinAlt) / RAD;
-    if (altitude < minAltitude) continue;
-    const azimuth = mod(Math.atan2(-Math.sin(H) * Math.cos(dec), cosLat * Math.sin(dec) - sinLat * Math.cos(dec) * Math.cos(H)) / RAD, 360);
-    const apparent = altitude + refraction(altitude);
-    // Extinction: about 0.2 magnitudes per airmass on a dry night at 7,000 feet.
-    const airmass = 1 / (Math.sin(Math.max(apparent, 0.5) * RAD) + 0.025 * Math.exp(-11 * Math.sin(Math.max(apparent, 0.5) * RAD)));
-    out.push({ azimuth, altitude: apparent, mag: STARS[i + 2] + 0.2 * (airmass - 1), bv: STARS[i + 3] });
+    const flat = Math.hypot(A, B);
+    out.push({ x: flat * Math.cos(ra), y: flat * Math.sin(ra), z: C, mag: bytes[i + 4] / 25 - 1.6, bv: bytes[i + 5] / 100 - 0.4 });
   }
   return out;
 }
