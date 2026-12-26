@@ -1,13 +1,19 @@
-// The view east from the Santa Fe Plaza, drawn in one pass: the sky with its sun, moon and stars, the range in
-// three bands of distance, and in front of it the name in plaster, standing on a parapet. The plaster is a
-// height field baked on the CPU; the GPU lights all of it with the same sun or moon.
+// The view east from the Santa Fe Plaza over a plaster wall, lit as the sky lights it at an instant: the sky with
+// its sun, moon and stars, the range in three bands of distance, and in front of them the wall, with a word in
+// plaster standing on its parapet. The wall and the letters are a height field, and one sun, or moon, lights
+// everything. The screens hung on the wall light it too, after dark.
+//
+// A picture is made in three steps on the graphics card. The first shapes the plaster: the wall down from the
+// parapet, and the word (cast by plaster.js), whose letters can sink into it one by one. It is taken again only
+// when something in it has moved. The second lights the plaster and draws the view behind it. The third adds the
+// stars, each where the catalogue puts it.
 
-import { SANTA_FE, lightAt, moonPosition, sunPosition } from "./sky.js";
-import { BANDS, VIEWPOINT, rockAt } from "./skyline.js";
-import { starColor, starsAt } from "./stars.js";
+import { SANTA_FE, lightAt } from "./sky.js";
+import { BANDS, rockAt } from "./skyline.js";
 import { luminance, skyPalette } from "./palette.js";
+import { drawWord, shapeWord } from "./plaster.js";
+import { LAND_FRAME } from "./land.js";
 
-const INF = 1e20;
 const RAD = Math.PI / 180;
 const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
 const smoothstep = (a, b, x) => {
@@ -15,237 +21,105 @@ const smoothstep = (a, b, x) => {
   return t * t * (3 - 2 * t);
 };
 
-/* ---------- The plaster: the name standing on a parapet ---------- */
+const MOST_LETTERS = 12;
+const MOST_LAMPS = 4;
+const ALBEDO = [0.8, 0.79, 0.76];
+const WALL_LIP = 8; // how far the parapet's rounded edge falls away, in CSS pixels
+const GRAIN = 1.3; // how high the plaster's own unevenness stands, in CSS pixels
+/** How much of a letter's height stands above the parapet; the rest is on the face of the wall. */
+export const ABOVE = 0.88;
 
-function edt1d(f, n, d, v, z) {
-  let k = 0;
-  v[0] = 0;
-  z[0] = -INF;
-  z[1] = INF;
-  for (let q = 1; q < n; q++) {
-    let s = (f[q] + q * q - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
-    while (s <= z[k]) {
-      k--;
-      s = (f[q] + q * q - (f[v[k]] + v[k] * v[k])) / (2 * q - 2 * v[k]);
-    }
-    k++;
-    v[k] = q;
-    z[k] = s;
-    z[k + 1] = INF;
-  }
-  k = 0;
-  for (let q = 0; q < n; q++) {
-    while (z[k + 1] < q) k++;
-    d[q] = (q - v[k]) * (q - v[k]) + f[v[k]];
-  }
-}
-
-function distanceTransform(grid, w, h) {
-  const n = Math.max(w, h);
-  const f = new Float64Array(n);
-  const d = new Float64Array(n);
-  const v = new Int32Array(n);
-  const z = new Float64Array(n + 1);
-  for (let x = 0; x < w; x++) {
-    for (let y = 0; y < h; y++) f[y] = grid[y * w + x];
-    edt1d(f, h, d, v, z);
-    for (let y = 0; y < h; y++) grid[y * w + x] = d[y];
-  }
-  for (let y = 0; y < h; y++) {
-    const row = y * w;
-    for (let x = 0; x < w; x++) f[x] = grid[row + x];
-    edt1d(f, w, d, v, z);
-    for (let x = 0; x < w; x++) grid[row + x] = d[x];
-  }
-}
-
-function blur(values, w, h, radius, passes = 2) {
-  const line = new Float32Array(Math.max(w, h));
-  const span = radius * 2 + 1;
-  for (let pass = 0; pass < passes; pass++) {
-    for (let y = 0; y < h; y++) {
-      const row = y * w;
-      let sum = 0;
-      for (let x = -radius; x <= radius; x++) sum += values[row + Math.min(w - 1, Math.max(0, x))];
-      for (let x = 0; x < w; x++) {
-        line[x] = sum / span;
-        sum += values[row + Math.min(w - 1, x + radius + 1)] - values[row + Math.max(0, x - radius)];
-      }
-      values.set(line.subarray(0, w), row);
-    }
-    for (let x = 0; x < w; x++) {
-      let sum = 0;
-      for (let y = -radius; y <= radius; y++) sum += values[Math.min(h - 1, Math.max(0, y)) * w + x];
-      for (let y = 0; y < h; y++) {
-        line[y] = sum / span;
-        sum += values[Math.min(h - 1, y + radius + 1) * w + x] - values[Math.max(0, y - radius) * w + x];
-      }
-      for (let y = 0; y < h; y++) values[y * w + x] = line[y];
-    }
-  }
-}
-
-function valueNoise(w, h, cell, seed, out, amplitude, stretchX = 1) {
-  const gw = Math.ceil(w / (cell * stretchX)) + 2;
-  const gh = Math.ceil(h / cell) + 2;
-  const lattice = new Float32Array(gw * gh);
-  let state = seed >>> 0;
-  for (let i = 0; i < lattice.length; i++) {
-    state = (state * 1664525 + 1013904223) >>> 0;
-    lattice[i] = state / 4294967296 - 0.5;
-  }
-  for (let y = 0; y < h; y++) {
-    const gy = y / cell;
-    const iy = gy | 0;
-    let ty = gy - iy;
-    ty = ty * ty * (3 - 2 * ty);
-    for (let x = 0; x < w; x++) {
-      const gx = x / (cell * stretchX);
-      const ix = gx | 0;
-      let tx = gx - ix;
-      tx = tx * tx * (3 - 2 * tx);
-      const a = lattice[iy * gw + ix];
-      const b = lattice[iy * gw + ix + 1];
-      const c = lattice[(iy + 1) * gw + ix];
-      const d = lattice[(iy + 1) * gw + ix + 1];
-      out[y * w + x] += amplitude * (a + (b - a) * tx + (c - a + (a - b - c + d) * tx) * ty);
-    }
-  }
-}
-
-/**
- * Bakes the plaster: R height in pixels, G ambient occlusion, B coverage. The letters stand out from the wall's
- * face; the wall stops at the parapet, whose top edge is rounded, and above it the letters stand alone. `floor`
- * is the lowest the letters may reach, in pixels from the top; they never leave the picture for it.
- */
-export function bakePlaster(w, h, { text, family, weight = 900, tracking = 0.04, widthShare, centreY, parapetShare, floor = h }) {
-  const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext("2d", { willReadFrequently: true });
-  const setFont = (px) => {
-    ctx.font = `${weight} ${px}px ${family}`;
-    if ("fontStretch" in ctx) ctx.fontStretch = "ultra-expanded";
-    if ("letterSpacing" in ctx) ctx.letterSpacing = `${tracking * px}px`;
-  };
-  let size = h;
-  setFont(size);
-  size *= (w * widthShare) / ctx.measureText(text).width;
-  setFont(size);
-  ctx.textAlign = "center";
-  ctx.textBaseline = "alphabetic";
-  const metrics = ctx.measureText(text);
-  const cap = metrics.actualBoundingBoxAscent;
-  const nudge = "letterSpacing" in ctx ? (tracking * size) / 2 : 0;
-  const top = Math.max(h * 0.1, Math.min(h * centreY - cap / 2, floor - cap));
-  const baseline = top + cap;
-  ctx.fillStyle = "#fff";
-  ctx.fillText(text, w / 2 + nudge, baseline);
-  const letters = ctx.getImageData(0, 0, w, h).data;
-
-  // The wall: from the parapet down, its top edge laid by hand, never quite straight.
-  const parapet = top + cap * parapetShare;
-  ctx.clearRect(0, 0, w, h);
-  ctx.beginPath();
-  ctx.moveTo(-12, h + 12);
-  const wobble = [];
-  let state = 7919;
-  for (let i = 0; i < 12; i++) {
-    state = (state * 1664525 + 1013904223) >>> 0;
-    wobble.push(state / 4294967296 - 0.5);
-  }
-  // Run the edge past both sides of the canvas, so the wall has no edge there to round.
-  for (let x = -8; x <= w + 8; x += 4) {
-    const t = (Math.min(Math.max(x, 0), w) / w) * (wobble.length - 1);
-    const i = Math.min(wobble.length - 2, Math.floor(t));
-    const f = t - i;
-    const u = f * f * (3 - 2 * f);
-    ctx.lineTo(x, parapet + (wobble[i] * (1 - u) + wobble[i + 1] * u) * size * 0.022);
-  }
-  ctx.lineTo(w + 12, h + 12);
-  ctx.closePath();
-  ctx.fill();
-  const wall = ctx.getImageData(0, 0, w, h).data;
-
-  const n = w * h;
-  const inLetters = new Float32Array(n);
-  const outLetters = new Float32Array(n);
-  const inWall = new Float32Array(n);
-  const coverL = new Float32Array(n);
-  const coverW = new Float32Array(n);
-  for (let i = 0; i < n; i++) {
-    const a = letters[i * 4 + 3] / 255;
-    const b = wall[i * 4 + 3] / 255;
-    coverL[i] = a;
-    coverW[i] = b;
-    inLetters[i] = a < 0.5 ? 0 : INF;
-    outLetters[i] = a >= 0.5 ? 0 : INF;
-    inWall[i] = b < 0.5 ? 0 : INF;
-  }
-  distanceTransform(inLetters, w, h);
-  distanceTransform(outLetters, w, h);
-  distanceTransform(inWall, w, h);
-
-  const reliefHeight = size * 0.085;
-  const bevel = size * 0.075;
-  const lip = size * 0.05; // how far the parapet's rounded edge falls away
-  const plaster = new Float32Array(n);
-  const seed = 1610;
-  valueNoise(w, h, Math.max(90, size * 0.5), seed, plaster, 1.6);
-  valueNoise(w, h, 22, seed + 1, plaster, 0.55, 2.6);
-  valueNoise(w, h, 7, seed + 2, plaster, 0.22, 1.8);
-  valueNoise(w, h, 2.2, seed + 3, plaster, 0.1);
-
-  const heights = new Float32Array(n);
-  const occlusion = new Float32Array(n);
-  const coverage = new Float32Array(n);
-  for (let i = 0; i < n; i++) {
-    const a = coverL[i];
-    let signed = a >= 0.5 ? Math.sqrt(inLetters[i]) - 0.5 : 0.5 - Math.sqrt(outLetters[i]);
-    if (a > 0 && a < 1) signed = a - 0.5;
-    const inW = Math.sqrt(inWall[i]);
-    // The wall's face is at 0; its top edge rounds away like plaster pulled over the coping.
-    const wallHeight = coverW[i] > 0 ? -lip * (1 - Math.sin((Math.min(inW / (bevel * 1.4), 1) * Math.PI) / 2)) : -lip;
-    if (signed > 0) {
-      const t = Math.min(signed / bevel, 1);
-      const shoulder = Math.sin((t * Math.PI) / 2);
-      const crown = Math.min(signed / (bevel * 4), 1);
-      heights[i] = Math.max(wallHeight, reliefHeight * (0.92 * shoulder + 0.08 * crown));
-      occlusion[i] = 1 - 0.1 * (1 - shoulder);
-    } else {
-      heights[i] = wallHeight;
-      occlusion[i] = 1 - 0.45 * Math.exp(signed / (bevel * 0.8));
-    }
-    coverage[i] = Math.max(a, coverW[i]);
-  }
-  blur(heights, w, h, Math.max(1, Math.round(size * 0.006)));
-  const data = new Float32Array(n * 4);
-  for (let i = 0; i < n; i++) {
-    data[i * 4] = heights[i] + plaster[i];
-    data[i * 4 + 1] = occlusion[i];
-    data[i * 4 + 2] = coverage[i];
-    data[i * 4 + 3] = 1;
-  }
-  return { data, reliefHeight: reliefHeight + 2.5, size, top, baseline, cap, parapet };
-}
-
-/* ---------- The shader ---------- */
+/* ---------- The shaders ---------- */
 
 const VERTEX = `#version 300 es
 in vec2 aPosition;
 void main() { gl_Position = vec4(aPosition, 0.0, 1.0); }`;
 
+const NOISE = `
+float hash12(vec2 p) {
+  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
+  p3 += dot(p3, p3.yzx + 33.33);
+  return fract((p3.x + p3.y) * p3.z);
+}
+float vnoise(vec2 p) {
+  vec2 i = floor(p);
+  vec2 f = fract(p);
+  vec2 u = f * f * (3.0 - 2.0 * f);
+  float a = hash12(i);
+  float b = hash12(i + vec2(1.0, 0.0));
+  float c = hash12(i + vec2(0.0, 1.0));
+  float d = hash12(i + vec2(1.0, 1.0));
+  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
+}`;
+
+// The plaster: height in canvas pixels, how open to the sky, and how much of the pixel it covers.
+const RELIEF = `#version 300 es
+precision highp float;
+precision highp sampler2D;
+uniform sampler2D uWord;
+uniform vec4 uWordBox; // left and top of the word's picture when it stands in place, and its size
+uniform int uCount;
+uniform float uCuts[${MOST_LETTERS + 1}];
+uniform vec2 uLetters[${MOST_LETTERS}]; // how far each letter has sunk, and how much of its foot is on the wall
+uniform float uParapet;
+uniform float uWobble[12];
+uniform float uRatio;
+uniform vec2 uSize;
+out vec4 relief;
+${NOISE}
+void main() {
+  vec2 p = gl_FragCoord.xy; // kept with the top row first, as the other two steps read it
+  // The top of the wall is laid by hand, never quite straight, and rounds away like plaster over a coping.
+  float t = clamp(p.x / uSize.x, 0.0, 1.0) * 11.0;
+  int i = int(min(floor(t), 10.0));
+  float f = t - float(i);
+  float within = p.y - uParapet - mix(uWobble[i], uWobble[i + 1], f * f * (3.0 - 2.0 * f)) * uRatio;
+  float wall = clamp(within + 0.5, 0.0, 1.0);
+  float height = -${WALL_LIP.toFixed(1)} * uRatio * (1.0 - sin(clamp(within / (18.0 * uRatio), 0.0, 1.0) * 1.5707963));
+  float shade = 0.0;
+  float cover = wall;
+  vec2 q = p - uWordBox.xy;
+  if (uCount > 0 && q.x > 0.0 && q.x < uWordBox.z) {
+    int here = 0;
+    for (int j = 1; j < uCount; j++) if (q.x >= uCuts[j]) here = j;
+    // Between two letters the shade at their feet belongs a little to both.
+    float foot = uLetters[here].y;
+    float edge = uWordBox.w * 0.09;
+    if (here > 0) foot = mix(mix(uLetters[here - 1].y, foot, 0.5), foot, smoothstep(0.0, edge, q.x - uCuts[here]));
+    if (here < uCount - 1) foot = mix(foot, mix(uLetters[here + 1].y, foot, 0.5), smoothstep(edge, 0.0, uCuts[here + 1] - q.x));
+    // The letter that stands here, and its neighbours, which may lean over into its place.
+    for (int k = max(here - 1, 0); k <= min(here + 1, uCount - 1); k++) {
+      float y = q.y - uLetters[k].x;
+      if (y <= 0.0 || y >= uWordBox.w) continue;
+      vec4 word = texture(uWord, vec2(q.x, y) / uWordBox.zw);
+      if (abs(word.a - float(k)) > 0.5) continue;
+      float keep = mix(1.0, uLetters[k].y, wall);
+      height = mix(height, max(height, word.r * keep), smoothstep(0.0, uRatio, word.r * keep));
+      shade = max(shade, word.g * (word.b > 0.5 ? keep : mix(1.0, foot, wall)));
+      cover = max(cover, word.b);
+    }
+  }
+  // Troweled unevenness, in four sizes.
+  vec2 g = vec2(p.x, p.y - uParapet) / uRatio;
+  height += uRatio * (1.6 * (vnoise(g / 110.0 + 3.1) - 0.5) + 0.55 * (vnoise(g / vec2(57.0, 22.0) + 11.7) - 0.5)
+    + 0.22 * (vnoise(g / vec2(12.6, 7.0) + 5.2) - 0.5) + 0.1 * (vnoise(g / 2.2 + 8.3) - 0.5));
+  relief = vec4(height, 1.0 - shade, cover, 1.0);
+}`;
+
 const FRAGMENT = `#version 300 es
 precision highp float;
+precision highp sampler2D;
 uniform sampler2D uRelief;
 uniform sampler2D uRidge;
-uniform sampler2D uStars;
 uniform vec2 uSize;
+uniform float uGrid; // canvas pixels to each pixel drawn: 1 at rest, more while the light is moving
+uniform float uRatio;
 uniform float uHorizon;
 uniform float uScale;
-uniform float uAz0;
+uniform float uAz0; // the azimuth at the left edge
+uniform float uRidgeFrom; // and at the left end of the skyline, which reaches as far as the view can turn
 uniform float uViewAz;
-uniform float uMaxHeight;
+uniform vec2 uFeet; // the letters' feet, down the canvas, and how far the letters stand out
 uniform vec3 uAlbedo;
 uniform vec3 uKeyENU;
 uniform vec3 uKeyWall;
@@ -267,27 +141,22 @@ uniform vec3 uSunDisc;
 uniform float uSunVis;
 uniform vec4 uMoonPos;
 uniform vec2 uMoonPhase;
-uniform float uStarVis;
+uniform float uNight;
+uniform sampler2D uLand0;
+uniform sampler2D uLand1;
+uniform sampler2D uLand2;
+uniform sampler2D uLand3;
+uniform vec4 uLandMix;
+uniform float uLandOn;
+uniform vec4 uLandFrame; // azimuth at the left edge, degrees across, altitude at the top edge, degrees down
+uniform int uLamps;
+uniform vec4 uLampBox[${MOST_LAMPS}];
+uniform vec3 uLampColor[${MOST_LAMPS}];
 out vec4 outColor;
 
 const float RAD = 0.017453292519943295;
 vec2 texel;
-
-float hash12(vec2 p) {
-  vec3 p3 = fract(vec3(p.xyx) * 0.1031);
-  p3 += dot(p3, p3.yzx + 33.33);
-  return fract((p3.x + p3.y) * p3.z);
-}
-float vnoise(vec2 p) {
-  vec2 i = floor(p);
-  vec2 f = fract(p);
-  vec2 u = f * f * (3.0 - 2.0 * f);
-  float a = hash12(i);
-  float b = hash12(i + vec2(1.0, 0.0));
-  float c = hash12(i + vec2(0.0, 1.0));
-  float d = hash12(i + vec2(1.0, 1.0));
-  return mix(mix(a, b, u.x), mix(c, d, u.x), u.y);
-}
+${NOISE}
 vec3 enu(float azDeg, float altDeg) {
   float az = azDeg * RAD;
   float al = altDeg * RAD;
@@ -327,6 +196,13 @@ vec3 skyAt(vec3 d, float alt, float az) {
   return c;
 }
 
+/** The crest, the foothills and the near hills at an azimuth, and how much of the crest is bare rock. */
+vec4 ridgeAt(float az) {
+  float x = clamp((az - uRidgeFrom) * uScale - 0.5, 0.0, float(textureSize(uRidge, 0).x) - 1.001);
+  int i = int(floor(x));
+  return mix(texelFetch(uRidge, ivec2(i, 0), 0), texelFetch(uRidge, ivec2(i + 1, 0), 0), fract(x));
+}
+
 vec3 toViewer() { return -vec3(sin(uViewAz * RAD), cos(uViewAz * RAD), 0.0); }
 vec3 screenRight() { return vec3(cos(uViewAz * RAD), -sin(uViewAz * RAD), 0.0); }
 
@@ -353,13 +229,6 @@ vec3 terrainNormal(vec2 q, float strength, out float height) {
   vec3 up = normalize(cross(base, r));
   return normalize(base - (r * hx + up * hy) * (strength / e));
 }
-
-uniform float uNight;
-uniform sampler2D uLandA;
-uniform sampler2D uLandB;
-uniform float uLandMix;
-uniform float uLandOn;
-uniform vec4 uLandFrame; // azimuth at the left edge, degrees across, altitude at the top edge, degrees down
 
 // Light on a slope: the key light where it reaches, the sky's light everywhere, then the air between.
 vec3 lightSlope(vec3 albedo, vec3 n, float lit, vec3 light, vec3 haze, float hazeAmount) {
@@ -446,17 +315,20 @@ float shadowAt(vec2 p, float h0) {
   vec2 dir = uKeyWall.xy / run;
   // A light grazing the wall would lay shadows right across it; keep them to the length a camera would frame.
   float rise = max(uKeyWall.z, 0.22) / run;
+  // Clear of the letters, only the plaster's own grain can stand in the light, and it stands low.
+  float top = ${GRAIN.toFixed(1)} * uRatio;
+  float under = p.y - uFeet.x;
+  if (under <= 0.0 || (dir.y < 0.0 && h0 + (under / -dir.y) * rise < uFeet.y)) top = uFeet.y;
   float lit = 1.0;
   float t = 1.0 + fract(sin(dot(p, vec2(41.31, 289.17))) * 15731.743);
   for (int i = 0; i < 128; i++) {
     vec2 q = p + dir * t;
     if (q.x < 0.0 || q.y < 0.0 || q.x > uSize.x || q.y > uSize.y) break;
     float ray = h0 + 0.35 + t * rise;
-    if (ray > uMaxHeight) break;
-    float gap = ray - heightAt(q);
-    lit = min(lit, gap / (0.9 + t * 0.03));
+    if (ray > top) break;
+    lit = min(lit, (ray - heightAt(q)) / (0.9 + t * 0.03));
     if (lit < 0.0) return 0.0;
-    t += max(1.0, t * 0.042);
+    t += max(uGrid, t * 0.042);
   }
   return clamp(lit, 0.0, 1.0);
 }
@@ -474,72 +346,158 @@ vec3 plasterColor(vec2 p, vec3 rel) {
   // thrown back up from the sunlit ground in front of it, more where it turns down.
   float sky = (0.8 - 0.3 * n.y) * rel.g;
   float bounce = 0.16 * max(uKeyENU.z, 0.0) * (0.6 + 0.4 * n.y) * rel.g;
-  vec3 radiance = uAlbedo * (uKeyColor * (direct * shadow + bounce) + uAmbient * sky);
-  return display(radiance);
+  vec3 light = uKeyColor * (direct * shadow + bounce) + uAmbient * sky;
+  // A lit screen a little way off the wall, throwing its colour along it.
+  for (int i = 0; i < uLamps; i++) {
+    vec2 to = clamp(p, uLampBox[i].xy, uLampBox[i].zw) - p;
+    float d = length(to) / uRatio;
+    vec3 way = normalize(vec3(to / uRatio, 40.0 + 0.6 * d));
+    float falls = 0.4 * exp(-d / 34.0) + 0.42 * exp(-d / 120.0) + 0.18 * exp(-d / 330.0);
+    light += uLampColor[i] * (max(dot(n, way), 0.0) * falls * rel.g);
+  }
+  return display(uAlbedo * light);
+}
+
+/** The sky, the sun and moon in it, and the land. */
+vec3 viewAt(vec2 p) {
+  float px = uGrid / uScale;
+  float alt = (uHorizon - p.y) / uScale;
+  float az = uAz0 + p.x / uScale;
+  vec4 ridge = ridgeAt(az);
+  float ground = smoothstep(ridge.x + 0.5 * px, ridge.x - 0.5 * px, alt);
+  vec3 col = vec3(0.0);
+  if (ground < 1.0) {
+    vec3 d = enu(az, alt);
+    col = skyAt(d, alt, az);
+    float g = acos(clamp(dot(d, uSunENU), -1.0, 1.0)) / RAD;
+    float disc = smoothstep(0.267 + 0.7 * px, 0.267 - 0.7 * px, g) * uSunVis;
+    float halo = (exp(-g / 0.7) * 0.6 + exp(-g / 3.0) * 0.2) * uSunVis;
+    col = mix(col, uSunDisc, disc);
+    col += uSunDisc * halo * (1.0 - disc);
+    if (uMoonPos.w > 0.0) {
+      float rm = 0.259;
+      float dAz = mod(az - uMoonPos.x + 180.0, 360.0) - 180.0;
+      vec2 q = vec2(dAz * cos(uMoonPos.y * RAD), alt - uMoonPos.y) / rm;
+      float rr = length(q);
+      if (rr < 14.0) {
+        vec2 limb = vec2(sin(uMoonPos.z), cos(uMoonPos.z));
+        vec2 u = vec2(dot(q, limb), dot(q, vec2(-limb.y, limb.x)));
+        float edge = 0.9 * px / rm;
+        float inside = smoothstep(1.0 + edge, 1.0 - edge, rr);
+        float term = (1.0 - 2.0 * uMoonPhase.x) * sqrt(max(1.0 - u.y * u.y, 0.0));
+        float lit = smoothstep(term - 0.07, term + 0.07, u.x);
+        vec3 face = mix(col + vec3(0.012, 0.014, 0.02), vec3(0.94, 0.93, 0.88), lit * uMoonPhase.y);
+        col = mix(col, face, inside * uMoonPos.w);
+        col += vec3(0.7, 0.76, 0.88) * exp(-max(rr - 1.0, 0.0) * 0.7) * 0.07 * uMoonPhase.x * uMoonPhase.y * uMoonPos.w * (1.0 - inside);
+      }
+      // After dark it lights the air a long way round itself.
+      col += vec3(0.42, 0.5, 0.72) * (0.2 * exp(-rr / 9.0) + 0.13 * exp(-rr / 30.0)) * uMoonPhase.x * uNight * uMoonPos.w;
+    }
+  }
+  if (ground <= 0.0) return col;
+
+  // The photographs of the moment, or until they are here the land as drawn.
+  vec3 land = vec3(0.0);
+  float photo = 0.0;
+  if (uLandOn > 0.0) {
+    // Sample from just under the skyline, so the photograph's own sky never shows along the ridge.
+    float sampleAlt = min(alt, ridge.x - max(1.5 * px, 0.05));
+    vec2 uv = vec2((az - uLandFrame.x) / uLandFrame.y, (uLandFrame.z - sampleAlt) / uLandFrame.w);
+    if (uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0) {
+      photo = uLandOn;
+      if (uLandMix.x > 0.0) land += uLandMix.x * texture(uLand0, uv).rgb;
+      if (uLandMix.y > 0.0) land += uLandMix.y * texture(uLand1, uv).rgb;
+      if (uLandMix.z > 0.0) land += uLandMix.z * texture(uLand2, uv).rgb;
+      if (uLandMix.w > 0.0) land += uLandMix.w * texture(uLand3, uv).rgb;
+    }
+  }
+  if (photo < 1.0) {
+    vec3 haze = skyAt(enu(az, 0.4), 0.4, az);
+    vec3 drawn = rangeColor(alt, ridge.x, ridge.w, az, haze);
+    float c2 = smoothstep(ridge.y + 0.5 * px, ridge.y - 0.5 * px, alt);
+    if (c2 > 0.0) drawn = mix(drawn, slopeColor(alt, ridge.y, az, haze, 0.1, 0.45, 0.26, uAlpen * 1.7, uPeakColor), c2);
+    float c3 = smoothstep(ridge.z + 0.5 * px, ridge.z - 0.5 * px, alt);
+    if (c3 > 0.0) drawn = mix(drawn, slopeColor(alt, ridge.z, az, haze, 0.26, 0.8, 0.1, uAlpen * 2.6, uKeyColor), c3);
+    land = mix(drawn, land, photo);
+  }
+  return mix(col, land, ground);
 }
 
 void main() {
   texel = 1.0 / uSize;
-  vec2 p = vec2(gl_FragCoord.x, uSize.y - gl_FragCoord.y);
-  float px = 1.0 / uScale;
-  float alt = (uHorizon - p.y) * px;
-  float az = uAz0 + p.x * px;
-  vec3 d = enu(az, alt);
-  vec3 col = skyAt(d, alt, az);
-
-  col += texture(uStars, p * texel).rgb * uStarVis;
-
-  float g = acos(clamp(dot(d, uSunENU), -1.0, 1.0)) / RAD;
-  float disc = smoothstep(0.267 + 0.7 * px, 0.267 - 0.7 * px, g) * uSunVis;
-  float halo = (exp(-g / 0.7) * 0.6 + exp(-g / 3.0) * 0.2) * uSunVis;
-  col = mix(col, uSunDisc, disc);
-  col += uSunDisc * halo * (1.0 - disc);
-
-  if (uMoonPos.w > 0.0) {
-    float rm = 0.259;
-    float dAz = mod(az - uMoonPos.x + 180.0, 360.0) - 180.0;
-    vec2 q = vec2(dAz * cos(uMoonPos.y * RAD), alt - uMoonPos.y) / rm;
-    float rr = length(q);
-    if (rr < 14.0) {
-      vec2 limb = vec2(sin(uMoonPos.z), cos(uMoonPos.z));
-      vec2 u = vec2(dot(q, limb), dot(q, vec2(-limb.y, limb.x)));
-      float edge = 0.9 * px / rm;
-      float inside = smoothstep(1.0 + edge, 1.0 - edge, rr);
-      float term = (1.0 - 2.0 * uMoonPhase.x) * sqrt(max(1.0 - u.y * u.y, 0.0));
-      float lit = smoothstep(term - 0.07, term + 0.07, u.x);
-      vec3 face = mix(col + vec3(0.012, 0.014, 0.02), vec3(0.94, 0.93, 0.88), lit * uMoonPhase.y);
-      col = mix(col, face, inside * uMoonPos.w);
-      col += vec3(0.7, 0.76, 0.88) * exp(-max(rr - 1.0, 0.0) * 0.7) * 0.07 * uMoonPhase.x * uMoonPhase.y * uMoonPos.w * (1.0 - inside);
-    }
-  }
-
-  vec4 ridge = texture(uRidge, vec2((floor(p.x) + 0.5) * texel.x, 0.5));
-  vec3 haze = skyAt(enu(az, 0.4), 0.4, az);
-  float c1 = smoothstep(ridge.x + 0.5 * px, ridge.x - 0.5 * px, alt);
-  if (c1 > 0.0) {
-    // The drawn land, and over it, once they have arrived, the photographs of the moment.
-    vec3 land = rangeColor(alt, ridge.x, ridge.w, az, haze);
-    float c2 = smoothstep(ridge.y + 0.5 * px, ridge.y - 0.5 * px, alt);
-    if (c2 > 0.0) land = mix(land, slopeColor(alt, ridge.y, az, haze, 0.1, 0.45, 0.26, uAlpen * 1.7, uPeakColor), c2);
-    float c3 = smoothstep(ridge.z + 0.5 * px, ridge.z - 0.5 * px, alt);
-    if (c3 > 0.0) land = mix(land, slopeColor(alt, ridge.z, az, haze, 0.26, 0.8, 0.1, uAlpen * 2.6, uKeyColor), c3);
-    if (uLandOn > 0.0) {
-      // Sample from just under the skyline, so the photograph's own sky never shows along the ridge.
-      float sampleAlt = min(alt, ridge.x - 1.5 * px);
-      vec2 uv = vec2((az - uLandFrame.x) / uLandFrame.y, (uLandFrame.z - sampleAlt) / uLandFrame.w);
-      if (uv.x >= 0.0 && uv.x <= 1.0 && uv.y >= 0.0 && uv.y <= 1.0) {
-        vec3 photo = mix(texture(uLandA, uv).rgb, texture(uLandB, uv).rgb, uLandMix);
-        land = mix(land, photo, uLandOn);
-      }
-    }
-    col = mix(col, land, c1);
-  }
-
+  vec2 p = vec2(gl_FragCoord.x, floor(uSize.y / uGrid) - gl_FragCoord.y) * uGrid;
   vec4 rel = texture(uRelief, p * texel);
-  if (rel.b > 0.002) col = mix(col, plasterColor(p, rel.rgb), clamp(rel.b, 0.0, 1.0));
-
+  float cover = clamp(rel.b, 0.0, 1.0);
+  vec3 col = cover < 0.998 ? viewAt(p) : vec3(0.0);
+  if (cover > 0.002) col = mix(col, plasterColor(p, rel.rgb), cover);
   float dither = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453) - 0.5;
   outColor = vec4(col + dither / 255.0, 1.0);
+}`;
+
+// The stars: turned from the catalogue's sky to the one over Santa Fe, raised by refraction, dimmed by the air.
+const STAR_VERTEX = `#version 300 es
+precision highp float;
+precision highp sampler2D;
+in vec3 aStar;
+in vec4 aLook; // magnitude, and a tint
+uniform mat3 uTurn;
+uniform vec2 uSize;
+uniform float uHorizon;
+uniform float uScale;
+uniform float uAz0;
+uniform float uGrid;
+uniform float uRatio;
+uniform float uLimit;
+out vec3 vTint;
+out float vAlpha;
+out vec2 vAt;
+const float RAD = 0.017453292519943295;
+void main() {
+  vec3 v = uTurn * aStar;
+  float alt = asin(clamp(v.z, -1.0, 1.0)) / RAD;
+  gl_Position = vec4(2.0, 2.0, 0.0, 1.0);
+  gl_PointSize = 1.0;
+  if (alt < 0.0) return;
+  alt += 1.02 / tan((alt + 10.3 / (alt + 5.11)) * RAD) / 60.0;
+  // The clear, thin air at 7,000 feet takes about a tenth of a magnitude for each thickness of it looked through.
+  float up = sin(max(alt, 0.5) * RAD);
+  float mag = aLook.x + 0.1 * (1.0 / (up + 0.025 * exp(-11.0 * up)) - 1.0);
+  float over = uLimit - mag;
+  if (over < 0.0) return;
+  vec2 p = vec2(mod(atan(v.x, v.y) / RAD - uAz0, 360.0) * uScale, uHorizon - alt * uScale);
+  if (p.x > uSize.x + 8.0 || p.y < -8.0) return;
+  float bright = clamp(1.0 - (mag + 0.5) / 8.5, 0.0, 1.0);
+  vAlpha = (0.3 + 0.7 * bright) * smoothstep(0.0, 1.8, over);
+  vTint = mix(vec3(1.0), aLook.yzw, 0.4 + 0.4 * bright);
+  vAt = p;
+  gl_Position = vec4(p / uSize * vec2(2.0, -2.0) + vec2(-1.0, 1.0), 0.0, 1.0);
+  gl_PointSize = max(uRatio * (3.0 + 9.0 * bright * bright) / uGrid, 2.0);
+}`;
+
+const STAR_FRAGMENT = `#version 300 es
+precision highp float;
+precision highp sampler2D;
+uniform sampler2D uRelief;
+uniform sampler2D uRidge;
+uniform vec2 uSize;
+uniform float uHorizon;
+uniform float uScale;
+uniform float uAz0;
+uniform float uRidgeFrom;
+uniform float uStars;
+uniform vec2 uClear; // down to here nothing shows, and from here on everything does: the links are up there
+in vec3 vTint;
+in float vAlpha;
+in vec2 vAt;
+out vec4 outColor;
+void main() {
+  float r = length(gl_PointCoord - 0.5) * 2.0;
+  float glow = exp(-r * r * 6.0) + 0.1 * max(1.0 - r, 0.0);
+  float alt = (uHorizon - vAt.y) / uScale;
+  int column = int((uAz0 - uRidgeFrom) * uScale + vAt.x);
+  if (alt < texelFetch(uRidge, ivec2(clamp(column, 0, textureSize(uRidge, 0).x - 1), 0), 0).x) discard;
+  float free = (1.0 - clamp(texture(uRelief, vAt / uSize).b, 0.0, 1.0)) * smoothstep(uClear.x, uClear.y, vAt.y);
+  outColor = vec4(vTint * (glow * vAlpha * uStars * free), 0.0);
 }`;
 
 function compile(gl, type, source) {
@@ -554,15 +512,23 @@ function compile(gl, type, source) {
   return shader;
 }
 
-/* ---------- The light, the camera and what the sky holds at an instant ---------- */
-
-/** The camera for a hero of this size: which way it looks, how wide, and where the horizon falls. */
-export function frameFor(cssWidth) {
-  const narrow = cssWidth < 640;
-  return narrow
-    ? { viewAz: 52, fov: 20, widthShare: 0.86, centreY: 0.45, parapetShare: 0.85, topAltitude: 1.0 }
-    : { viewAz: 60, fov: 36, widthShare: 0.74, centreY: 0.575, parapetShare: 0.88, topAltitude: 1.3 };
+/** A linked program with its uniforms by name; arrays are under their plain names. */
+function build(gl, vertex, fragment) {
+  const program = gl.createProgram();
+  gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, vertex));
+  gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, fragment));
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program) || "program did not link");
+  const u = {};
+  const count = gl.getProgramParameter(program, gl.ACTIVE_UNIFORMS);
+  for (let i = 0; i < count; i++) {
+    const { name } = gl.getActiveUniform(program, i);
+    u[name.replace(/\[0\]$/, "")] = gl.getUniformLocation(program, name);
+  }
+  return { program, u };
 }
+
+/* ---------- The light at an instant ---------- */
 
 // The Jemez Mountains stand about a degree above the western horizon; the sun leaves the city behind them.
 const WEST_RIDGE = 0.9;
@@ -593,13 +559,14 @@ const toENU = ({ azimuth, elevation }) => [
   Math.sin(elevation * RAD),
 ];
 
-/** Everything the shader needs at an instant, plus what the page needs to choose its text colours. */
-export function lightingAt(date, frame) {
+/** The wall faces a viewer who looks toward this azimuth: the high peaks, east-northeast of the Plaza. */
+export const WALL_AZ = 60;
+
+/** Everything the shaders need at an instant. */
+export function lightingAt(date) {
   const light = lightAt(date);
   const { sun, moon } = light;
   const palette = skyPalette(sun.elevation);
-  const sunENU = toENU(sun);
-  const moonENU = toENU(moon);
 
   // Is the sun, or else the moon, the light? The site's model decides; the ridges decide whether it reaches.
   const keyIsSun = light.key === "sun";
@@ -608,7 +575,6 @@ export function lightingAt(date, frame) {
   const facingWest = Math.cos((key.azimuth - 260) * RAD) > 0;
   const reaches = keyIsSun ? smoothstep(WEST_RIDGE - 0.6, WEST_RIDGE + 0.9, sun.elevation) : 1;
   const local = facingWest ? reaches : 1;
-  const keyColor = light.color.map((v) => v * local);
   const peakSun = sun.elevation + PEAK_DIP;
   const afterglow = keyIsSun && facingWest ? smoothstep(3.5, 1.0, sun.elevation) : 0;
   const peakColor = keyIsSun
@@ -616,15 +582,18 @@ export function lightingAt(date, frame) {
       .map((v, i) => v * [1, 0.66, 0.92][i] ** afterglow)
       .map((v) => v * smoothstep(-1.2, 2.2, peakSun) * 1.05 * (1 + 2.2 * afterglow))
     : light.color;
-  // The shadow line on the far range: 0 when the foot is lit, 1 when the summits are in shade.
-  const alpen = keyIsSun && facingWest ? clamp((1.8 - sun.elevation) / 3.3, 0, 1.05) : keyIsSun ? 0 : 0;
 
   // The wall faces the viewer: x to the right, y down the screen, z out of the wall.
-  const view = frame.viewAz * RAD;
+  const view = WALL_AZ * RAD;
   const right = [Math.cos(view), -Math.sin(view), 0];
   const out = [-Math.sin(view), -Math.cos(view), 0];
   const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
-  const keyWall = [dot(keyENU, right), -keyENU[2], dot(keyENU, out)];
+  const facing = dot(keyENU, out);
+  // Expose like a camera would: only a night without moonlight is lifted, enough to read the plaster by. A moon
+  // still behind the mountains does nothing for the wall.
+  const luma = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  const reach = luma(light.ambient) + luma(light.color) * smoothstep(-0.25, 0.05, facing);
+  const exposure = 1.1 * clamp(0.06 / Math.max(reach, 1e-3), 1, 1.6);
 
   // The moon's bright limb faces the sun.
   const dAz = (sun.azimuth - moon.azimuth) * RAD;
@@ -633,60 +602,168 @@ export function lightingAt(date, frame) {
     Math.cos(moon.elevation * RAD) * Math.sin(sun.elevation * RAD) - Math.sin(moon.elevation * RAD) * Math.cos(sun.elevation * RAD) * Math.cos(dAz),
   );
   const moonVisible = smoothstep(-0.6, 0.4, moon.elevation);
-  const moonBright = 0.42 + 0.58 * smoothstep(2, -6, sun.elevation);
-
-  // Moonlight and the city's glow hide the faint stars.
-  const moonGlare = moonVisible * moon.illumination;
-  const starLimit = 5.2 - 2.4 * moonGlare;
 
   return {
-    light, palette, sunENU, moonENU, keyENU, keyWall, keyColor, peakColor, alpen,
+    date,
+    sun,
+    moon,
+    keyENU,
+    keyWall: [dot(keyENU, right), -keyENU[2], facing],
+    keyColor: light.color.map((v) => v * local),
+    peakColor,
+    ambient: light.ambient,
+    exposure,
+    // The shadow line on the far range: 0 when the foot is lit, 1 when the summits are in shade.
+    alpen: keyIsSun && facingWest ? clamp((1.8 - sun.elevation) / 3.3, 0, 1.05) : 0,
+    skyHorizon: palette.horizon,
+    skyUpper: palette.upper,
+    glow: palette.glow,
+    glowShape: palette.glowShape,
+    shadow: palette.shadow,
+    shadowShape: palette.shadowShape,
+    belt: palette.belt,
+    beltShape: palette.beltShape,
+    disc: palette.disc,
+    sunENU: toENU(sun),
     sunVisible: smoothstep(-1.0, -0.2, sun.elevation),
-    moon: [moon.azimuth, moon.elevation, limb, moonVisible],
-    moonPhase: [moon.illumination, moonBright],
-    starLimit,
+    moonAt: [moon.azimuth, moon.elevation, limb],
+    moonVisible,
+    moonPhase: [moon.illumination, 0.42 + 0.58 * smoothstep(2, -6, sun.elevation)],
+    stars: palette.stars,
+    // As a long exposure would show them; a high, full moon still hides the faintest.
+    starLimit: 8.4 - 1.1 * moon.illumination * smoothstep(0, 45, moon.elevation),
+    night: smoothstep(-1.5, -7, sun.elevation),
   };
 }
 
-/** Display luminance of the wall's flat face and of the sky where the navigation sits, for the text colours. */
-export function surfaceLuminance(lit, frame) {
+const BLENDED = [
+  "keyENU", "keyWall", "keyColor", "peakColor", "ambient", "skyHorizon", "skyUpper", "glow", "glowShape", "shadow", "shadowShape",
+  "belt", "beltShape", "disc", "sunENU",
+];
+
+/**
+ * One light turning into another without the hours between: for a jump across the page, and for the step from
+ * tonight to the night the page's day starts in. The moon and the stars go out and come back where they stand.
+ */
+export function mixLighting(a, b, t) {
+  if (t <= 0) return a;
+  if (t >= 1) return b;
+  const lerp = (x, y) => x + (y - x) * t;
+  const from = t < 0.5 ? a : b;
+  const seen = Math.abs(1 - 2 * t);
+  const mixed = { ...from };
+  for (const name of BLENDED) mixed[name] = a[name].map((v, i) => lerp(v, b[name][i]));
+  for (const name of ["exposure", "alpen", "night", "sunVisible"]) mixed[name] = lerp(a[name], b[name]);
+  mixed.moonVisible = from.moonVisible * seen;
+  mixed.stars = from.stars * seen;
+  return mixed;
+}
+
+/** What the wall's flat face and the sky behind the links look like on screen, to choose the text's colour. */
+export function surfaces(lit) {
   const aces = (x) => clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0, 1);
-  const albedo = [0.8, 0.79, 0.76];
-  const direct = Math.max(lit.keyWall[2], 0);
+  const length = Math.hypot(...lit.keyWall) || 1;
+  const direct = Math.max(lit.keyWall[2] / length, 0);
   const bounce = 0.16 * Math.max(lit.keyENU[2], 0) * 0.6;
-  const wall = albedo.map((a, i) => Math.pow(aces(a * (lit.keyColor[i] * (direct + bounce) + lit.light.ambient[i] * 0.8) * lit.light.exposure), 1 / 2.2));
-  const { palette } = lit;
-  const sky = palette.upper.map((u, i) => palette.horizon[i] * 0.45 + u * 0.55);
-  return { wall: luminance(wall), sky: luminance(sky) };
+  const wall = ALBEDO.map((a, i) => aces(a * (lit.keyColor[i] * (direct + bounce) + lit.ambient[i] * 0.8) * lit.exposure) ** (1 / 2.2));
+  const sky = lit.skyUpper.map((u, i) => lit.skyHorizon[i] * 0.45 + u * 0.55);
+  return { wall, sky, wallLight: luminance(wall), skyLight: luminance(sky) };
+}
+
+/** The sky's colour at a height and a bearing, worked out as the shader's skyAt does, for what borders on it. */
+export function skyAt(lit, alt, az) {
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  const d = toENU({ azimuth: az, elevation: alt });
+  const sun = lit.sunENU;
+  const sunAz = Math.atan2(sun[0], sun[1]) / RAD;
+  const sunAlt = Math.asin(clamp(sun[2], -1, 1)) / RAD;
+  const away = Math.acos(clamp(d[0] * sun[0] + d[1] * sun[1] + d[2] * sun[2], -1, 1)) / RAD;
+  const da = Math.abs(((((az - sunAz + 180) % 360) + 360) % 360) - 180);
+  const [strength, spread, fall] = lit.glowShape;
+  const band = Math.exp(-((da / spread) ** 2)) * Math.exp(-Math.max(alt - Math.max(sunAlt, 0), 0) / fall);
+  const glare = Math.exp(-away / (spread * 0.35));
+  const near = smoothstep(4, 15, sunAlt);
+  let color = mix(lit.skyHorizon, lit.skyUpper, clamp(alt / 16, 0, 1) ** 0.7);
+  color = mix(color, lit.glow, clamp(strength * (band + (glare - band) * near), 0, 1));
+
+  const across = Math.hypot(sun[0], sun[1]);
+  if (across < 1e-4) return color;
+  const cos = -(d[0] * sun[0] + d[1] * sun[1]) / (Math.hypot(d[0], d[1]) * across);
+  const side = Math.exp(-((Math.acos(clamp(cos, -1, 1)) / RAD / 78) ** 2));
+  const [dark, top] = lit.shadowShape;
+  color = mix(color, lit.shadow, (1 - smoothstep(top - 0.8, top + 0.8, alt)) * side * dark);
+  const [pink, width] = lit.beltShape;
+  const belt = Math.exp(-(((alt - top - width) / width) ** 2)) * side * pink * smoothstep(top - 0.4, top + 1.2, alt);
+  return mix(color, lit.belt, clamp(belt, 0, 1));
 }
 
 /* ---------- The renderer ---------- */
 
-export function createScene(canvas) {
-  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "low-power", preserveDrawingBuffer: true });
-  if (!gl) return null;
-  let program;
+/** Whether the browser says that there is no graphics card behind a context, only the computer itself. */
+function drawnInSoftware(gl) {
+  let name = gl.getParameter(gl.RENDERER);
+  const more = /^WebKit/.test(name) && gl.getExtension("WEBGL_debug_renderer_info");
+  if (more) name = gl.getParameter(more.UNMASKED_RENDERER_WEBGL);
+  return /swiftshader|llvmpipe|softpipe|basic render|software/i.test(name);
+}
+
+/** The scene on a canvas, or null where the browser can't draw it: at all or, but for `software`, without a graphics card. */
+export function createScene(canvas, { software = false } = {}) {
+  const gl = canvas.getContext("webgl2", { antialias: false, alpha: false, powerPreference: "low-power", failIfMajorPerformanceCaveat: !software });
+  if (gl && !software && drawnInSoftware(gl)) return null;
+  // The plaster is kept in half floats, which every current graphics card can draw into.
+  if (!gl || !(gl.getExtension("EXT_color_buffer_float") || gl.getExtension("EXT_color_buffer_half_float"))) return null;
+  let shape;
+  let paint;
+  let sky;
   try {
-    program = gl.createProgram();
-    gl.attachShader(program, compile(gl, gl.VERTEX_SHADER, VERTEX));
-    gl.attachShader(program, compile(gl, gl.FRAGMENT_SHADER, FRAGMENT));
-    gl.linkProgram(program);
-    if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(program));
+    shape = build(gl, VERTEX, RELIEF);
+    paint = build(gl, VERTEX, FRAGMENT);
+    sky = build(gl, STAR_VERTEX, STAR_FRAGMENT);
   } catch (error) {
     console.error(error);
     return null;
   }
-  gl.useProgram(program);
-  const buffer = gl.createBuffer();
-  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const position = gl.getAttribLocation(program, "aPosition");
-  gl.enableVertexAttribArray(position);
-  gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
 
-  const makeTexture = (unit, filter) => {
+  const sheet = gl.createVertexArray();
+  gl.bindVertexArray(sheet);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+  for (const { program } of [shape, paint]) {
+    const at = gl.getAttribLocation(program, "aPosition");
+    gl.enableVertexAttribArray(at);
+    gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+  }
+
+  // Seven numbers a star: where it is on the sky of the date, how bright, and its tint.
+  const field = gl.createVertexArray();
+  const starBuffer = gl.createBuffer();
+  let starYear = null;
+  let starCount = 0;
+  gl.bindVertexArray(field);
+  gl.bindBuffer(gl.ARRAY_BUFFER, starBuffer);
+  for (const [name, size, offset] of [["aStar", 3, 0], ["aLook", 4, 12]]) {
+    const at = gl.getAttribLocation(sky.program, name);
+    gl.enableVertexAttribArray(at);
+    gl.vertexAttribPointer(at, size, gl.FLOAT, false, 28, offset);
+  }
+  let catalogue = null;
+  function chart(date) {
+    // The earth's axis turns too slowly to see within a year, so one chart lasts the year.
+    const year = date.getUTCFullYear();
+    if (year === starYear) return;
+    starYear = year;
+    const stars = catalogue.precessed(date);
+    const values = new Float32Array(stars.length * 7);
+    stars.forEach((star, i) => values.set([star.x, star.y, star.z, star.mag, ...catalogue.starColor(star.bv)], i * 7));
+    gl.bindBuffer(gl.ARRAY_BUFFER, starBuffer);
+    gl.bufferData(gl.ARRAY_BUFFER, values, gl.STATIC_DRAW);
+    starCount = stars.length;
+  }
+
+  const makeTexture = (filter = gl.LINEAR) => {
     const texture = gl.createTexture();
-    gl.activeTexture(gl.TEXTURE0 + unit);
+    gl.activeTexture(gl.TEXTURE7);
     gl.bindTexture(gl.TEXTURE_2D, texture);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filter);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filter);
@@ -694,56 +771,320 @@ export function createScene(canvas) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
     return texture;
   };
-  const reliefTexture = makeTexture(0, gl.LINEAR);
-  const ridgeTexture = makeTexture(1, gl.NEAREST);
-  const starTexture = makeTexture(2, gl.NEAREST);
-  const landTextures = [makeTexture(3, gl.LINEAR), makeTexture(4, gl.LINEAR)];
-  const landLoaded = [null, null];
-  // A pixel each, so the samplers are complete before any photograph has arrived.
-  landTextures.forEach((texture, slot) => {
-    gl.activeTexture(gl.TEXTURE3 + slot);
+  const use = (unit, texture) => {
+    gl.activeTexture(gl.TEXTURE0 + unit);
     gl.bindTexture(gl.TEXTURE_2D, texture);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
-  });
-  const names = [
-    "uRelief", "uRidge", "uStars", "uSize", "uHorizon", "uScale", "uAz0", "uViewAz", "uMaxHeight", "uAlbedo",
-    "uKeyENU", "uKeyWall", "uKeyColor", "uPeakColor", "uAmbient", "uExposure", "uAlpen", "uSkyHorizon", "uSkyUpper",
-    "uGlowColor", "uGlowShape", "uShadowColor", "uShadowShape", "uBeltColor", "uBeltShape", "uSunENU", "uSunDisc",
-    "uSunVis", "uMoonPos", "uMoonPhase", "uStarVis", "uNight", "uLandA", "uLandB", "uLandMix", "uLandOn", "uLandFrame",
-  ];
-  const u = Object.fromEntries(names.map((name) => [name, gl.getUniformLocation(program, name)]));
-  gl.uniform1i(u.uRelief, 0);
-  gl.uniform1i(u.uRidge, 1);
-  gl.uniform1i(u.uStars, 2);
-  gl.uniform1i(u.uLandA, 3);
-  gl.uniform1i(u.uLandB, 4);
-  gl.uniform1f(u.uLandOn, 0);
-  gl.uniform3f(u.uAlbedo, 0.8, 0.79, 0.76);
+  };
+  const ridgeTexture = makeTexture(gl.NEAREST);
+  const reliefFrame = gl.createFramebuffer();
+  const softFrame = gl.createFramebuffer();
+  let reliefTexture = null;
+  let softTexture = null;
+  // A pixel, so the samplers are complete before any photograph has arrived.
+  const blank = makeTexture(gl.NEAREST);
+  gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255]));
 
-  let landUsable = true;
-  /** Puts a photograph in a texture slot; false if the browser will not let it be read (a cross-origin image). */
-  function uploadLand(slot, image) {
-    if (landLoaded[slot] === image) return true;
+  gl.useProgram(shape.program);
+  gl.uniform1i(shape.u.uWord, 2);
+  // The parapet's unevenness, the same on every visit.
+  const wobble = new Float32Array(12);
+  let state = 7919;
+  for (let i = 0; i < 12; i++) {
+    state = (state * 1664525 + 1013904223) >>> 0;
+    wobble[i] = (state / 4294967296 - 0.5) * 5;
+  }
+  gl.uniform1fv(shape.u.uWobble, wobble);
+  gl.useProgram(paint.program);
+  for (const [name, unit] of [["uRelief", 0], ["uRidge", 1], ["uLand0", 3], ["uLand1", 4], ["uLand2", 5], ["uLand3", 6]]) gl.uniform1i(paint.u[name], unit);
+  gl.uniform3f(paint.u.uAlbedo, ...ALBEDO);
+  gl.useProgram(sky.program);
+  gl.uniform1i(sky.u.uRelief, 0);
+  gl.uniform1i(sky.u.uRidge, 1);
+
+  let camera = null; // the canvas's size and where it looks
+  let shaped = ""; // what the plaster was last shaped for
+  let laid = null; // the parapet the whole wall was last laid under
+  let reach = 0; // how far above and below the parapet any word cast so far goes
+  let last = null; // the last picture asked for
+  const words = new Map(); // words already cast at this size
+  const photos = new Map(); // photographs of the land on the card, by name, with how wide each is
+
+  /**
+   * The canvas has a size, `ratio` canvas pixels to a CSS pixel, and `scale` canvas pixels to a degree of the view,
+   * which can turn between the azimuths `from` and `to`.
+   */
+  function resize({ width, height, ratio, scale, from, to }) {
+    canvas.width = width;
+    canvas.height = height;
+    camera = { width, height, ratio, scale, from, to };
+    for (const word of words.values()) gl.deleteTexture(word.texture);
+    words.clear();
+    shaped = "";
+    laid = null;
+    reach = 0;
+
+    for (const texture of [reliefTexture, softTexture]) if (texture) gl.deleteTexture(texture);
+    softTexture = null;
+    reliefTexture = makeTexture();
+    gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA16F, width, height);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, reliefFrame);
+    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, reliefTexture, 0);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, null);
+
+    const columns = Math.min(gl.getParameter(gl.MAX_TEXTURE_SIZE), Math.ceil((to - from) * scale) + 2);
+    const ridge = new Float32Array(columns * 4);
+    for (let x = 0; x < columns; x++) {
+      const az = from + (x + 0.5) / scale;
+      ridge.set([BANDS.crest(az), BANDS.foothills(az), BANDS.near(az), rockAt(az)], x * 4);
+    }
+    use(1, ridgeTexture);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, columns, 1, 0, gl.RGBA, gl.FLOAT, ridge);
+  }
+
+  /** Somewhere to draw coarsely while things move; most graphics cards never need it. */
+  function softly() {
+    if (!softTexture) {
+      softTexture = makeTexture();
+      gl.texStorage2D(gl.TEXTURE_2D, 1, gl.RGBA8, camera.width, camera.height);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, softFrame);
+      gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, softTexture, 0);
+    }
+    return softFrame;
+  }
+
+  function keep({ data, ...rest }) {
+    const word = { ...rest, texture: makeTexture() };
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, word.w, word.h, 0, gl.RGBA, gl.FLOAT, data);
+    words.set(word.text, word);
+    reach = Math.max(reach, word.h);
+    return word;
+  }
+
+  /** The word in plaster at this size of canvas: cast once, and kept. `options` as for drawWord. */
+  const cast = (text, options) => words.get(text) ?? keep(shapeWord(drawWord(text, options)));
+
+  // A worker shapes words ahead of their need; if the browser will not have one, they are cast when they are needed.
+  const orders = new Map();
+  let caster = null;
+  try {
+    caster = new Worker(new URL("./plaster-worker.js", import.meta.url), { type: "module" });
+    caster.addEventListener("message", ({ data: { id, word } }) => orders.get(id)(word));
+    caster.addEventListener("error", () => {
+      caster = null;
+      for (const settle of orders.values()) settle(null);
+    });
+  } catch {
+    // cast() does it all then.
+  }
+
+  /** Has a word cast without holding the page up. Resolves when it is ready, or when it is not going to be. */
+  function castAhead(text, options) {
+    if (!caster || words.has(text)) return Promise.resolve();
+    const size = camera;
+    const drawn = drawWord(text, options);
+    return new Promise((done) => {
+      const id = orders.size;
+      orders.set(id, (word) => {
+        if (word && size === camera && !words.has(text)) keep(word);
+        done();
+      });
+      caster.postMessage({ id, drawn }, [drawn.alpha.buffer, drawn.owner.buffer]);
+    });
+  }
+
+  /** Puts a photograph of the land on the card, in place of a smaller copy; false if the browser won't have it read. */
+  function addPhoto(name, image) {
+    const before = photos.get(name);
+    if (before && before.width >= image.width) return true;
+    const texture = makeTexture();
     try {
-      gl.activeTexture(gl.TEXTURE3 + slot);
-      gl.bindTexture(gl.TEXTURE_2D, landTextures[slot]);
       gl.pixelStorei(gl.UNPACK_ALIGNMENT, 4);
       gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, image);
-      gl.generateMipmap(gl.TEXTURE_2D);
-      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
-      landLoaded[slot] = image;
-      return true;
     } catch (error) {
       console.warn("the photographs of the land cannot be used here; showing the drawn land", error);
-      landUsable = false;
+      gl.deleteTexture(texture);
       return false;
+    }
+    gl.generateMipmap(gl.TEXTURE_2D);
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
+    photos.set(name, { texture, width: image.width });
+    if (before) gl.deleteTexture(before.texture);
+    return true;
+  }
+
+  function shapePlaster({ parapet, word, letters }) {
+    const { width, height, ratio } = camera;
+    const key = `${parapet.toFixed(2)}|${word?.text}|${letters.map((l) => `${l[0].toFixed(2)},${l[1].toFixed(3)}`).join(";")}`;
+    if (key === shaped) return;
+    shaped = key;
+    const { u } = shape;
+    gl.useProgram(shape.program);
+    gl.bindVertexArray(sheet);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, reliefFrame);
+    gl.viewport(0, 0, width, height);
+    gl.uniform2f(u.uSize, width, height);
+    gl.uniform1f(u.uRatio, ratio);
+    gl.uniform1f(u.uParapet, parapet);
+    use(2, word?.texture ?? blank);
+    gl.uniform1i(u.uCount, word ? word.text.length : 0);
+    if (word) {
+      gl.uniform4f(u.uWordBox, (width - word.width) / 2 - word.margin, parapet - ABOVE * word.cap - word.margin, word.w, word.h);
+      const cuts = new Float32Array(MOST_LETTERS + 1).fill(1e6);
+      cuts.set(word.cuts);
+      gl.uniform1fv(u.uCuts, cuts);
+      const sunk = new Float32Array(MOST_LETTERS * 2);
+      letters.forEach((letter, i) => sunk.set(letter, i * 2));
+      gl.uniform2fv(u.uLetters, sunk);
+    }
+    // Once the wall is laid, only the band the words stand in ever changes.
+    if (laid === parapet) {
+      gl.enable(gl.SCISSOR_TEST);
+      gl.scissor(0, Math.floor(parapet - reach), width, Math.ceil(reach * 1.5));
+    }
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.disable(gl.SCISSOR_TEST);
+    laid = parapet;
+  }
+
+  /**
+   * Draws a picture. `lit`: the light (lightingAt). `az`: the azimuth at the middle of the canvas. `parapet` and
+   * `horizon`: how far down the canvas each is. `rows`: the first and last row that can be seen.
+   * `word` and `letters`: the word standing on the wall, and for each letter how far it has sunk and how much of
+   * its foot shows. `land`: photographs by name with how much of each, and `landOn` how far they have faded in.
+   * `lamps`: lit screens on the wall, their boxes and colours. `grid`: canvas pixels to each pixel drawn.
+   * `clear`: where, down the canvas, stars start to show. `bare` leaves the wall out.
+   */
+  function draw(picture) {
+    if (!camera || gl.isContextLost()) return;
+    last = picture;
+    const { lit, az = WALL_AZ, horizon, word = null, land = [], landOn = 1, lamps = [], grid = 1, clear = [0, 1], bare = false } = picture;
+    const { width, height, ratio, scale, from } = camera;
+    const az0 = az - width / scale / 2;
+    const [first, end] = picture.rows ?? [0, height];
+    const parapet = bare ? height * 4 : picture.parapet;
+    shapePlaster({ parapet, word: bare ? null : word, letters: picture.letters ?? [] });
+
+    const w = Math.floor(width / grid);
+    const h = Math.floor(height / grid);
+    gl.bindFramebuffer(gl.FRAMEBUFFER, grid > 1 ? softly() : null);
+    gl.viewport(0, 0, w, h);
+    gl.enable(gl.SCISSOR_TEST);
+    gl.scissor(0, Math.floor((height - end) / grid), w, Math.ceil((end - first) / grid) + 1);
+    const { u } = paint;
+    gl.useProgram(paint.program);
+    gl.bindVertexArray(sheet);
+    use(0, reliefTexture);
+    use(1, ridgeTexture);
+    gl.uniform2f(u.uSize, width, height);
+    gl.uniform1f(u.uGrid, grid);
+    gl.uniform1f(u.uRatio, ratio);
+    gl.uniform1f(u.uHorizon, horizon);
+    gl.uniform1f(u.uScale, scale);
+    gl.uniform1f(u.uAz0, az0);
+    gl.uniform1f(u.uRidgeFrom, from);
+    gl.uniform1f(u.uViewAz, WALL_AZ);
+    gl.uniform2f(u.uFeet, word ? parapet + (1 - ABOVE) * word.cap + 2 : -1e6, (word?.relief ?? 0) + GRAIN * ratio);
+
+    const here = land.filter(([name, amount]) => amount > 0.001 && photos.has(name)).slice(0, 4);
+    const sum = here.reduce((total, [, amount]) => total + amount, 0);
+    const amounts = [0, 0, 0, 0];
+    here.forEach(([name, amount], i) => {
+      use(3 + i, photos.get(name).texture);
+      amounts[i] = amount / sum;
+    });
+    for (let i = here.length; i < 4; i++) use(3 + i, blank);
+    gl.uniform4f(u.uLandMix, ...amounts);
+    gl.uniform1f(u.uLandOn, here.length ? landOn : 0);
+    gl.uniform4f(u.uLandFrame, LAND_FRAME.azFrom, LAND_FRAME.azTo - LAND_FRAME.azFrom, LAND_FRAME.altTop, LAND_FRAME.altTop - LAND_FRAME.altBottom);
+
+    const shining = lamps.filter((lamp) => lamp.color.some((v) => v > 0.001)).slice(0, MOST_LAMPS);
+    gl.uniform1i(u.uLamps, shining.length);
+    if (shining.length) {
+      gl.uniform4fv(u.uLampBox, shining.flatMap((lamp) => lamp.box));
+      gl.uniform3fv(u.uLampColor, shining.flatMap((lamp) => lamp.color));
+    }
+
+    const kw = lit.keyWall;
+    const length = Math.hypot(...kw) || 1;
+    gl.uniform3f(u.uKeyENU, ...lit.keyENU);
+    gl.uniform3f(u.uKeyWall, kw[0] / length, kw[1] / length, kw[2] / length);
+    gl.uniform3f(u.uKeyColor, ...lit.keyColor);
+    gl.uniform3f(u.uPeakColor, ...lit.peakColor);
+    gl.uniform3f(u.uAmbient, ...lit.ambient);
+    gl.uniform1f(u.uExposure, lit.exposure);
+    gl.uniform1f(u.uAlpen, lit.alpen);
+    gl.uniform3f(u.uSkyHorizon, ...lit.skyHorizon);
+    gl.uniform3f(u.uSkyUpper, ...lit.skyUpper);
+    gl.uniform3f(u.uGlowColor, ...lit.glow);
+    gl.uniform3f(u.uGlowShape, ...lit.glowShape);
+    gl.uniform3f(u.uShadowColor, ...lit.shadow);
+    gl.uniform2f(u.uShadowShape, ...lit.shadowShape);
+    gl.uniform3f(u.uBeltColor, ...lit.belt);
+    gl.uniform2f(u.uBeltShape, ...lit.beltShape);
+    gl.uniform3f(u.uSunENU, ...lit.sunENU);
+    gl.uniform3f(u.uSunDisc, ...lit.disc);
+    gl.uniform1f(u.uSunVis, bare ? 0 : lit.sunVisible);
+    gl.uniform4f(u.uMoonPos, ...lit.moonAt, bare ? 0 : lit.moonVisible);
+    gl.uniform2f(u.uMoonPhase, ...lit.moonPhase);
+    gl.uniform1f(u.uNight, lit.night);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+
+    if (!bare && catalogue && lit.stars > 0.01) {
+      const turn = turnAt(lit.date);
+      chart(lit.date);
+      gl.useProgram(sky.program);
+      gl.bindVertexArray(field);
+      gl.uniformMatrix3fv(sky.u.uTurn, false, turn);
+      gl.uniform2f(sky.u.uSize, width, height);
+      gl.uniform1f(sky.u.uHorizon, horizon);
+      gl.uniform1f(sky.u.uScale, scale);
+      gl.uniform1f(sky.u.uAz0, az0);
+      gl.uniform1f(sky.u.uRidgeFrom, from);
+      gl.uniform1f(sky.u.uGrid, grid);
+      gl.uniform1f(sky.u.uRatio, ratio);
+      gl.uniform1f(sky.u.uLimit, lit.starLimit);
+      gl.uniform1f(sky.u.uStars, lit.stars);
+      gl.uniform2f(sky.u.uClear, ...clear);
+      gl.enable(gl.BLEND);
+      gl.blendFunc(gl.ONE, gl.ONE);
+      gl.drawArrays(gl.POINTS, 0, starCount);
+      gl.disable(gl.BLEND);
+    }
+    gl.disable(gl.SCISSOR_TEST);
+    if (grid > 1) {
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER, softFrame);
+      gl.bindFramebuffer(gl.DRAW_FRAMEBUFFER, null);
+      gl.blitFramebuffer(0, 0, w, h, 0, 0, width, height, gl.COLOR_BUFFER_BIT, gl.LINEAR);
+      gl.bindFramebuffer(gl.FRAMEBUFFER, null);
     }
   }
 
-  const stars = document.createElement("canvas");
-  const starCtx = stars.getContext("2d");
-  let geometry = null;
-  let sprite = null;
+  /** Where the plaster stands in front of the view in the last picture, a cell for every third canvas pixel. */
+  function cover() {
+    const { width, height, ratio } = camera;
+    const { parapet, word } = last;
+    const step = 3;
+    const w = Math.ceil(width / step);
+    const h = Math.ceil(height / step);
+    const alpha = new Uint8Array(w * h);
+    for (let x = 0; x < w; x++) {
+      const t = clamp((x * step) / width, 0, 1) * 11;
+      const i = Math.min(Math.floor(t), 10);
+      const edge = parapet + (wobble[i] + (wobble[i + 1] - wobble[i]) * smoothstep(0, 1, t - i)) * ratio;
+      for (let y = Math.max(0, Math.ceil(edge / step)); y < h; y++) alpha[y * w + x] = 255;
+    }
+    if (word) {
+      const { mask } = word;
+      const left = Math.round(((width - word.width) / 2 - word.margin) / step);
+      const top = Math.round((parapet - ABOVE * word.cap - word.margin) / step);
+      for (let y = 0; y < mask.h; y++) {
+        for (let x = 0; x < mask.w; x++) if (mask.cells[y * mask.w + x] && y + top >= 0 && y + top < h) alpha[(y + top) * w + x + left] = 255;
+      }
+    }
+    return { w, h, step, alpha };
+  }
 
   // A small copy of the picture, `target` pixels wide, for whatever wants to look at what was drawn (track.js).
   // The graphics card halves the canvas, averaging as it goes, then takes the last step to the width asked
@@ -751,8 +1092,9 @@ export function createScene(canvas) {
   let shrink = null;
   let reading = false;
   function snapshot(target = 300) {
-    if (!geometry || reading || gl.isContextLost()) return Promise.resolve(null);
-    const { width, height } = geometry;
+    if (!last || reading || gl.isContextLost()) return Promise.resolve(null);
+    const { width, height } = camera;
+    draw(last); // the canvas keeps nothing once it has been shown
     const key = `${width}x${height}:${target}`;
     if (!shrink || shrink.key !== key) {
       if (shrink) {
@@ -833,153 +1175,35 @@ export function createScene(canvas) {
     });
   }
 
-  function makeSprite(radius) {
-    const size = Math.ceil(radius * 6) | 1;
-    const c = document.createElement("canvas");
-    c.width = c.height = size;
-    const g = c.getContext("2d");
-    const grad = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-    grad.addColorStop(0, "rgba(255,255,255,1)");
-    grad.addColorStop(0.18, "rgba(255,255,255,0.75)");
-    grad.addColorStop(0.45, "rgba(255,255,255,0.12)");
-    grad.addColorStop(1, "rgba(255,255,255,0)");
-    g.fillStyle = grad;
-    g.fillRect(0, 0, size, size);
-    return c;
-  }
-
   return {
-    /** Lays out the camera and bakes the plaster for the canvas's current size. */
-    bake(options) {
-      const { width, height } = canvas;
-      // A plate is the view alone, sky and land with no wall: the reference an image model repaints from.
-      const plaster = options.plate
-        ? { data: new Float32Array(width * height * 4), reliefHeight: 1, top: 0, baseline: 0, cap: 0, parapet: 0, size: 1 }
-        : bakePlaster(width, height, options);
-      const scale = width / options.fov; // canvas pixels per degree
-      const horizon = options.plate ? options.topAltitude * scale : plaster.top + options.topAltitude * scale;
-      const az0 = options.viewAz - options.fov / 2;
-      geometry = { width, height, scale, horizon, az0, viewAz: options.viewAz, plaster, pixelRatio: options.pixelRatio || 1, plate: Boolean(options.plate) };
-
-      gl.viewport(0, 0, width, height);
-      gl.activeTexture(gl.TEXTURE0);
-      gl.bindTexture(gl.TEXTURE_2D, reliefTexture);
-      gl.pixelStorei(gl.UNPACK_ALIGNMENT, 1);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA16F, width, height, 0, gl.RGBA, gl.FLOAT, plaster.data);
-
-      const ridge = new Float32Array(width * 4);
-      for (let x = 0; x < width; x++) {
-        const az = az0 + (x + 0.5) / scale;
-        ridge[x * 4] = BANDS.crest(az);
-        ridge[x * 4 + 1] = BANDS.foothills(az);
-        ridge[x * 4 + 2] = BANDS.near(az);
-        ridge[x * 4 + 3] = rockAt(az);
-      }
-      gl.activeTexture(gl.TEXTURE1);
-      gl.bindTexture(gl.TEXTURE_2D, ridgeTexture);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA32F, width, 1, 0, gl.RGBA, gl.FLOAT, ridge);
-
-      stars.width = width;
-      stars.height = height;
-      sprite = makeSprite(1.15 * geometry.pixelRatio);
-
-      gl.uniform2f(u.uSize, width, height);
-      gl.uniform1f(u.uHorizon, horizon);
-      gl.uniform1f(u.uScale, scale);
-      gl.uniform1f(u.uAz0, az0);
-      gl.uniform1f(u.uViewAz, options.viewAz);
-      gl.uniform1f(u.uMaxHeight, plaster.reliefHeight);
-      return geometry;
+    resize,
+    cast,
+    castAhead,
+    draw,
+    addPhoto,
+    hasPhoto: (name) => photos.has(name),
+    /** The stars come as a file of their own, once the page has everything it opens with. */
+    addStars(module) {
+      catalogue = module;
     },
-
-    /**
-     * Draws the scene at an instant; returns what it lit, for the page. `clear`: canvas-pixel boxes kept free of
-     * stars. `land`: `{ a, b, t, on, frame }`, the two photographs of the moment (images, or null while loading),
-     * the blend between them, how far the photographs have faded in, and the window they cover.
-     */
-    draw(date, clear = [], land = null) {
-      if (!geometry) return null;
-      const lit = lightingAt(date, { viewAz: geometry.viewAz });
-      const { palette } = lit;
-
-      const photos = land && landUsable && land.a && land.b && land.on > 0 && uploadLand(0, land.a) && (land.b === land.a || uploadLand(1, land.b));
-      if (photos) {
-        gl.uniform1f(u.uLandMix, land.b === land.a ? 0 : land.t);
-        gl.uniform1f(u.uLandOn, land.on);
-        const f = land.frame;
-        gl.uniform4f(u.uLandFrame, f.azFrom, f.azTo - f.azFrom, f.altTop, f.altTop - f.altBottom);
-      } else {
-        gl.uniform1f(u.uLandOn, 0);
-      }
-
-      // Stars: the real ones, where they stand now.
-      starCtx.clearRect(0, 0, stars.width, stars.height);
-      if (palette.stars > 0.01) {
-        starCtx.globalCompositeOperation = "lighter";
-        const { scale, horizon, az0, width } = geometry;
-        for (const star of starsAt(date, VIEWPOINT, 0)) {
-          let dAz = star.azimuth - az0;
-          dAz = ((dAz % 360) + 360) % 360;
-          const x = dAz * scale;
-          if (x < -8 || x > width + 8) continue;
-          const y = horizon - star.altitude * scale;
-          if (y < -8) continue;
-          if (clear.some((r) => x > r.x0 && x < r.x1 && y > r.y0 && y < r.y1)) continue;
-          const over = lit.starLimit - star.mag;
-          if (over < 0) continue;
-          const flux = Math.min(1, Math.pow(10, -0.4 * (star.mag - 0.5)));
-          const alpha = Math.min(1, flux * 1.5 + 0.08) * smoothstep(0, 0.8, over);
-          const [r, g, b] = starColor(star.bv);
-          starCtx.globalAlpha = alpha;
-          const s = sprite.width * (0.75 + 0.6 * Math.min(1, flux * 2));
-          starCtx.filter = "none";
-          starCtx.drawImage(sprite, x - s / 2, y - s / 2, s, s);
-          if (flux > 0.3) {
-            // Bright stars carry a little colour.
-            starCtx.globalAlpha = 0.35 * alpha;
-            starCtx.fillStyle = `rgb(${(r * 255) | 0},${(g * 255) | 0},${(b * 255) | 0})`;
-            starCtx.beginPath();
-            starCtx.arc(x, y, s * 0.18, 0, Math.PI * 2);
-            starCtx.fill();
-          }
-        }
-        starCtx.globalAlpha = 1;
-      }
-      gl.activeTexture(gl.TEXTURE2);
-      gl.bindTexture(gl.TEXTURE_2D, starTexture);
-      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, stars);
-
-      gl.uniform3f(u.uKeyENU, ...lit.keyENU);
-      const kw = lit.keyWall;
-      const kl = Math.hypot(...kw) || 1;
-      gl.uniform3f(u.uKeyWall, kw[0] / kl, kw[1] / kl, kw[2] / kl);
-      gl.uniform3f(u.uKeyColor, ...lit.keyColor);
-      gl.uniform3f(u.uPeakColor, ...lit.peakColor);
-      gl.uniform3f(u.uAmbient, ...lit.light.ambient);
-      gl.uniform1f(u.uExposure, lit.light.exposure);
-      gl.uniform1f(u.uAlpen, lit.alpen);
-      gl.uniform3f(u.uSkyHorizon, ...palette.horizon);
-      gl.uniform3f(u.uSkyUpper, ...palette.upper);
-      gl.uniform3f(u.uGlowColor, ...palette.glow);
-      gl.uniform3f(u.uGlowShape, ...palette.glowShape);
-      gl.uniform3f(u.uShadowColor, ...palette.shadow);
-      gl.uniform2f(u.uShadowShape, ...palette.shadowShape);
-      gl.uniform3f(u.uBeltColor, ...palette.belt);
-      gl.uniform2f(u.uBeltShape, ...palette.beltShape);
-      gl.uniform3f(u.uSunENU, ...lit.sunENU);
-      gl.uniform3f(u.uSunDisc, ...palette.disc);
-      gl.uniform1f(u.uSunVis, geometry.plate ? 0 : lit.sunVisible);
-      gl.uniform4f(u.uMoonPos, lit.moon[0], lit.moon[1], lit.moon[2], geometry.plate ? 0 : lit.moon[3]);
-      gl.uniform2f(u.uMoonPhase, ...lit.moonPhase);
-      gl.uniform1f(u.uStarVis, geometry.plate ? 0 : palette.stars);
-      gl.uniform1f(u.uNight, smoothstep(-1.5, -7, lit.light.sun.elevation));
-      gl.drawArrays(gl.TRIANGLES, 0, 3);
-      return lit;
-    },
-
-    geometry: () => geometry,
     snapshot,
+    cover,
+    /** Waits for the card to finish what it was given. */
+    finish() {
+      gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+    },
+    camera: () => camera,
   };
 }
 
-export { SANTA_FE, moonPosition, sunPosition };
+/** How the catalogue's sky is turned over Santa Fe at an instant: to east, north and up, in columns. */
+function turnAt(date) {
+  const days = date.getTime() / 864e5 + 2440587.5 - 2451545;
+  const T = days / 36525;
+  const turn = (280.46061837 + 360.98564736629 * days + 0.000387933 * T * T + SANTA_FE.lon) * RAD;
+  const s = Math.sin(turn);
+  const c = Math.cos(turn);
+  const sl = Math.sin(SANTA_FE.lat * RAD);
+  const cl = Math.cos(SANTA_FE.lat * RAD);
+  return [-s, -sl * c, cl * c, c, -sl * s, cl * s, 0, cl, sl];
+}

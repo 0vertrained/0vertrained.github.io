@@ -117,33 +117,6 @@ export function localMidnight(date, timeZone = SANTA_FE.timeZone) {
   return new Date(midnight - zoneOffset(new Date(midnight - offset * 60000), timeZone) * 60000);
 }
 
-/** Sunrise and sunset (the sun's upper edge on the horizon) for the local day starting at `midnight`. */
-export function sunTimes(midnight) {
-  // sunPosition already includes refraction, so only the sun's apparent radius is added here.
-  const altitude = (minutes) => sunPosition(new Date(midnight.getTime() + minutes * 60000)).elevation + 0.2667;
-  const crossings = [];
-  for (let m = 0; m < 1440; m += 10) {
-    const a = altitude(m);
-    const b = altitude(m + 10);
-    if ((a < 0) !== (b < 0)) {
-      let lo = m;
-      let hi = m + 10;
-      for (let i = 0; i < 20; i++) {
-        const mid = (lo + hi) / 2;
-        if ((altitude(mid) < 0) === (a < 0)) lo = mid;
-        else hi = mid;
-      }
-      crossings.push({ minutes: (lo + hi) / 2, rising: a < 0 });
-    }
-  }
-  const rise = crossings.find((x) => x.rising);
-  const set = crossings.find((x) => !x.rising);
-  return {
-    sunrise: rise ? new Date(midnight.getTime() + rise.minutes * 60000) : null,
-    sunset: set ? new Date(midnight.getTime() + set.minutes * 60000) : null,
-  };
-}
-
 const lerp3 = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
 
 function ramp(stops, x) {
@@ -165,39 +138,19 @@ const SKY = [
   [3, [0.3, 0.27, 0.37]], [12, [0.24, 0.29, 0.39]], [40, [0.23, 0.29, 0.4]],
 ];
 
-/** The plaster's colour: a pale, faintly warm stone. */
-export const ALBEDO = [0.8, 0.79, 0.76];
-const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
-const aces = (x) => Math.min(1, Math.max(0, (x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14)));
-
 /**
- * Directions are in the frame of the screen, looking down at the plaza with south at the top: x points west,
- * y north (down the screen) and z up. With south at the top, the sun comes from the top of the screen for most
- * of the day, and raised letters read as raised; lit from below, the eye takes them for carved.
+ * The light over Santa Fe at an instant: where the sun and moon stand, which of them is the key light and its
+ * colour, and the light of the sky.
  */
 export function lightAt(date) {
   const sun = sunPosition(date);
   const moon = moonPosition(date);
-  const toVector = ({ azimuth, elevation }) => {
-    const el = Math.max(elevation, 1.5) * RAD; // a light at the horizon would cast endless shadows
-    return [-Math.cos(el) * Math.sin(azimuth * RAD), Math.cos(el) * Math.cos(azimuth * RAD), Math.sin(el)];
-  };
   const sunUp = smoothstep(-1.2, 2.2, sun.elevation);
   // A thin crescent lights nothing, so it never becomes the key light.
   const moonUp = smoothstep(-0.8, 3, moon.elevation) * (1 - smoothstep(-8, -2, sun.elevation)) * smoothstep(0.03, 0.12, moon.illumination);
-  const sunColor = ramp(SUN, sun.elevation).map((v) => v * sunUp * 1.05);
-  const moonColor = [0.66, 0.74, 0.98].map((v) => v * moonUp * (0.05 + 0.15 * moon.illumination));
   const useSun = sunUp >= 0.02 || moonUp < 0.02;
-  const color = useSun ? sunColor : moonColor;
-  const ambient = ramp(SKY, sun.elevation);
-  // Expose like a camera would: only a moonless night is lifted, enough to read the plaster by.
-  const level = lum(ambient) + lum(color);
-  const exposure = 1.1 * Math.min(1.6, Math.max(1, 0.06 / Math.max(level, 1e-3)));
-  return { sun, moon, direction: useSun ? toVector(sun) : toVector(moon), color, ambient, exposure, key: useSun ? "sun" : "moon" };
-}
-
-/** How bright open, lit ground looks on screen (0 to 1), to choose the text colour over the scene. */
-export function groundBrightness(light) {
-  const linear = lum(ALBEDO) * (lum(light.color) + lum(light.ambient)) * light.exposure;
-  return Math.pow(aces(linear), 1 / 2.2);
+  const color = useSun
+    ? ramp(SUN, sun.elevation).map((v) => v * sunUp * 1.05)
+    : [0.66, 0.74, 0.98].map((v) => v * moonUp * (0.05 + 0.15 * moon.illumination));
+  return { sun, moon, color, ambient: ramp(SKY, sun.elevation), key: useSun ? "sun" : "moon" };
 }

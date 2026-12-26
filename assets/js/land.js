@@ -3,7 +3,7 @@
 // altitude -4.5° to 5.5°, locked to the skyline traced from elevation data, so the live sky, sun and moon line
 // up with it. The frames were made with an image model from the page's own renders of the moment.
 
-/** The frame's window in the sky, and the two texture sizes. */
+/** The frame's window in the sky. */
 export const LAND_FRAME = { azFrom: 40, azTo: 80, altTop: 5.5, altBottom: -4.5 };
 
 // Each keyframe: the sun's height when it was made, and which side of noon. The morning and evening ladders
@@ -29,83 +29,19 @@ export const KEYFRAMES = [
 const ladder = (side) => KEYFRAMES.filter((k) => !k.side || k.side === side).sort((a, b) => a.elevation - b.elevation);
 const LADDERS = { am: ladder("am"), pm: ladder("pm") };
 
-/** The two keyframes for a sun height on a side of noon, and how far from the first toward the second. */
-export function framesFor(elevation, morning) {
-  const steps = LADDERS[morning ? "am" : "pm"];
-  if (elevation <= steps[0].elevation) return { a: steps[0], b: steps[0], t: 0 };
-  for (let i = 1; i < steps.length; i++) {
-    if (elevation <= steps[i].elevation) {
-      const lo = steps[i - 1];
-      const hi = steps[i];
-      return { a: lo, b: hi, t: (elevation - lo.elevation) / (hi.elevation - lo.elevation) };
-    }
-  }
-  const top = steps[steps.length - 1];
-  return { a: top, b: top, t: 0 };
-}
-
 /**
- * Loads keyframe images on demand and keeps them. `urlFor(name)` gives the file for a frame; `onReady` is
- * called when a frame has arrived, so the scene can redraw.
+ * The photographs for where the sun is, as pairs of a name and how much of it: the two either side of the sun's
+ * height. `has` says which there are to choose from. `still` is for a view that stays: it keeps to the nearer of the
+ * two, since two laid over each other double every bush, but for the few minutes in which one gives way to the other.
  */
-export function createLandLibrary(urlFor, onReady) {
-  const frames = new Map();
-  function get(name) {
-    let entry = frames.get(name);
-    if (!entry) {
-      entry = { name, image: null, failed: false, loading: true };
-      frames.set(name, entry);
-      const img = new Image();
-      img.decoding = "async";
-      img.crossOrigin = "anonymous";
-      img.onload = () => {
-        entry.image = img;
-        entry.loading = false;
-        onReady(entry);
-      };
-      img.onerror = () => {
-        entry.failed = true;
-        entry.loading = false;
-      };
-      img.src = urlFor(name);
-    }
-    return entry;
-  }
-  return {
-    get,
-    /** Both frames for a moment, requested if need be. */
-    pair(elevation, morning) {
-      const { a, b, t } = framesFor(elevation, morning);
-      return { a: get(a.name), b: get(b.name), t };
-    },
-    /**
-     * The best pair that has arrived for a moment: the ideal frames when both are here, otherwise the nearest
-     * loaded frames on the ladder, so a drag of the hour control never drops back to the drawn land.
-     */
-    loaded(elevation, morning) {
-      const { a, b, t } = framesFor(elevation, morning);
-      const A = frames.get(a.name);
-      const B = frames.get(b.name);
-      if (A?.image && B?.image) return { a: A.image, b: B.image, t };
-      let lo = null;
-      let hi = null;
-      for (const s of LADDERS[morning ? "am" : "pm"]) {
-        if (!frames.get(s.name)?.image) continue;
-        if (s.elevation <= elevation) lo = s;
-        else if (!hi) hi = s;
-      }
-      if (!lo && !hi) return null;
-      if (!lo || !hi) {
-        const only = frames.get((lo || hi).name).image;
-        return { a: only, b: only, t: 0 };
-      }
-      return { a: frames.get(lo.name).image, b: frames.get(hi.name).image, t: (elevation - lo.elevation) / (hi.elevation - lo.elevation) };
-    },
-    /** Warm the frames next on the ladder, in both directions, so a drag of the hour control finds them ready. */
-    warm(elevation, morning, span = 1) {
-      const steps = LADDERS[morning ? "am" : "pm"];
-      const i = steps.findIndex((s) => s.elevation >= elevation);
-      for (let k = Math.max(0, i - span - 1); k <= Math.min(steps.length - 1, i + span); k++) get(steps[k].name);
-    },
-  };
+export function photographsFor(sun, { still = false, has = () => true } = {}) {
+  const steps = LADDERS[sun.azimuth < 180 ? "am" : "pm"].filter((k) => has(k.name));
+  if (!steps.length) return [];
+  const over = steps.findIndex((k) => k.elevation >= sun.elevation);
+  if (over < 1) return [[steps[over ? steps.length - 1 : 0].name, 1]]; // above them all, or below
+  const lo = steps[over - 1];
+  const hi = steps[over];
+  let t = (sun.elevation - lo.elevation) / (hi.elevation - lo.elevation);
+  if (still) t = Math.min(1, Math.max(0, (t - 0.45) / 0.1));
+  return [[lo.name, 1 - t], [hi.name, t]].filter(([, amount]) => amount > 0);
 }
