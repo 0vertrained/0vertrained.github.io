@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>A view of the wall</title>
+<link rel="icon" href="data:,">
+<!-- The picture the front page draws (assets/js/scene.js), without the page, for the tools that need it as an
+     image. window.view(options) draws one and resolves when it is on the canvas; sizes are in CSS pixels. -->
+<style>
+  @font-face { font-family: "Archivo Relief"; src: url("../../assets/fonts/archivo.woff2") format("woff2"); font-weight: 900; font-stretch: 125%; }
+  html, body { margin: 0; overflow: hidden; }
+  canvas { display: block; }
+</style>
+<canvas></canvas>
+<script type="module">
+  import { WALL_AZ, createScene, lightingAt } from "../../assets/js/scene.js";
+  import { photographsFor } from "../../assets/js/land.js";
+
+  const canvas = document.querySelector("canvas");
+  const scene = createScene(canvas, { software: true });
+  scene.addStars(await import("../../assets/js/stars.js"));
+  await document.fonts.load('900 100px "Archivo Relief"');
+
+  async function photograph(name) {
+    if (scene.hasPhoto(name)) return;
+    const image = new Image();
+    image.src = `../../assets/img/land/${name}.webp`;
+    await image.decode();
+    scene.addPhoto(name, image);
+  }
+
+  /**
+   * `at`: the instant. `scale`: CSS pixels to a degree. `az`: the azimuth at the middle. `horizon` and `parapet`:
+   * how far down each is. `word` with its capitals `cap` high, no wider than `most`. `bare`: no wall, and the
+   * land as the shader draws it rather than as photographed.
+   */
+  window.view = async ({ at, width, height, scale, az = WALL_AZ, horizon, parapet, word, cap, most = width, bare = false }) => {
+    const ratio = devicePixelRatio;
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    const reach = Math.max(41, width / scale + 1);
+    scene.resize({ width: Math.round(width * ratio), height: Math.round(height * ratio), ratio, scale: scale * ratio, from: az - reach / 2, to: az + reach / 2 });
+    const lit = lightingAt(new Date(at));
+    const land = bare ? [] : photographsFor(lit.sun, { still: true });
+    await Promise.all(land.map(([name]) => photograph(name)));
+    const cast = word ? scene.cast(word, { cap: cap * ratio, maxWidth: most * ratio }) : null;
+    scene.draw({
+      lit,
+      az,
+      horizon: horizon * ratio,
+      parapet: (parapet ?? height) * ratio,
+      word: cast,
+      letters: [...(word ?? "")].map(() => [0, 1]),
+      land,
+      clear: [0, 1],
+      bare,
+    });
+    scene.finish();
+    await new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)));
+    return { sun: lit.sun, moon: lit.moon };
+  };
+  document.title = "ready";
+</script>
