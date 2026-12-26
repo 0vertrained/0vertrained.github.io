@@ -1,7 +1,7 @@
 // Makes the picture a link to each page unfolds into, 1200 × 630. A case study's (assets/img/share/<project>.jpg)
 // is drawn by card.html with the site's own fonts and screenshots. The front page's (assets/img/og.jpg) is its
-// hero on a November evening, with the words a small picture can carry. The site must be served; SITE_URL
-// overrides the default. Usage: node build.cjs [out-dir]
+// opening on a winter evening, drawn by tools/day/view.html, over the words a small picture can carry. The site
+// must be served; SITE_URL overrides the default. Usage: node build.cjs [out-dir]
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
@@ -20,25 +20,27 @@ const CARDS = [
   { project: 'lattice', title: 'Lattice', kind: 'Software that keeps a robot’s mission going when the route is blocked or the robot changes', shots: ['assets/img/lattice/tour-opening-poster.webp'], width: 770 },
 ];
 
-// The front page's hero at twenty to five on a November evening, the light the picture has always had.
-const EVENING = '2026-11-10T16:40:00-07:00';
+// The range and the wall in the last of the sun, half an hour before it sets.
+const EVENING = '2026-12-26T16:24:00-07:00';
+const FRONT = { width: 1200, height: 630, scale: 40, parapet: 396, horizon: 300, word: 'RAMI', cap: 186 };
 const FRONT_CSS = `
-  .hero__nav, .hero__name, .hero__open, .sunpath { display: none !important; }
-  .hero__label { max-width: none; }
-  .hero__headline { font-size: 53px; }
-  .hero__line { margin-top: 14px; color: var(--hero-ink); font-size: 28px; font-weight: 600; }
+  @font-face { font-family: "Archivo"; src: url("${SITE}assets/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+  .words { position: absolute; left: 64px; top: 446px; color: #141a21; }
+  .words p { margin: 0; font: 680 59px/1.06 "Archivo"; font-stretch: 106%; letter-spacing: -0.014em; }
+  .words p + p { margin-top: 18px; font: 560 30px/1.2 "Archivo"; font-stretch: 102%; letter-spacing: 0; }
 `;
 
-/** The hero, with its words swapped for a picture's and its name laid out again above them. */
+/** The opening of the front page, with its name larger and fewer words. */
 async function drawFront(page) {
-  await page.setViewportSize({ width: 1200, height: 800 });
-  await page.goto(`${SITE}?at=${EVENING}&still`, { waitUntil: 'load' });
+  await page.goto(`${SITE}tools/day/view.html`);
+  await page.waitForFunction(() => document.title === 'ready', null, { timeout: 60000 });
   await page.addStyleTag({ content: FRONT_CSS });
-  await page.evaluate(() => { document.querySelector('.hero__line').textContent = 'Rami Martinez, full-stack AI engineer'; });
-  await page.waitForSelector('.hero--relief[data-land="ready"]', { timeout: 60000 });
-  await page.setViewportSize({ width: 1200, height: 630 }); // a change this large lays the scene out again
-  await page.waitForTimeout(4000);
-  await page.screenshot({ path: front, type: 'jpeg', quality: 86 });
+  await page.evaluate(async (options) => {
+    document.body.insertAdjacentHTML('beforeend', '<div class="words"><p>I build AI that has to show its work.</p><p>Rami Martinez, full-stack AI engineer</p></div>');
+    await document.fonts.load('680 59px "Archivo"');
+    await window.view(options);
+  }, { ...FRONT, at: EVENING });
+  await page.screenshot({ path: front, type: 'jpeg', quality: 88 });
   console.log(front, `${Math.round(fs.statSync(front).size / 1024)} KB`);
 }
 

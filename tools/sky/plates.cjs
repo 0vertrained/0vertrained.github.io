@@ -30,19 +30,19 @@ const width = FOV * PX_PER_DEG, height = HEIGHT_DEG * PX_PER_DEG;
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
+    await page.goto(`${SITE}tools/day/view.html`);
+    await page.waitForFunction(() => document.title === 'ready', null, { timeout: 60000 });
     const manifest = [];
     for (const item of list.split(',')) {
       const [time, name] = item.split('=');
       const offset = santaFeOffset(day);
       const at = `${day}T${time}:00${offset}`;
       const started = Date.now();
-      await page.goto(`${SITE}?still&plate=${VIEW_AZ},${FOV},${TOP}&at=${encodeURIComponent(at)}`);
-      await page.waitForFunction(() => document.querySelector('[data-hero]')?.classList.contains('hero--relief'), null, { timeout: 180000 });
-      await page.waitForTimeout(2500);
-      const caption = await page.evaluate(() => document.querySelector('[data-light-caption]').textContent);
+      const { sun, moon } = await page.evaluate((options) => window.view(options), { at, width, height, scale: PX_PER_DEG, az: VIEW_AZ, horizon: TOP * PX_PER_DEG, bare: true });
+      const caption = `the sun at ${sun.elevation.toFixed(1)}°, the moon at ${moon.elevation.toFixed(1)}°`;
       const file = `${String(manifest.length + 1).padStart(2, '0')}-${name}.png`;
       await page.screenshot({ path: `${out}/${file}`, clip: { x: 0, y: 0, width, height } });
-      manifest.push({ file, time, at, name, caption: caption.replace(/^Santa Fe right now, /, '') });
+      manifest.push({ file, time, at, name, caption });
       console.log(file, `${Date.now() - started}ms`, caption);
     }
     fs.writeFileSync(`${out}/plates.json`, JSON.stringify({ day, viewAz: VIEW_AZ, fov: FOV, topAltitude: TOP, bottomAltitude: TOP - height / PX_PER_DEG, pxPerDeg: PX_PER_DEG, width, height, frames: manifest }, null, 1));
