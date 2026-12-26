@@ -1634,7 +1634,7 @@ main {
 /* The bar that stays: once the hero has scrolled away, the parts of the page, the one now on screen, and the
    résumé. On a phone the links scroll sideways under a fading edge and the résumé keeps its place. */
 html {
-  scroll-padding-top: 4.25rem;
+  scroll-padding-top: 4.75rem;
 }
 
 .sitebar {
@@ -1644,7 +1644,7 @@ html {
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  min-height: 3.25rem;
+  min-height: 3.75rem;
   /* The bar's contents keep to the column the page is set in. */
   padding: env(safe-area-inset-top) max(var(--gutter), calc((100vw - var(--wide)) / 2)) 0;
   border-bottom: 1px solid var(--rule);
@@ -1680,8 +1680,10 @@ html {
 
 .sitebar a {
   display: inline-flex;
-  align-items: center;
-  min-height: 2.75rem;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.3rem;
+  min-height: 3.25rem;
   padding: 0 0.625rem;
   color: var(--ink-soft);
   text-decoration: none;
@@ -1699,6 +1701,12 @@ html {
 .sitebar a[aria-current] {
   color: var(--ink);
   box-shadow: inset 0 -2px 0 var(--ink);
+}
+
+/* What a project is, under its name: the names alone say nothing to someone new. */
+.sitebar__what {
+  font-size: 0.75rem;
+  font-weight: 500;
 }
 
 .sitebar .sitebar__home {
@@ -1726,6 +1734,10 @@ html {
 }
 
 @media (max-width: 47.99rem) {
+  .sitebar__surname {
+    display: none;
+  }
+
   .hero__nav {
     gap: 0;
   }

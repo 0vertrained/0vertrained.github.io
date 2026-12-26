@@ -1,7 +1,7 @@
 # 0vertrained.github.io
 
-Rami's portfolio, served by GitHub Pages at https://0vertrained.github.io: a front page with the work in
-brief, and a case study for each project.
+Rami Martinez's portfolio, served by GitHub Pages at https://0vertrained.github.io: a front page with the work
+in brief, and a case study for each project.
 
 The pages are plain HTML, CSS and JavaScript modules, with no framework and no build step. They work without
 JavaScript; the scripts add the parts that move, and `assets/js/main.js` loads each part's script only on a
@@ -16,8 +16,10 @@ page that has the part.
   under it and any number shown in both places are changed in both.
 - `404.html` is what GitHub Pages serves for an address with nothing at it. Its links are written from the
   root so they work at any depth.
-- `assets/img/share/` holds the picture each case study's link unfolds into when it is shared. Serve the
-  site, then `node tools/share/build.cjs` draws the five again from the site's own fonts and screenshots.
+- `assets/img/share/` holds the picture each case study's link unfolds into when it is shared, and
+  `assets/img/og.jpg` the front page's. Serve the site, then `node tools/share/build.cjs` draws all six again,
+  the five from the site's own fonts and screenshots and the front page's from its hero.
+- `sitemap.xml` lists the front page and the case studies for search engines, so a new page goes in it.
 
 ## The parts that move
 
@@ -42,8 +44,9 @@ page that has the part.
   seconds lets one go and takes up another. The pointer over the view is followed the same way. A control
   beside the hour hides it and the choice is kept in the browser; under reduced motion the boxes hold
   still. It is a vision technique run on the page's own picture, and has nothing to do with tracking readers.
-- **The bar.** `assets/js/nav.js` marks the part of the front page now on screen in the bar that stays at
-  the top, and keeps that link in view where the links scroll sideways on a phone.
+- **The bar.** It stays at the top, names each project and says under the name what it is, on every page
+  alike. `assets/js/nav.js` marks the part of the front page now on screen in it, and keeps that link in view
+  where the links scroll sideways on a phone.
 - **What leaves the building.** `assets/js/leaves.js` animates the real output of Caduceus's de-identifier.
 - **One round, including the interruption.** `assets/js/lattice.js` replays the 271 measured Gazebo map poses
   of one recorded inspection round (`assets/data/lattice-round.json`), including the core being stopped and the
