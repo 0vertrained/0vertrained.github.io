@@ -2,7 +2,7 @@
 
 A variant names its file and may replace the headline, the summary, the projects and the skills, and may reorder,
 drop or reword the bullets of a role. Everything it leaves alone comes from the master, so a fact is corrected in
-one place.
+one place. A role's "more" holds bullets the general résumé has no room for; a variant asks for them by name.
 """
 from __future__ import annotations
 
@@ -37,9 +37,10 @@ def resolve(name: str = GENERAL) -> dict:
     for title, role in roles.items():
         change = changes.get(title, {})
         named = set(change.get('order', [])) | set(change.get('text', {}))
-        if unknown := named - set(role['bullets']):
+        bullets = {**role['bullets'], **role.pop('more', {})}
+        if unknown := named - set(bullets):
             raise SystemExit(f'{name}: {title} has no bullet called {", ".join(sorted(unknown))}')
-        text = {**role['bullets'], **change.get('text', {})}
+        text = {**bullets, **change.get('text', {})}
         role['bullets'] = [text[key] for key in change.get('order', list(role['bullets']))]
     return resume
 

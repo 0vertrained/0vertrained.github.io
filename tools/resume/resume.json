@@ -17,7 +17,7 @@
       "url": "https://0vertrained.github.io"
     }
   ],
-  "summary": "Software engineer: four years at JPMorgan Chase on a customer-facing account-opening application (Java, Spring Boot, Kafka, React, TypeScript), after five years in hospital informatics. Ships AI applications end to end, with tests, audit trails and privacy designed in.",
+  "summary": "Software engineer: four years at JPMorgan Chase on a customer-facing account-opening application (Java, Spring Boot, Kafka, React, TypeScript), after nearly five years in hospital informatics. Ships AI applications end to end, with tests, audit trails and privacy designed in.",
   "experience": [
     {
       "company": "JPMorgan Chase",
@@ -31,6 +31,9 @@
             "services": "Owned three of its services until handoff: a proxy, a Kafka-to-SSE adapter streaming application status and eligibility to the browser, and an aggregator that bundles internal-system data into one response.",
             "lead": "Served six months as interim lead for eight engineers (code review, mentoring, sprint ceremonies, roadmap planning with product) and shipped the MVP of a deceased-notification tool: a customer or beneficiary reports a death online in a few steps and an agent collects the documents and handles closures or transfers.",
             "generator": "Built a drag-and-drop generator for the internal UI component library: engineers compose a page and download a starter project, so new developers learn the component syntax and coding standards from generated code."
+          },
+          "more": {
+            "agents": "Worked with AI coding agents every day from the second half of 2025, and wrote the agent skills the team used."
           }
         },
         {
@@ -92,7 +95,7 @@
       },
       "bullets": [
         "Training ledger for athletes who lift and race, built alone: per-metric arbitration between Oura and Whoop, a daily readiness verdict from a week of HRV against a four-week baseline, and a server-routed LLM coach.",
-        "In beta, with iPhone and Apple Watch apps; 3,540 automated tests, row-level security on every table."
+        "In beta, with iPhone and Apple Watch apps; 3,617 automated tests, row-level security on every table."
       ]
     }
   ],

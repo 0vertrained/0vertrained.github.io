@@ -1,7 +1,7 @@
 {
   "file": "Rami-Martinez-Full-Stack-Developer",
   "headline": "Full Stack Developer",
-  "summary": "Full stack developer: four years at JPMorgan Chase across the stack of customer-facing banking software, from Java and Spring Boot services and Kafka events to React and TypeScript interfaces, after five years in hospital informatics. Builds and ships complete products alone, from schema to screen.",
+  "summary": "Full stack developer: four years at JPMorgan Chase across the stack of customer-facing banking software, from Java and Spring Boot services and Kafka events to React and TypeScript interfaces, after nearly five years in hospital informatics. Builds and ships complete products alone, from schema to screen.",
   "experience": {
     "Software Engineer II": {
       "order": [
@@ -22,7 +22,7 @@
       },
       "bullets": [
         "Training app for athletes who lift and race, built alone end to end: a React PWA on serverless functions and PostgreSQL, with per-metric arbitration between Oura and Whoop, a daily readiness verdict and an LLM coach.",
-        "In beta, with iPhone and Apple Watch apps; 3,540 automated tests, row-level security on every table."
+        "In beta, with iPhone and Apple Watch apps; 3,617 automated tests, row-level security on every table."
       ]
     },
     {

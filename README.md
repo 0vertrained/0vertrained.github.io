@@ -58,9 +58,10 @@ site. The one thing they keep in the browser is whether the blob tracking is sho
 the Ensemble page described below are builds of those projects, and keep their own settings there, such as
 the tour's theme.)
 
-The résumé the page links to is built, not uploaded. `tools/resume/resume.json` holds the content, and each
-file in `tools/resume/variants/` lays a version for one kind of role over it: its own headline and summary,
-the same facts in a different order. `python3 tools/resume/build.py` prints each as a PDF, writes its Word
+The résumés are built, not uploaded. `tools/resume/resume.json` holds the content, and each file in
+`tools/resume/variants/` lays a version for one kind of role over it: its own headline and summary, the same
+facts in a different order. The pages link to the one for AI engineering, `assets/Rami-Martinez-AI-Engineer.pdf`.
+`assets/Rami-Martinez-resume.pdf` is the general one, kept up to date for the links already sent. `python3 tools/resume/build.py` prints each as a PDF, writes its Word
 copy, and reads both back the way a résumé parser would, failing if a line is lost or a page is overrun.
 
 ## Run it

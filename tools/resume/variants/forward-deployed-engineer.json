@@ -1,7 +1,7 @@
 {
   "file": "Rami-Martinez-Forward-Deployed-Engineer",
   "headline": "Forward Deployed Engineer",
-  "summary": "Engineer who has worked on both sides of a deployment: five years inside a hospital system turning clinics' needs into Epic changes and training 600+ staff to use them, then four at JPMorgan Chase building customer-facing software. Builds AI applications for regulated work end to end, from workflow to audit trail.",
+  "summary": "Engineer who has worked on both sides of a deployment: nearly five years inside a hospital system turning clinics' needs into Epic changes and training 600+ staff to use them, then four at JPMorgan Chase building customer-facing software. Builds AI applications for regulated work end to end, from workflow to audit trail.",
   "experience": {
     "Software Engineer II": {
       "order": [
@@ -44,7 +44,7 @@
       },
       "bullets": [
         "Harness for a team of AI agents in a startup's roles that turns a change request into a tested, reviewed change: my own orchestrator, typed handoffs, an approval gate on each plan, sandboxed commands.",
-        "In progress; using glm-5.3 it solved 7 of 7 benchmark tasks on hidden checks, with no false claims of success."
+        "Solved 11 of 11 real changes to public projects on hidden tests, with no false claims of success. One agent alone did too, for a quarter of the cost, so each job now goes to one agent first."
       ]
     },
     {
@@ -66,7 +66,7 @@
         "url": "https://0vertrained.com"
       },
       "bullets": [
-        "Training app for athletes who lift and race, taken alone from idea to beta on the web, iPhone and Apple Watch: Oura and Whoop data, a readiness verdict and an LLM coach, with 3,540 automated tests."
+        "Training app for athletes who lift and race, taken alone from idea to beta on the web, iPhone and Apple Watch: Oura and Whoop data, a readiness verdict and an LLM coach, with 3,617 automated tests."
       ]
     }
   ],
