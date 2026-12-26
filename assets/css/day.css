@@ -1194,6 +1194,21 @@ html:not(.js) .hung__foot button {
   border-radius: 1.25rem;
 }
 
+.also {
+  grid-column: 1 / -1;
+  margin-top: 2.5rem;
+  padding: 1rem max(0px, 100% - 45rem) 0 0;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.also a {
+  color: var(--ink);
+  font-weight: 620;
+}
+
 /* ---------- About ---------- */
 
 .pair--about {
