@@ -1,10 +1,9 @@
 # The view east
 
-The hero shows the view from a rooftop on the Santa Fe Plaza toward the Sangre de Cristo Mountains, lit as it
-is at that minute. The sky, the sun, the moon, the stars and the plaster wall are rendered live in WebGL
-(`assets/js/scene.js`); the land is a set of fifteen photographs, one per light of the day, blended by the sun's
-height (`assets/js/land.js`). These are the tools that made the data and the photographs. None of them run on
-the page.
+The front page shows the view from a rooftop on the Santa Fe Plaza toward the Sangre de Cristo Mountains. The sky,
+the sun, the moon, the stars and the plaster wall are rendered live in WebGL (`assets/js/scene.js`); the land is a
+set of fifteen photographs, one per light of the day, blended by the sun's height (`assets/js/land.js`). These are
+the tools that made the data and the photographs. None of them run on the page.
 
 ## The skyline
 
@@ -28,6 +27,16 @@ elevation data within 700 m of their published coordinates, which is why they di
 and drops summits that stand behind a nearer ridge; the page names a summit when the sun or moon rises over
 it.
 
+## The stars
+
+`assets/js/stars-data.js` holds the 5,588 stars to magnitude 7 between 5° and 56° north, the band that passes
+through the window over the range, six bytes each. They come from d3-celestial's copy of the Hipparcos catalogue:
+
+```bash
+npm pack d3-celestial && tar xzf d3-celestial-*.tgz
+node stars.mjs package/data/stars.8.json
+```
+
 ## The photographs of the land
 
 The land photographs (`assets/img/land/*.webp`) were made with an image model, Higgsfield's Nano Banana 2.1,
@@ -39,9 +48,9 @@ from the page's own renders, so their geometry is the page's geometry.
    (3°), alpenglow (0.4°), civil dusk (−4°), nautical dusk (−9°), astronomical dusk (−15°). The list in
    `assets/js/land.js` must match.
 2. **Plates.** Serve the site, then `node plates.cjs plates 2026-11-08 "02:30=night,05:40=astronomical-dawn,…"`
-   renders the view alone at each time, azimuth 40° to 80° and altitude −4.5° to 5.5°, 5120 × 1280 (the
-   `?plate=` query renders the view with nothing of the page over it; `?still&at=` pins the moment). A plate
-   is the drawn land under the real sky of that minute: the model's job is only to make the land real.
+   renders the view alone at each time, azimuth 40° to 80° and altitude −4.5° to 5.5°, 5120 × 1280
+   (`tools/day/view.html` draws the scene with nothing of the page over it). A plate is the drawn land under the
+   real sky of that minute: the model's job is only to make the land real.
 3. **Generation.** The afternoon plate became the master photograph: the model was asked for a photograph
    from the Plaza rooftop in that light, keeping every ridge line exactly where the plate has it, with
    November colours (bare cottonwoods, dry grass, piñon and juniper, light snow on the summits), no people
@@ -60,8 +69,8 @@ from the page's own renders, so their geometry is the page's geometry.
    height: the lock report lists each one's drift before the lock, a hundredth or two of a degree for most,
    but 0.2° for late afternoon and 0.09° for golden hour and civil dusk. An edge borrowed from the master
    leaves a pale strip of generated sky along the ridge in those frames.
-5. **Checks.** `node render.cjs out desk 06:40,12:30,17:05 2026-11-08` renders the finished hero at given
-   times, and the `og` size makes the social image.
+5. **Checks.** `node render.cjs out desk 06:40,12:30,17:05 2026-11-08` pictures the top of the finished page at
+   given times.
 
 The frames were first lit for November, with light snow on the summits. A set for another season is the same
 steps again with that season's colours asked of the model; `land.js` could then choose a set by the date.

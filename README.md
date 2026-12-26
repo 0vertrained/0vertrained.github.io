@@ -1,54 +1,96 @@
 # 0vertrained.github.io
 
-Rami Martinez's portfolio, served by GitHub Pages at https://0vertrained.github.io: a front page with the work
-in brief, and a case study for each project.
+Rami Martinez's portfolio, served by GitHub Pages at https://0vertrained.github.io: a front page that is one day
+in Santa Fe, with the work in brief along it, and a case study for each project.
 
 The pages are plain HTML, CSS and JavaScript modules, with no framework and no build step. They work without
-JavaScript; the scripts add the parts that move, and `assets/js/main.js` loads each part's script only on a
-page that has the part.
+JavaScript; the scripts add the light and the parts that move.
 
 ## The pages
 
-- `index.html` is the front page: the view east, an introduction with three results that each link to where
-  they come from, each project in brief (its product, three things that were measured, and the ways in),
-  experience and contact.
-- `work/caduceus/`, `work/ensemble/`, `work/switchyard/`, `work/overtrained/` and `work/lattice/` are the case studies. They are
-  written by hand like the front page and share its stylesheet and scripts, so a project's name, the line
-  under it and any number shown in both places are changed in both.
+- `index.html` is the front page. A plaster wall stands in front of the mountains, each scene has a word
+  standing on it, and the work hangs below, lit by the scene's own hour:
+
+  | Scene | Word | Hour |
+  | --- | --- | --- |
+  | The opening | RAMI | whatever it is now |
+  | Ensemble | ENSEMBLE | 2:10 am |
+  | Caduceus | CADUCEUS | 10:40 am |
+  | Switchyard | SWITCHYARD | noon |
+  | Experience | EXPERIENCE | 4:18 pm |
+  | Lattice and 0VERTRAINED | MORE | 8:49 pm, as the moon comes over the range |
+  | About and contact | MARTINEZ | 7:32 the next morning |
+
+  The hours belong to December 26, 2026, and are written on each section (`data-at`), with its word
+  (`data-word`) and how far the view is turned (`data-pan`). The page has a stylesheet and a script to itself,
+  `assets/css/day.css` and `assets/js/day.js`.
+- `work/ensemble/`, `work/caduceus/`, `work/switchyard/`, `work/lattice/` and `work/overtrained/` are the case
+  studies, and `work/experience/` tells the two jobs the same way. They are written by hand and share
+  `assets/css/site.css` and `assets/js/main.js`, which loads each part's script only on a page that has the
+  part. A number shown on the front page and in a case study is changed in both.
 - `404.html` is what GitHub Pages serves for an address with nothing at it. Its links are written from the
   root so they work at any depth.
 - `assets/img/share/` holds the picture each case study's link unfolds into when it is shared, and
   `assets/img/og.jpg` the front page's. Serve the site, then `node tools/share/build.cjs` draws all six again,
-  the five from the site's own fonts and screenshots and the front page's from its hero.
-- `sitemap.xml` lists the front page and the case studies for search engines, so a new page goes in it.
+  the five from the site's own fonts and screenshots and the front page's from its opening.
+- `sitemap.xml` lists the pages for search engines, so a new page goes in it.
 
-## The parts that move
+## The day
 
-- **The view east.** `assets/js/sky.js` works out where the sun and moon stand over Santa Fe at any minute
-  (NOAA's solar equations, and the Astronomical Almanac's short series for the moon), and the light they give.
-  `assets/js/scene.js` draws the view from a rooftop on the Plaza toward the Sangre de Cristo Mountains in
-  WebGL 2: the sky from the sun's height, the sun, the moon with its phase, the stars that are up (Hipparcos to
-  magnitude 5), and the name baked into a plaster height field on the CPU and lit on the GPU, each pixel's
-  shadow traced across the relief. The skyline is traced from USGS elevation data (`assets/js/skyline-data.js`),
-  and the land below it is fifteen photographs of the view, one per light of the day, blended by the sun's
-  height (`assets/js/land.js`, `assets/img/land/`). `assets/js/hero.js` ties it to the hour control, which is a
-  native range input, so it works by keyboard and screen reader. The plaster name moves up the view where the
-  words on the wall need the room. Where WebGL 2 is missing, the name is drawn
-  in CSS with a shadow cast the same way. `tools/sky/` holds the tools that made the skyline and the
-  photographs, and says how to make another set.
-- **Blob tracking.** `assets/js/track.js` looks at the view the way a blob tracker looks at film. Each time
-  the hero draws, `scene.js` hands it a small copy of the picture: the graphics card shrinks the canvas, and
-  the copy is read back when the card has finished with it, so the page is never held up. In that copy it
-  finds what stands out bright against its surroundings, such as snow on the peak, a lit window, a star, the
-  moon or the sun. Land is measured against land and sky against sky, so snow on a summit is not lost against
-  a bright sky. It boxes a few of the finds, labels each with its bearing and its height above the horizon,
-  and with its name where it has one, joins them with lines that pass behind the plaster name, and every few
-  seconds lets one go and takes up another. The pointer over the view is followed the same way. A control
-  beside the hour hides it and the choice is kept in the browser; under reduced motion the boxes hold
-  still. It is a vision technique run on the page's own picture, and has nothing to do with tracking readers.
+- **Down the page.** While a scene is being read its hour stands still. Over the bare wall between two scenes the
+  scroll runs the hours to the next: the light turns, the letters sink into the parapet one after another, the
+  view opens a little, and the next word comes up in the light of its own hour. The hours are spread so that the
+  light changes at an even pace, slowly through a twilight and quickly through the middle of a night. The
+  opening keeps to the clock in Santa Fe. The line over the page is the sun's height through it all, with a
+  stop for each scene, and the sun on it can be dragged.
+- **The light.** `assets/js/sky.js` works out where the sun and moon stand over Santa Fe at any minute (NOAA's
+  solar equations, and the Astronomical Almanac's short series for the moon), and the light they give.
+  `assets/js/scene.js` draws it in WebGL 2: the sky from the sun's height, the sun, the moon with its phase,
+  the 5,588 stars to magnitude 7 that pass over the range (Hipparcos), and the wall, a height field of plaster lit
+  with a shadow traced for every pixel. `assets/js/plaster.js` casts the words in it, in a worker, so that the
+  page never waits for one. Screens on the wall light it after dark, in the colour of what they show.
+- **The land.** The skyline is traced from USGS elevation data (`assets/js/skyline-data.js`), and the land below
+  it is fifteen photographs of the view, one per light of the day, blended by the sun's height
+  (`assets/js/land.js`, `assets/img/land/`). A scene rests on one of them; the others pass by on the way, at half
+  the size, and are fetched a scene ahead of the reader. `tools/sky/` holds the tools that made the skyline, the
+  stars and the photographs, and says how to make another set.
+- **The page over it.** The words are ordinary HTML. The canvas sticks to the top of the window once the wall
+  has come up, so the browser scrolls the words and the wall as one. `day.js` works out the text's colour, the
+  shadows under what hangs on the wall and the colour of a phone's bars from the light. Measured through a whole
+  day, every line stays at 4.5:1 or better against what is behind it. When a folding phone is opened, what was
+  being read stays where it was.
+- **Where the light can't run.** Without JavaScript, without WebGL 2, or where the picture would have to be drawn
+  in software, each scene is a still at its own hour on a plain wall (`assets/img/day/`). Serve the site, then
+  `node tools/day/stills.cjs` makes them again; each section's `--flat` is the colour of the wall at the still's
+  lower edge. Under `prefers-reduced-motion` the live picture stays, but changes from scene to scene with a
+  fade, and the recordings wait to be played.
+- **Seeing another hour.** `?at=2026-12-26T16:24:00-07:00` opens the page at that instant, `&still` skips the
+  opening move, and `&live` keeps the light running on a machine that would be shown the stills.
+- **Blob tracking.** A line at the foot of the page turns it on. `assets/js/track.js` then looks at the view
+  the way a blob tracker looks at film: when the picture comes to rest, `scene.js` hands it a small copy, shrunk by
+  the graphics card and read back when the card has finished with it. In that copy it finds what stands out
+  bright against its surroundings, such as snow on the peak, a lit window, a star, the moon or the sun. Land is
+  measured against land and sky against sky, so snow on a summit is not lost against a bright sky. It boxes a
+  few of the finds, labels each with its bearing and its height above the horizon, and with its name where it
+  has one, joins them with lines that pass behind the letters, and every few seconds lets one go and takes up
+  another. The pointer over the view is followed the same way. It is a vision technique run on the page's own
+  picture, and has nothing to do with tracking readers.
+
+## The recordings on the front page
+
+They run without sound while they are on screen, with a button to stop them. Each is the product itself:
+
+- `assets/video/ensemble-run.mp4` is a recorded run of Ensemble, played back by its app (below).
+- `assets/video/caduceus-evidence.mp4` is a made-up case in the live demo, opening the evidence behind three of
+  the insurer's criteria.
+- `assets/video/lattice-tour-dark.mp4` is the opening of `lattice/` in its dark theme.
+- `assets/img/overtrained/*-dark.webp` are three screens of the 0VERTRAINED demo in its dark theme.
+
+## The parts that move in the case studies
+
 - **The bar.** It stays at the top, names each project and says under the name what it is, on every page
-  alike. `assets/js/nav.js` marks the part of the front page now on screen in it, and keeps that link in view
-  where the links scroll sideways on a phone.
+  alike. `assets/js/nav.js` brings the link to the page being read into view where the links scroll sideways on
+  a phone.
 - **What leaves the building.** `assets/js/leaves.js` animates the real output of Caduceus's de-identifier.
 - **One round, including the interruption.** `assets/js/lattice.js` replays the 271 measured Gazebo map poses
   of one recorded inspection round (`assets/data/lattice-round.json`), including the core being stopped and the
@@ -57,17 +99,20 @@ page that has the part.
   frame when the reader is about a screen away. Without scripts, a `<noscript>` rule in the page shows the
   same picture behind the player.
 
-Motion follows `prefers-reduced-motion` and colour follows `prefers-color-scheme`. These pages collect
-nothing about the reader and send nothing anywhere: no cookies, no analytics, nothing loaded from another
-site. The one thing they keep in the browser is whether the blob tracking is shown. (The Lattice tour and
-the Ensemble page described below are builds of those projects, and keep their own settings there, such as
-the tour's theme.)
+In the case studies colour follows `prefers-color-scheme`; on the front page it follows the light. Motion
+follows `prefers-reduced-motion` everywhere. These pages collect nothing about the reader and send nothing
+anywhere: no cookies, no analytics, nothing loaded from another site. The one thing they keep in the browser is
+whether the blob tracking is shown. (The Lattice tour and the Ensemble page described below are builds of those
+projects, and keep their own settings there, such as the tour's theme.)
+
+## The résumés
 
 The résumés are built, not uploaded. `tools/resume/resume.json` holds the content, and each file in
 `tools/resume/variants/` lays a version for one kind of role over it: its own headline and summary, the same
 facts in a different order. The pages link to the one for AI engineering, `assets/Rami-Martinez-AI-Engineer.pdf`.
-`assets/Rami-Martinez-resume.pdf` is the general one, kept up to date for the links already sent. `python3 tools/resume/build.py` prints each as a PDF, writes its Word
-copy, and reads both back the way a résumé parser would, failing if a line is lost or a page is overrun.
+`assets/Rami-Martinez-resume.pdf` is the general one, kept up to date for the links already sent.
+`python3 tools/resume/build.py` prints each as a PDF, writes its Word copy, and reads both back the way a résumé
+parser would, failing if a line is lost or a page is overrun.
 
 ## Run it
 
@@ -154,8 +199,8 @@ node packages/cli/dist/main.js results --runs /path/to/live-runs/runs --out /pat
 ```
 
 The first copy was built that way on 24 November 2026, from the two runs of 10 and 11 November. The workflow
-has written it since: last on 25 December, after three runs that day. The Ensemble case study links to it from
-the note under its scorecard, which says what those runs measured.
+has written it since. The Ensemble case study links to it from the note under its scorecard, which says what
+those runs measured, so a new run can mean a new line there.
 
 ## Switchyard figures
 
