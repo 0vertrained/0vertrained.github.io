@@ -12,6 +12,7 @@
         "generator"
       ],
       "text": {
+        "launch": "Helped launch a customer-facing account-opening application that cut the average time to open an account from more than an hour to about 15 minutes. Sat with bankers while they used it, then fixed what confused them.",
         "services": "Owned three of its services, on call, until handoff: a proxy, a Kafka-to-SSE adapter streaming application status to the browser, and an aggregator that bundles internal-system data into one response.",
         "lead": "Served six months as interim lead for eight engineers (code review, mentoring, sprint ceremonies, roadmap planning with product) and shipped the MVP of a deceased-notification tool for customers and beneficiaries.",
         "generator": "Built a drag-and-drop page builder for the bank's internal UI library that writes the starter project's code."
