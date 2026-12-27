@@ -113,11 +113,12 @@ function fill(body, page) {
     })
     .replace(/\{\{slip ([^|}]+)\|([^|}]+)\|([^|}]+)\}\}/g, (_, id, line, identifier) => slip(id, line, identifier))
     .replace(/\{\{facts ([^}]+)\}\}/g, (_, keys) => table(keys.trim().split(/\s+/).filter(known)))
-    .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (_, words, key) => {
-      if (!known(key)) return words;
+    .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]([,.;:)?!]*)/g, (_, words, key, mark) => {
+      if (!known(key)) return words + mark;
       if (![facts[key].value].flat().includes(words)) complain(page, `“${words}” is not how facts.json gives ${key}: ${[facts[key].value].flat().join(", or ")}`);
       used.add(key);
-      return `<button class="fact" type="button" popovertarget="${idOf(key)}">${words}</button>`;
+      const number = `<button class="fact" type="button" popovertarget="${idOf(key)}">${words}</button>`;
+      return mark ? `<span class="held">${number}${mark}</span>` : number; // a line may not begin with a comma
     });
   return { filled, sources: [...used].map(source).join("\n    ") };
 }
@@ -128,7 +129,7 @@ const MONTHS = "January|February|March|April|May|June|July|August|September|Octo
 const NAMES = [
   new RegExp(`(?:${MONTHS}) 20\\d\\d`, "g"),
   new RegExp(`(?:${MONTHS}) \\d{1,2}(?: (?:and|to|or) (?:(?:${MONTHS}) )?\\d{1,2})?(?:, 20\\d\\d)?`, "g"),
-  /0VERTRAINED|0vertrained|VT323|Haiku \d\.\d|gemma4:31b|Gemma 4 31B|glm-5\.\d|GLM 5\.4|Kimi K2\.[67](?: Code)?|DeepSeek V4\.1 Flash|Qwen2\.5-1\.5B|p95|95th percentile|WCAG 2\.2|© 2026/g,
+  /0VERTRAINED|0vertrained|VT323|Haiku \d\.\d|gemma4:31b|Gemma 4 31B|glm-5\.\d|GLM 5\.4|ROS&nbsp;2|Kimi K2\.[67](?: Code)?|DeepSeek V4\.1 Flash|Qwen2\.5-1\.5B|p95|95th percentile|WCAG 2\.2|© 2026/g,
   /\d{1,2}:\d\d(?: [ap]m)?/g,
 ];
 

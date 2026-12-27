@@ -151,6 +151,11 @@
   margin-top: 1rem;
 }
 
+/* On a wall at night a page that can be dark is. */
+.dark .taken {
+  color-scheme: dark;
+}
+
 .taken {
   height: auto;
   border: 0;
@@ -353,6 +358,10 @@
   text-decoration-thickness: 0.09em;
   text-underline-offset: 0.2em;
   cursor: pointer;
+}
+
+.held {
+  white-space: nowrap;
 }
 
 .fact:hover,
