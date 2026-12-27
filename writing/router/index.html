@@ -1,0 +1,265 @@
+<!doctype html>
+<!-- Written by site/build.mjs from site/writing/router.html. Change that one, and build again. -->
+<html lang="en" class="study">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>The router I didn’t ship. By Rami Martinez</title>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#8a9cbd">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="I built an LLM gateway to route each prompt to the cheapest model that could answer it, then worked out what a perfect router would be worth. Why I changed one setting instead.">
+  <link rel="canonical" href="https://0vertrained.github.io/writing/router/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://0vertrained.github.io/writing/router/">
+  <meta property="og:title" content="The router I didn’t ship.">
+  <meta property="og:description" content="I built an LLM gateway to route each prompt to the cheapest model that could answer it, then worked out what a perfect router would be worth. Why I changed one setting instead.">
+  <meta property="og:image" content="https://0vertrained.github.io/assets/img/share/router.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The router I didn’t ship. A post by Rami Martinez">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-27">
+  <link rel="alternate" type="application/atom+xml" title="Rami Martinez" href="../feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"The router I didn’t ship.","description":"I built an LLM gateway to route each prompt to the cheapest model that could answer it, then worked out what a perfect router would be worth. Why I changed one setting instead.","datePublished":"2026-12-27","author":{"@type":"Person","name":"Rami Martinez","url":"https://0vertrained.github.io/"},"image":"https://0vertrained.github.io/assets/img/share/router.jpg","mainEntityOfPage":"https://0vertrained.github.io/writing/router/"}</script>
+  <link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/day.css">
+  <link rel="stylesheet" href="../../assets/css/study.css">
+  <link rel="preload" href="../../assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/writing.css">
+  <link rel="modulepreload" href="../../assets/js/day.js">
+  <link rel="modulepreload" href="../../assets/js/scene.js">
+  <link rel="modulepreload" href="../../assets/js/plaster.js">
+  <link rel="modulepreload" href="../../assets/js/sky.js">
+  <link rel="modulepreload" href="../../assets/js/skyline.js">
+  <link rel="modulepreload" href="../../assets/js/skyline-data.js">
+  <link rel="modulepreload" href="../../assets/js/land.js">
+  <link rel="modulepreload" href="../../assets/js/palette.js">
+  <script>
+    // From one page of the site to the next, the old one stays in view until this one's light is drawn (day.js).
+    (function (html) {
+      var shown = "::view-transition-new(root)", drawn = false;
+      html.classList.add("js");
+      window.arrive = function () { drawn = true; };
+      addEventListener("pagereveal", function (event) {
+        if (event.viewTransition && !drawn) event.viewTransition.ready.then(function () {
+          var wait = html.animate({ opacity: [0, 0] }, { duration: 1600, pseudoElement: shown, fill: "forwards" });
+          window.arrive = function () {
+            window.arrive = function () {};
+            html.animate({ opacity: [0, 1] }, { duration: 340, easing: "ease-out", pseudoElement: shown, fill: "forwards" });
+            wait.cancel();
+          };
+          if (drawn) window.arrive();
+          wait.finished.then(window.arrive, function () {});
+        }, function () {});
+      });
+    })(document.documentElement);
+  </script>
+  <noscript><style>video[data-play], [data-needs-js] { display: none !important }</style></noscript>
+  <script type="module" src="../../assets/js/day.js"></script>
+  <script type="module" src="../../assets/js/study.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the post</a>
+
+  <header class="top" data-top>
+    <div class="top__in">
+      <a class="top__name" href="../../">Rami Martinez<span class="top__clock" data-clock aria-hidden="true"></span></a>
+      <nav class="path" data-path aria-label="The work">
+        <svg class="path__line" viewBox="0 0 720 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="" vector-effect="non-scaling-stroke"></polyline></svg>
+        <ul class="path__stops">
+          <li><a href="../../work/ensemble/" data-at="2026-12-26T02:10:00-07:00"><b translate="no">Ensemble</b> <span>AI agent team</span></a></li>
+          <li><a href="../../work/caduceus/" data-at="2026-12-26T10:40:00-07:00"><b translate="no">Caduceus</b> <span>Insurance approvals</span></a></li>
+          <li><a href="../../work/switchyard/" data-at="2026-12-26T12:00:00-07:00"><b translate="no">Switchyard</b> <span>LLM gateway</span></a></li>
+          <li><a href="../../work/experience/" data-at="2026-12-26T16:18:00-07:00"><b>Experience</b> <span>Bank and hospital</span></a></li>
+          <li><a href="../../#writing" data-at="2026-12-26T16:49:00-07:00" aria-current="true"><b>Writing</b> <span>Three posts</span></a></li>
+          <li><a href="../../#more" data-at="2026-12-26T20:49:00-07:00"><b>More</b> <span>Tutor, robots, training</span></a></li>
+          <li><a href="../../#about" data-at="2026-12-27T07:32:00-07:00"><b>About</b> <span>How to reach me</span></a></li>
+        </ul>
+        <span class="path__sun" data-sun aria-hidden="true" hidden></span>
+      </nav>
+      <nav class="top__links" aria-label="Elsewhere">
+        <a href="https://github.com/0vertrained">GitHub</a>
+        <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+        <a href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      </nav>
+      <button class="top__menu" type="button" data-menu-open aria-haspopup="dialog">Menu</button>
+    </div>
+  </header>
+
+  <dialog class="menu" data-menu aria-label="Menu">
+    <div class="menu__head">
+      <p>Rami Martinez</p>
+      <button class="top__menu" type="button" data-menu-close>Close</button>
+    </div>
+    <ul class="menu__stops">
+      <li><a href="../../work/ensemble/"><time>2:10 am</time><span><b translate="no">Ensemble</b> A team of AI agents that writes software</span></a></li>
+      <li><a href="../../work/caduceus/"><time>10:40 am</time><span><b translate="no">Caduceus</b> An agent for insurance approvals</span></a></li>
+      <li><a href="../../work/switchyard/"><time>12:00 pm</time><span><b translate="no">Switchyard</b> An LLM gateway that tests which model to use</span></a></li>
+      <li><a href="../../work/experience/"><time>4:18 pm</time><span><b>Experience</b> A bank for four years, a hospital system for nearly five</span></a></li>
+      <li><a href="../../#writing" aria-current="true"><time>4:49 pm</time><span><b>Writing</b> Three posts, on agents, routers and a hospital</span></a></li>
+      <li><a href="../../#more"><time>8:49 pm</time><span><b>More</b> A tutor, robots that keep to their mission, and a training app</span></a></li>
+      <li><a href="../../#about"><time>7:32 am</time><span><b>About</b> Who I am, and how to reach me</span></a></li>
+    </ul>
+    <p class="menu__links">
+      <a href="../../">Front page</a>
+      <a href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+      <a href="https://github.com/0vertrained">GitHub</a>
+    </p>
+  </dialog>
+
+  <div class="day" data-day data-land="../../assets/img/land/">
+    <canvas class="stage" data-stage aria-hidden="true"></canvas>
+    <canvas class="front" data-front aria-hidden="true"></canvas>
+
+    <main class="page" id="main" data-page>
+      <article class="scene scene--study" data-scene data-word="ROUTER" data-at="2026-12-26T16:46:00-07:00" data-pan="-0.4" style="--flat: #e6d1c6" aria-labelledby="title">
+        <picture class="still"><source media="(max-width: 47.99rem)" srcset="../../assets/img/day/router-narrow.webp"><img src="../../assets/img/day/router.webp" alt="" loading="lazy" decoding="async"></picture>
+        <div class="wall" id="router">
+          <header class="essay__head">
+            <h1 id="title"><span data-plain>The router I didn’t ship.</span></h1>
+            <p class="essay__stand">I built a gateway to send every prompt to the cheapest model that could answer it. Then I worked out what a perfect one would be worth.</p>
+            <p class="essay__by"><a href="../../#about">Rami Martinez</a> <time datetime="2026-12-27">December 27, 2026</time> <span>Three minutes to read</span></p>
+          </header>
+          <div class="essay">
+<section>
+<p>It sounds like free money. Most prompts are easy, so send those to a cheap model. Keep the good one for the hard ones, and nobody will notice but whoever pays the bill.</p>
+<p>I wanted to know whether that holds on real work, so in December I built <a href="../../work/switchyard/" translate="no">Switchyard</a>. It’s a gateway: it stands between a program and the companies that sell models, and every prompt goes through it. It knows who asked, what came back and what it cost. The program I put behind it was <a href="../one-agent/" translate="no">Ensemble</a>, my AI agents that write software.</p>
+</section>
+
+<section>
+<h2>First, who answers well?</h2>
+<p>I kept <button class="fact" type="button" popovertarget="source-switchyard-sampled">142</button> of Ensemble’s real calls and put the same prompts to other models. Two stronger models graded every answer. They fell out over <button class="fact" type="button" popovertarget="source-switchyard-disputes">22</button> of the first ones, so I graded those by hand, and my grades chose the rule that settles the rest.</p>
+<p>In the end there were <button class="fact" type="button" popovertarget="source-switchyard-prompts">82</button> prompts that all five models had answered.</p>
+<figure class="essay__figure pegs" aria-labelledby="board-title">
+  <p class="pegs__title" id="board-title">Answers that passed, against the cost of a prompt</p>
+  <table class="said">
+    <caption>Five models on the same 82 of Ensemble’s prompts</caption>
+    <thead><tr><th scope="col">Model</th><th scope="col">Passed</th><th scope="col">Cost a prompt</th></tr></thead>
+    <tbody><tr><th scope="row">Claude Haiku 5.5</th><td>94%</td><td>$0.0037</td></tr><tr><th scope="row">GLM 5.4</th><td>71%</td><td>$0.055</td></tr><tr><th scope="row">Kimi K2.7 Code</th><td>70%</td><td>$0.022</td></tr><tr><th scope="row">DeepSeek V4.1 Flash</th><td>65%</td><td>$0.0061</td></tr><tr><th scope="row">Gemma 4 31B, the default until then</th><td>43%</td><td>$0.0018</td></tr><tr><th scope="row">A perfect router, in hindsight</th><td>100%</td><td>$0.0041</td></tr></tbody>
+  </table>
+  <div class="pegs__board" aria-hidden="true">
+    <p class="pegs__line" style="--v:100"><span data-plain>100%</span></p><p class="pegs__line" style="--v:80"><span data-plain>80%</span></p><p class="pegs__line" style="--v:60"><span data-plain>60%</span></p><p class="pegs__line" style="--v:40"><span data-plain>40%</span></p>
+    <p class="pegs__cost" data-plain style="--h:0">$0.001</p><p class="pegs__cost pegs__cost--between" data-plain style="--h:23.9">$0.003</p><p class="pegs__cost" data-plain style="--h:50">$0.01</p><p class="pegs__cost pegs__cost--between" data-plain style="--h:73.9">$0.03</p><p class="pegs__cost" data-plain style="--h:97">$0.10</p>
+    <p class="peg peg--ghost" style="--h:30.6;--v:100"><i></i><span class="peg__right" data-plain>A perfect router, in hindsight</span></p>
+    <p class="peg peg--best" style="--h:28.4;--v:94"><i></i><span class="peg__right" data-plain>Claude Haiku 5.5, 94%</span></p>
+    <p class="peg peg--deepseek" style="--h:39.3;--v:65"><i></i><span class="peg__up" data-plain>DeepSeek V4.1 Flash, 65%</span></p>
+    <p class="peg peg--kimi" style="--h:67.1;--v:70"><i></i><span class="peg__up" data-plain>Kimi K2.7 Code, 70%</span></p>
+    <p class="peg peg--glm" style="--h:87;--v:71"><i></i><span class="peg__up" data-plain>GLM 5.4, 71%</span></p>
+    <p class="peg peg--old" style="--h:12.8;--v:43"><i></i><span class="peg__right" data-plain>Gemma 4 31B, 43%: my default until then</span></p>
+  </div>
+  <figcaption>The same prompts for every model, and both judges on every answer. The scale of cost is logarithmic. <a href="https://github.com/0vertrained/Switchyard/blob/main/docs/results.md">The results in full</a>.</figcaption>
+</figure>
+<p>Ensemble had been using Gemma 4 31B, the cheapest of the five. It got <button class="fact" type="button" popovertarget="source-switchyard-gemma">43%</button> of them right. Claude Haiku 5.5 got <span class="held"><button class="fact" type="button" popovertarget="source-switchyard-haiku">94%</button>,</span> for about a third of a cent a prompt, which is twice the price. The other three cost more than Haiku and did worse.</p>
+<p>So before routing anything I’d learned something more useful. My default was wrong more than half the time. I changed it on December 21.</p>
+</section>
+
+<section>
+<h2>Then, what’s a perfect router worth?</h2>
+<p>You can answer that before you build one. Take the graded answers, and for each prompt pick the cheapest model that got it right. That’s a router that can see the future. No real one will ever beat it.</p>
+<p>Mine gets every prompt right, at <button class="fact" type="button" popovertarget="source-switchyard-prize">$0.0041</button> each. Haiku by itself costs <span class="held"><button class="fact" type="button" popovertarget="source-switchyard-haiku-cost">$0.0037</button>.</span> So the most that any router could add here is <span class="held"><button class="fact" type="button" popovertarget="source-switchyard-prize">6 points</button>,</span> and it would cost about a tenth more.</p>
+<p>There’s a saving in there too. Gemma got <button class="fact" type="button" popovertarget="source-switchyard-gemma">35 of 82</button> right, at half of Haiku’s price. All I’d need to know is which ones.</p>
+</section>
+
+<section>
+<h2>The router that learned one thing</h2>
+<p>Before it sends a prompt, the gateway knows two things about it: which of Ensemble’s agents is asking, and how long the prompt is. My first rules used the first of those. They sent the security reviews and the defect reports to a bigger model, and left the rest with Gemma. That was no better than Gemma alone, for twice the money.</p>
+<p>Then I let it learn. For each agent it looked for the cheapest model that did about as well as the best one. To keep it honest I held back one prompt at a time, let it learn from the others, and had it pick a model for the one it hadn’t seen.</p>
+<p>It learned to <span class="held"><button class="fact" type="button" popovertarget="source-switchyard-router">pick Haiku</button>,</span> for every agent, every time. No cheaper model came close on any agent’s work. Gemma’s good answers were real, and nothing the gateway knows beforehand says where they are.</p>
+<p>A router that always picks the same model is a setting. So I changed the setting, and left the router out.</p>
+</section>
+
+<section>
+<h2>What stayed</h2>
+<p>The gateway still earns its keep, in a duller way. When a provider goes down, the next one answers. I had one fail in the middle of <button class="fact" type="button" popovertarget="source-switchyard-outage">2,000</button> requests, and none of them was lost.</p>
+<p>The place for a router is still there as well. A new one runs in shadow first, where its picks are written down and not followed. Then it gets a small share of the traffic, with a guard that switches it off if things get worse. The one that gets that far will have to read the prompt itself. It’ll also need hundreds more graded answers than I have, or it will only have learned mine by heart.</p>
+</section>
+
+<section>
+<h2>What this doesn’t show</h2>
+<p>This is one weekend of one program’s work. Haiku’s answers are the ones Ensemble really got, with its tools at hand, and the others had to answer without them. That helps Haiku. The judges come from the same company as the winner, and I haven’t tried one from anywhere else. Finding it all out took <button class="fact" type="button" popovertarget="source-switchyard-spent">$75.63</button> of model calls, most of it for the judges.</p>
+</section>
+
+<section>
+<h2>What I’d do first next time</h2>
+<p>Price the perfect router before building a real one. All it takes is a table of graded answers. If the prize is small, you’ve saved yourself the work. If it’s big, you know what you’re aiming for.</p>
+<p>And check the default. Mine was wrong more than half the time, and I was about to build something clever on top of it.</p>
+</section>
+          <section class="essay__end"><p>Think I’ve got something wrong? <a href="https://www.linkedin.com/in/rami-m-2931099b">Tell me on LinkedIn</a>.</p></section>
+          </div>
+        </div>
+      </article>
+
+      <section class="scene scene--next" data-scene data-word="TRUST" data-at="2026-12-26T16:50:00-07:00" data-pan="-0.2" style="--flat: #bfa3a8" data-down aria-labelledby="next-title">
+        <div class="scene__gap"><picture class="still"><source media="(max-width: 47.99rem)" srcset="../../assets/img/day/hospital-narrow.webp"><img src="../../assets/img/day/hospital.webp" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="wall" id="next">
+          <div class="next next--post">
+            <h2 id="next-title"><span class="said">Next: the third post. </span><a href="../../writing/hospital/">What <span data-plain>600</span> hospital staff taught me about AI interfaces</a></h2>
+            <div>
+              <p class="lede">Before I built software I taught clinics to use it. Four things I learned there are in what I build now.</p>
+              <div class="acts">
+                <a class="button button--main" href="../../writing/hospital/">Read it</a>
+                <a class="button" href="../../#writing">All three posts</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <div class="source" popover id="source-switchyard-sampled">
+      <p>Calls sampled through the gateway. Calls answered only with a request for a tool were left out, since a single reply can’t show those.</p>
+      <p class="source__foot"><span>December 18 to 20, 2026</span> <a href="https://github.com/0vertrained/Switchyard/blob/main/docs/phase-3-results.md#the-suite">How they were chosen</a></p>
+    </div>
+    <div class="source" popover id="source-switchyard-disputes">
+      <p>The two judges’ disagreements that came out the way I graded them when the higher score wins. The mean of the two scores matched me on 2 of 22, so the higher score settles the rest.</p>
+      <p class="source__foot"><span>December 20, 2026</span> <a href="https://github.com/0vertrained/Switchyard/blob/main/docs/results.md#can-the-numbers-be-trusted">How the rule was chosen</a></p>
+    </div>
+    <div class="source" popover id="source-switchyard-prompts">
+      <p>The prompts all five models answered, out of 142 of Ensemble’s own calls sampled through the gateway, from ten agent roles.</p>
+      <p><b>What it doesn’t say</b> One weekend of one team’s work.</p>
+      <p class="source__foot"><span>December 18 to 21, 2026</span> <a href="https://github.com/0vertrained/Switchyard/blob/main/docs/router.md#what-learning-found-on-ensembles-traffic">The comparison</a></p>
+    </div>
+    <div class="source" popover id="source-switchyard-gemma">
+      <p>Prompts that Gemma 4 31B, my default until then, answered well enough to pass: 35 of 82. On the 132 that four of the models answered, it passed 45%.</p>
+      <p><b>What it doesn’t say</b> It answered without the tools Ensemble offers its agents.</p>
+      <p class="source__foot"><span>December 21, 2026</span> <a href="https://github.com/0vertrained/Switchyard/blob/main/docs/router.md#what-learning-found-on-ensembles-traffic">The comparison</a></p>
+    </div>
+    <div class="source" popover id="source-switchyard-haiku">
+      <p>Prompts that Claude Haiku 5.5 answered well enough to pass: 77 of 82. On the 132 that four of the models answered, it passed 91%.</p>
+      <p><b>What it doesn’t say</b> Its answers are the ones Ensemble really got, with its tools on hand. Both graders were Anthropic models too.</p>
+      <p class="source__foot"><span>December 21, 2026</span> <a href="https://github.com/0vertrained/Switchyard/blob/main/docs/router.md#what-learning-found-on-ensembles-traffic">The comparison</a></p>
+    </div>
+    <div class="source" popover id="source-switchyard-prize">
+      <p>What a router that knew beforehand which prompts a cheaper model gets right could add: from 94% to every one of the 82 passed, at $0.0041 a prompt against $0.0037.</p>
+      <p class="source__foot"><span>December 21, 2026</span> <a href="https://github.com/0vertrained/Switchyard/blob/main/docs/results.md#what-would-come-next">What would come next</a></p>
+    </div>
+    <div class="source" popover id="source-switchyard-haiku-cost">
+      <p>What one of the 82 prompts cost on average with Claude Haiku 5.5, by the ledger. With Gemma 4 31B it was $0.0018.</p>
+      <p class="source__foot"><span>December 21, 2026</span> <a href="https://github.com/0vertrained/Switchyard/blob/main/docs/results.md#what-does-quality-cost-on-real-traffic">The comparison</a></p>
+    </div>
+    <div class="source" popover id="source-switchyard-router">
+      <p>The learned policy’s pass rate on prompts it hadn’t seen, at $0.0037 a prompt: the same as Claude Haiku 5.5 alone, because Haiku is what it learned to pick for every role.</p>
+      <p class="source__foot"><span>December 21, 2026</span> <a href="https://github.com/0vertrained/Switchyard/blob/main/docs/router.md#what-learning-found-on-ensembles-traffic">How the router was tested</a></p>
+    </div>
+    <div class="source" popover id="source-switchyard-outage">
+      <p>Requests lost at 50 a second while the first provider answered with errors for 16 seconds. Another 900, with a provider that stopped answering at all, lost none either.</p>
+      <p><b>What it doesn’t say</b> The providers were stand-ins, on one machine.</p>
+      <p class="source__foot"><span>December 2026</span> <a href="https://github.com/0vertrained/Switchyard/blob/main/docs/phase-1-results.md">The failure drills</a></p>
+    </div>
+    <div class="source" popover id="source-switchyard-spent">
+      <p>Every model call behind these results, at list prices, by the gateway’s own ledger: the judging, the answers, and $1.00 for Ensemble’s own 296 calls.</p>
+      <p class="source__foot"><span>December 18 to 21, 2026</span> <a href="https://github.com/0vertrained/Switchyard/blob/main/docs/results.md#what-it-cost-to-find-out">What it cost to find out</a></p>
+    </div>
+    </main>
+
+    <footer class="colophon page" style="--flat: #bfa3a8">
+      <div class="colophon__in">
+        <p>Press a number with a dotted line under it to see how it was measured. <span class="live">The light is Santa Fe’s at the hour over the page, on December 26, 2026, worked out in your browser.</span><span class="stills">The pictures are stills of December 26, 2026 in Santa Fe. In a browser that can draw it, the light is live.</span> <a href="../../#about">Who I am, and how to reach me</a>.</p>
+        <p>© 2026 Rami Martinez. Nothing about your visit is tracked.</p>
+        <button type="button" data-track-toggle hidden>Show what a computer picks out of the view</button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

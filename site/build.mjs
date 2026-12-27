@@ -1,5 +1,6 @@
-// Writes the case studies and 404.html: site/pages/*.html in, work/*/index.html out. Nothing to install, and nothing runs on the
-// server; the pages it writes are committed, and GitHub Pages serves them as they are.
+// Writes the case studies, the posts and 404.html: site/pages/*.html in, work/*/index.html out, and site/writing/*.html in,
+// writing/*/index.html and writing/feed.xml out. Nothing to install, and nothing runs on the server; the pages it writes
+// are committed, and GitHub Pages serves them as they are.
 //
 //   node site/build.mjs           writes the pages
 //   node site/build.mjs --check   writes nothing, and fails if a page is out of date or a number has no source
@@ -12,6 +13,7 @@
 //   {{facts a.b a.c}}              a table of these facts, out of facts.json
 //   {{note knee out}}              Caduceus's made-up referrals, before and after its de-identifier, run here
 //   {{ways}}                       a list of every page, for the one that isn't there
+//   {{costs}} {{bricks}} …         what a post draws, from figures.mjs
 //
 // Every number on a page is one of the first two, a date, or part of a name listed in NAMES. The check says which
 // isn't, so nothing is claimed here that doesn't say how it was measured.
@@ -22,6 +24,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { POLICY, tell } from "../assets/js/parts/hatch.js";
 import { deidentify } from "../assets/js/parts/safe-harbor.js";
+import { board, bricks, costs, screen } from "./figures.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
@@ -100,6 +103,31 @@ function slip(id, line, identifier) {
   return `<li><p class="slip"><span class="said">Before: </span><span data-plain>${got(text(line))}</span></p><p class="slip"><span class="said">Now: </span>${got(now)}</p></li>`;
 }
 
+/* ---------- What the posts draw ---------- */
+
+const oneAgent = JSON.parse(read("site/data/one-agent.json"));
+const drawn = {
+  costs: () => costs(oneAgent.costs, text),
+  bricks: () => bricks(oneAgent.calls, text),
+  board,
+  fax: () =>
+    screen(up, {
+      name: "fax-check",
+      wide: [1460, 552],
+      narrow: [1098, 972],
+      alt: "A field in Caduceus called Referral number. A warning says: read with 14% confidence, below 90%. Under it are the piece of the fax with the number on it, the number as it was read, a box to tick that says Matches the fax, and a link that says Not on the fax: ask the clinic.",
+      said: "A field Caduceus isn’t sure of. The clinic and the patient are made up.",
+    }),
+  knee: () =>
+    screen(up, {
+      name: "other-knee",
+      wide: [1152, 804],
+      narrow: [1104, 1530],
+      alt: "Coverage criteria in Caduceus, five of six met. The first is arthritis of the knee being replaced, and it is not met: the left knee is charted, but the request is for the right side. Check which side the clinic meant.",
+      said: "The same mix-up in Caduceus today. The clinic and the patient are made up.",
+    }),
+};
+
 function fill(body, page) {
   const used = new Set();
   const known = (key) => {
@@ -114,6 +142,7 @@ function fill(body, page) {
     })
     .replace(/\{\{slip ([^|}]+)\|([^|}]+)\|([^|}]+)\}\}/g, (_, id, line, identifier) => slip(id, line, identifier))
     .replace(/\{\{facts ([^}]+)\}\}/g, (_, keys) => table(keys.trim().split(/\s+/).filter(known)))
+    .replace(/\{\{(\w+)\}\}/g, (mark, name) => drawn[name]?.() ?? mark)
     .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]([,.;:)?!]*)/g, (_, words, key, mark) => {
       if (!known(key)) return words + mark;
       if (![facts[key].value].flat().includes(words)) complain(page, `“${words}” is not how facts.json gives ${key}: ${[facts[key].value].flat().join(", or ")}`);
@@ -179,11 +208,22 @@ const flat = (s) => `--flat: ${s.flat}${s.between ? "; --flat-ink: #fff; --flat-
 /** A scene without an hour of its own has the one that it is. */
 const scene = (key, s) => `data-scene data-word="${s.word}"${s.at ? ` data-at="${s.at}"` : ""} data-pan="${s.pan}" style="${flat(s)}"`;
 
-const hrefOf = (stop) => (["more", "about"].includes(stop.id) ? `${up}#${stop.id}` : `${up}work/${stop.id}/`);
+const hrefOf = (stop) => (["writing", "more", "about"].includes(stop.id) ? `${up}#${stop.id}` : `${up}work/${stop.id}/`);
+const dated = (date) => new Date(`${date}T12:00:00Z`).toLocaleDateString("en-US", { timeZone: "UTC", dateStyle: "long" });
 
 /** What search engines and shared links are told about a page. */
 function described(meta) {
-  const address = `${site.url}work/${meta.slug}/`;
+  const address = site.url + meta.folder;
+  const post = meta.date && {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: meta.title,
+    description: meta.description,
+    datePublished: meta.date,
+    author: { "@type": "Person", name: "Rami Martinez", url: site.url },
+    image: `${site.url}assets/img/${meta.share}`,
+    mainEntityOfPage: address,
+  };
   return `  <meta name="description" content="${text(meta.description)}">
   <link rel="canonical" href="${address}">
   <meta property="og:type" content="article">
@@ -194,21 +234,24 @@ function described(meta) {
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="${text(meta.shareAlt)}">
-  <meta name="twitter:card" content="summary_large_image">`;
+  <meta name="twitter:card" content="summary_large_image">${post ? `
+  <meta property="article:published_time" content="${meta.date}">
+  <link rel="alternate" type="application/atom+xml" title="Rami Martinez" href="../feed.xml">
+  <script type="application/ld+json">${JSON.stringify(post)}</script>` : ""}`;
 }
 
 /** The way out: the next project, already standing there. */
-const onward = (next, nextScene, id) => `
+const onward = (next, nextScene, id, all = ["#work", "All the work"]) => `
       <section class="scene scene--next${nextScene.night ? " scene--night" : ""}" ${scene(id, nextScene)} data-down aria-labelledby="next-title">
         <div class="scene__gap">${still(nextScene.still)}</div>
         <div class="wall" id="next">
-          <div class="next">
+          <div class="next${next.link.startsWith("writing/") ? " next--post" : ""}">
             <h2 id="next-title"><span class="said">Next: ${next.name}. </span><a href="${up}${next.link}">${next.finding}</a></h2>
             <div>
               <p class="lede">${next.line}</p>
               <div class="acts">
                 <a class="button button--main" href="${up}${next.link}">${next.act}</a>
-                <a class="button" href="${up}#work">All the work</a>
+                <a class="button" href="${up}${all[0]}">${all[1]}</a>
               </div>
             </div>
           </div>
@@ -222,6 +265,7 @@ const isName = (name) => (/^(Ensemble|Caduceus|Switchyard|Lattice|0VERTRAINED|As
 const ways = () => `<ul class="ways">
               <li><a href="${up}">The front page</a><span>The work in brief, and how to reach me</span></li>
 ${Object.values(site.next).filter(({ link }) => link.startsWith("work/")).map(({ name, finding, link }) => `              <li><a href="${up}${link}"${isName(name)}>${name}</a><span>${finding}</span></li>`).join("\n")}
+              <li><a href="${up}#writing">Writing</a><span>Three posts, on agents, routers and a hospital</span></li>
               <li><a href="${up}assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">The résumé</a><span>One page, PDF</span></li>
             </ul>`;
 
@@ -231,20 +275,23 @@ function layout(meta, body, sources) {
   const nextScene = site.scenes[meta.next];
   const end = nextScene ?? mine; // the scene that the foot of the page belongs to
   const mark = (stop) => (stop.id === meta.stop ? ` aria-current="${meta.slug === stop.id ? "page" : "true"}"` : "");
+  const kind = meta.lost ? "ways back" : meta.date ? "post" : "case study";
   return `<!doctype html>
-<!-- Written by site/build.mjs from site/pages/${meta.slug}.html. Change that one, and build again. -->
+<!-- Written by site/build.mjs from ${meta.source}. Change that one, and build again. -->
 <html lang="en" class="study${mine.night ? " study--night dark sky-dark" : ""}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>${text(meta.title)}</title>
+  <title>${text(meta.date ? `${meta.title.replace(/([^.])$/, "$1.")} By Rami Martinez` : meta.title)}</title>
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="${meta.sky}">
   <link rel="icon" href="${up}assets/img/favicon.svg" type="image/svg+xml">
 ${meta.lost ? '  <meta name="robots" content="noindex">' : described(meta)}
   <link rel="preload" href="${up}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${up}assets/css/day.css">
-  <link rel="stylesheet" href="${up}assets/css/study.css">${(meta.styles ?? []).map((s) => `\n  <link rel="stylesheet" href="${up}assets/css/parts/${s}">`).join("")}
+  <link rel="stylesheet" href="${up}assets/css/study.css">${meta.date ? `
+  <link rel="preload" href="${up}assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${up}assets/css/writing.css">` : ""}${(meta.styles ?? []).map((s) => `\n  <link rel="stylesheet" href="${up}assets/css/parts/${s}">`).join("")}
   <link rel="modulepreload" href="${up}assets/js/day.js">
   <link rel="modulepreload" href="${up}assets/js/scene.js">
   <link rel="modulepreload" href="${up}assets/js/plaster.js">
@@ -259,7 +306,7 @@ ${meta.lost ? '  <meta name="robots" content="noindex">' : described(meta)}
   <script type="module" src="${up}assets/js/study.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to the ${meta.lost ? "ways back" : "case study"}</a>
+  <a class="skip" href="#main">Skip to the ${kind}</a>
 
   <header class="top" data-top>
     <div class="top__in">
@@ -307,7 +354,7 @@ ${site.stops.map((s) => `      <li><a href="${hrefOf(s)}"${mark(s)}><time>${s.ti
 ${body.trimEnd()}
         </div>
       </article>
-${next ? onward(next, nextScene, meta.next) : ""}
+${next ? onward(next, nextScene, meta.next, meta.date ? ["#writing", "All three posts"] : undefined) : ""}
     ${sources}
     </main>
 
@@ -324,29 +371,84 @@ ${next ? onward(next, nextScene, meta.next) : ""}
 `;
 }
 
+/* ---------- A post ---------- */
+
+/** A title, each of whose sentences stays on a line of its own while there is room for it. */
+const sentences = (title) => title.split(/(?<=\.) /).map((sentence) => `<span data-plain>${sentence.replace(/\S+-\S+/, '<span class="held">$&</span><span data-plain></span>')}</span>`).join(" ");
+
+/** Its title, what it comes to, and who wrote it when, over its sections. */
+function essay(meta, filled) {
+  const words = filled.replace(/<figure[\s\S]*?<\/figure>/g, " ").replace(/<div class="source"[\s\S]*?<\/div>/g, " ").replace(/<[^>]+>/g, " ").trim().split(/\s+/).length;
+  const minutes = ["", "One minute", "Two", "Three", "Four", "Five", "Six", "Seven", "Eight"][Math.max(1, Math.round(words / 230))];
+  return `          <header class="essay__head">
+            <h1 id="title">${sentences(meta.title)}</h1>
+            <p class="essay__stand">${meta.stand}</p>
+            <p class="essay__by"><a href="${up}#about">Rami Martinez</a> <time datetime="${meta.date}">${dated(meta.date)}</time> <span>${minutes} minutes to read</span></p>
+          </header>
+          <div class="essay">
+${filled.trim()}
+          <section class="essay__end"><p>Think I’ve got something wrong? <a href="https://www.linkedin.com/in/rami-m-2931099b">Tell me on LinkedIn</a>.</p></section>
+          </div>`;
+}
+
+/** What a feed reader is told about the posts. */
+function feed(posts) {
+  const newest = posts.map(({ date }) => date).sort().at(-1);
+  return `<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Rami Martinez</title>
+  <subtitle>Posts on agents, evals and the people who use what we build</subtitle>
+  <link href="${site.url}writing/feed.xml" rel="self"/>
+  <link href="${site.url}#writing"/>
+  <id>${site.url}</id>
+  <updated>${newest}T12:00:00Z</updated>
+  <author><name>Rami Martinez</name></author>
+${posts.map((meta) => `  <entry>
+    <title>${text(meta.title)}</title>
+    <link href="${site.url}${meta.folder}"/>
+    <id>${site.url}${meta.folder}</id>
+    <published>${meta.date}T12:00:00Z</published>
+    <updated>${meta.date}T12:00:00Z</updated>
+    <summary>${text(meta.stand)}</summary>
+  </entry>`).join("\n")}
+</feed>
+`;
+}
+
 /* ---------- All of them ---------- */
 
+function write(path, content, page) {
+  if (checking) {
+    if (read(path) !== content) complain(page, `${path} is not what site/ makes; run node site/build.mjs`);
+    return;
+  }
+  mkdirSync(dirname(join(root, path)), { recursive: true });
+  writeFileSync(join(root, path), content);
+  console.log(`${path}  ${(content.length / 1024).toFixed(0)} KB`);
+}
+
 const usedFacts = new Set();
-for (const file of readdirSync(join(here, "pages")).sort()) {
-  const [, head, body] = read(`site/pages/${file}`).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+const posts = [];
+for (const [from, to] of [["pages", "work"], ["writing", "writing"]]) for (const file of readdirSync(join(here, from)).sort()) {
+  const [, head, body] = read(`site/${from}/${file}`).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
   const meta = JSON.parse(head);
   meta.slug ??= file.replace(".html", "");
+  meta.source = `site/${from}/${file}`;
+  meta.folder = `${to}/${meta.slug}/`;
+  if (meta.date) {
+    meta.stop = "writing";
+    posts.push(meta);
+  }
   for (const [, key] of body.matchAll(/\|([\w.-]+)\]\]/g)) usedFacts.add(key);
   for (const [, keys] of body.matchAll(/\{\{facts ([^}]+)\}\}/g)) for (const key of keys.trim().split(/\s+/)) usedFacts.add(key);
   const { filled, sources } = fill(body, meta.slug);
-  let html = layout(meta, filled.replace("{{ways}}", ways), sources).replace(/\{\{plain ([^}]+)\}\}/g, (_, words) => `<span data-plain>${words}</span>`);
+  let html = layout(meta, (meta.date ? essay(meta, filled) : filled).replace("{{ways}}", ways), sources).replace(/\{\{plain ([^}]+)\}\}/g, (_, words) => `<span data-plain>${words}</span>`);
   // A missing page can be missing anywhere, so its links are written from the root.
   if (meta.lost) html = html.replaceAll(`"${up}`, '"/').replaceAll(`srcset="${up}`, 'srcset="/');
   for (const stray of new Set(strayNumbers(html.slice(html.indexOf("<main"))))) complain(meta.slug, `“${stray}” has no source`);
-  const page = meta.lost ? `${meta.slug}.html` : `work/${meta.slug}/index.html`;
-  if (checking) {
-    if (read(page) !== html) complain(meta.slug, `${page} is not what site/ makes; run node site/build.mjs`);
-  } else {
-    mkdirSync(dirname(join(root, page)), { recursive: true });
-    writeFileSync(join(root, page), html);
-    console.log(`${page}  ${(html.length / 1024).toFixed(0)} KB`);
-  }
+  write(meta.lost ? `${meta.slug}.html` : `${meta.folder}index.html`, html, meta.slug);
 }
+write("writing/feed.xml", feed(site.posts.map((slug) => posts.find((meta) => meta.slug === slug))), "feed");
 
 for (const key of Object.keys(facts)) if (!usedFacts.has(key)) complain("facts.json", `${key} is on no page`);
 if (complaints.length) {

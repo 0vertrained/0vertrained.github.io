@@ -1,0 +1,274 @@
+<!doctype html>
+<!-- Written by site/build.mjs from site/writing/one-agent.html. Change that one, and build again. -->
+<html lang="en" class="study">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>I built a nine-role agent team. One agent did the job. By Rami Martinez</title>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#94a3c2">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="A team of nine AI agents and one agent alone solved the same eleven real code changes. The team cost more than four times as much. Where the money went, and what I changed.">
+  <link rel="canonical" href="https://0vertrained.github.io/writing/one-agent/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://0vertrained.github.io/writing/one-agent/">
+  <meta property="og:title" content="I built a nine-role agent team. One agent did the job.">
+  <meta property="og:description" content="A team of nine AI agents and one agent alone solved the same eleven real code changes. The team cost more than four times as much. Where the money went, and what I changed.">
+  <meta property="og:image" content="https://0vertrained.github.io/assets/img/share/one-agent.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="I built a nine-role agent team. One agent did the job. A post by Rami Martinez">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-27">
+  <link rel="alternate" type="application/atom+xml" title="Rami Martinez" href="../feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"I built a nine-role agent team. One agent did the job.","description":"A team of nine AI agents and one agent alone solved the same eleven real code changes. The team cost more than four times as much. Where the money went, and what I changed.","datePublished":"2026-12-27","author":{"@type":"Person","name":"Rami Martinez","url":"https://0vertrained.github.io/"},"image":"https://0vertrained.github.io/assets/img/share/one-agent.jpg","mainEntityOfPage":"https://0vertrained.github.io/writing/one-agent/"}</script>
+  <link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/day.css">
+  <link rel="stylesheet" href="../../assets/css/study.css">
+  <link rel="preload" href="../../assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/writing.css">
+  <link rel="modulepreload" href="../../assets/js/day.js">
+  <link rel="modulepreload" href="../../assets/js/scene.js">
+  <link rel="modulepreload" href="../../assets/js/plaster.js">
+  <link rel="modulepreload" href="../../assets/js/sky.js">
+  <link rel="modulepreload" href="../../assets/js/skyline.js">
+  <link rel="modulepreload" href="../../assets/js/skyline-data.js">
+  <link rel="modulepreload" href="../../assets/js/land.js">
+  <link rel="modulepreload" href="../../assets/js/palette.js">
+  <script>
+    // From one page of the site to the next, the old one stays in view until this one's light is drawn (day.js).
+    (function (html) {
+      var shown = "::view-transition-new(root)", drawn = false;
+      html.classList.add("js");
+      window.arrive = function () { drawn = true; };
+      addEventListener("pagereveal", function (event) {
+        if (event.viewTransition && !drawn) event.viewTransition.ready.then(function () {
+          var wait = html.animate({ opacity: [0, 0] }, { duration: 1600, pseudoElement: shown, fill: "forwards" });
+          window.arrive = function () {
+            window.arrive = function () {};
+            html.animate({ opacity: [0, 1] }, { duration: 340, easing: "ease-out", pseudoElement: shown, fill: "forwards" });
+            wait.cancel();
+          };
+          if (drawn) window.arrive();
+          wait.finished.then(window.arrive, function () {});
+        }, function () {});
+      });
+    })(document.documentElement);
+  </script>
+  <noscript><style>video[data-play], [data-needs-js] { display: none !important }</style></noscript>
+  <script type="module" src="../../assets/js/day.js"></script>
+  <script type="module" src="../../assets/js/study.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the post</a>
+
+  <header class="top" data-top>
+    <div class="top__in">
+      <a class="top__name" href="../../">Rami Martinez<span class="top__clock" data-clock aria-hidden="true"></span></a>
+      <nav class="path" data-path aria-label="The work">
+        <svg class="path__line" viewBox="0 0 720 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="" vector-effect="non-scaling-stroke"></polyline></svg>
+        <ul class="path__stops">
+          <li><a href="../../work/ensemble/" data-at="2026-12-26T02:10:00-07:00"><b translate="no">Ensemble</b> <span>AI agent team</span></a></li>
+          <li><a href="../../work/caduceus/" data-at="2026-12-26T10:40:00-07:00"><b translate="no">Caduceus</b> <span>Insurance approvals</span></a></li>
+          <li><a href="../../work/switchyard/" data-at="2026-12-26T12:00:00-07:00"><b translate="no">Switchyard</b> <span>LLM gateway</span></a></li>
+          <li><a href="../../work/experience/" data-at="2026-12-26T16:18:00-07:00"><b>Experience</b> <span>Bank and hospital</span></a></li>
+          <li><a href="../../#writing" data-at="2026-12-26T16:49:00-07:00" aria-current="true"><b>Writing</b> <span>Three posts</span></a></li>
+          <li><a href="../../#more" data-at="2026-12-26T20:49:00-07:00"><b>More</b> <span>Tutor, robots, training</span></a></li>
+          <li><a href="../../#about" data-at="2026-12-27T07:32:00-07:00"><b>About</b> <span>How to reach me</span></a></li>
+        </ul>
+        <span class="path__sun" data-sun aria-hidden="true" hidden></span>
+      </nav>
+      <nav class="top__links" aria-label="Elsewhere">
+        <a href="https://github.com/0vertrained">GitHub</a>
+        <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+        <a href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      </nav>
+      <button class="top__menu" type="button" data-menu-open aria-haspopup="dialog">Menu</button>
+    </div>
+  </header>
+
+  <dialog class="menu" data-menu aria-label="Menu">
+    <div class="menu__head">
+      <p>Rami Martinez</p>
+      <button class="top__menu" type="button" data-menu-close>Close</button>
+    </div>
+    <ul class="menu__stops">
+      <li><a href="../../work/ensemble/"><time>2:10 am</time><span><b translate="no">Ensemble</b> A team of AI agents that writes software</span></a></li>
+      <li><a href="../../work/caduceus/"><time>10:40 am</time><span><b translate="no">Caduceus</b> An agent for insurance approvals</span></a></li>
+      <li><a href="../../work/switchyard/"><time>12:00 pm</time><span><b translate="no">Switchyard</b> An LLM gateway that tests which model to use</span></a></li>
+      <li><a href="../../work/experience/"><time>4:18 pm</time><span><b>Experience</b> A bank for four years, a hospital system for nearly five</span></a></li>
+      <li><a href="../../#writing" aria-current="true"><time>4:49 pm</time><span><b>Writing</b> Three posts, on agents, routers and a hospital</span></a></li>
+      <li><a href="../../#more"><time>8:49 pm</time><span><b>More</b> A tutor, robots that keep to their mission, and a training app</span></a></li>
+      <li><a href="../../#about"><time>7:32 am</time><span><b>About</b> Who I am, and how to reach me</span></a></li>
+    </ul>
+    <p class="menu__links">
+      <a href="../../">Front page</a>
+      <a href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+      <a href="https://github.com/0vertrained">GitHub</a>
+    </p>
+  </dialog>
+
+  <div class="day" data-day data-land="../../assets/img/land/">
+    <canvas class="stage" data-stage aria-hidden="true"></canvas>
+    <canvas class="front" data-front aria-hidden="true"></canvas>
+
+    <main class="page" id="main" data-page>
+      <article class="scene scene--study" data-scene data-word="ONE" data-at="2026-12-26T16:36:00-07:00" data-pan="-0.6" style="--flat: #e9ddd1" aria-labelledby="title">
+        <picture class="still"><source media="(max-width: 47.99rem)" srcset="../../assets/img/day/one-agent-narrow.webp"><img src="../../assets/img/day/one-agent.webp" alt="" loading="lazy" decoding="async"></picture>
+        <div class="wall" id="one-agent">
+          <header class="essay__head">
+            <h1 id="title"><span data-plain>I built a <span class="held">nine-role</span><span data-plain></span> agent team.</span> <span data-plain>One agent did the job.</span></h1>
+            <p class="essay__stand">Both solved the same eleven jobs with the same model, and the team’s bill was more than four times as high. This is where the money went, and what I changed.</p>
+            <p class="essay__by"><a href="../../#about">Rami Martinez</a> <time datetime="2026-12-27">December 27, 2026</time> <span>Four minutes to read</span></p>
+          </header>
+          <div class="essay">
+<section>
+<p>In November I started building a team of AI agents that writes software. You tell <a href="../../work/ensemble/" translate="no">Ensemble</a> what you want changed in your code. A product owner writes down what has to be true when it’s done. An architect designs it, a lead splits up the work, and two developers write it. Then a reviewer reads it, a tester tests it, somebody checks that it’s secure, and somebody writes the release note. They hand each other typed documents, and nobody grades their own work.</p>
+<p>It worked. For six weeks that hid the question I should have started with: would one agent have done just as well?</p>
+</section>
+
+<section>
+<h2>The same eleven jobs</h2>
+<p>So in December I gave both the same work: <button class="fact" type="button" popovertarget="source-ensemble-jobs">11</button> changes that people really made to open-source projects. A command-line library should suggest the right command when you misspell one. A parser should refuse a character that it lets through. The request says what a user would see, and the score comes from tests the agents never see.</p>
+<p>The one agent got the same model, the same tools and the same budget as the team. What it didn’t get was colleagues.</p>
+<p>Both solved <span class="held"><button class="fact" type="button" popovertarget="source-ensemble-solved">all 11</button>.</span> The team took <button class="fact" type="button" popovertarget="source-ensemble-cost-team">186</button> calls to the model and cost <span class="held"><button class="fact" type="button" popovertarget="source-ensemble-cost-team">$0.49</button>.</span> The agent took <button class="fact" type="button" popovertarget="source-ensemble-cost-alone">46</button> and cost <span class="held"><button class="fact" type="button" popovertarget="source-ensemble-cost-alone">$0.11</button>,</span> in a little over a third of the time.</p>
+<figure class="essay__figure" aria-labelledby="costs-title">
+  <p class="essay__name" id="costs-title">What each job cost</p>
+  <table class="costs" role="table">
+    <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">The job</th><th scope="col" role="columnheader" class="costs__alone">One agent</th><td class="costs__track" role="presentation"></td><th scope="col" role="columnheader" class="costs__team">The team</th></tr></thead>
+    <tbody role="rowgroup"><tr role="row"><th scope="row" role="rowheader">ron: keep a Some that has no parentheses</th><td class="costs__alone" role="cell">1.4¢</td><td class="costs__track" role="presentation"><i style="--a: 17.1; --b: 95.4"><b style="--at: 17.1"></b><b style="--at: 95.4"></b></i></td><td class="costs__team" role="cell">7.6¢</td></tr><tr role="row"><th scope="row" role="rowheader">click: suggest a command when a name is misspelled</th><td class="costs__alone" role="cell">1.7¢</td><td class="costs__track" role="presentation"><i style="--a: 21.6; --b: 94.9"><b style="--at: 21.6"></b><b style="--at: 94.9"></b></i></td><td class="costs__team" role="cell">7.6¢</td></tr><tr role="row"><th scope="row" role="rowheader">ron: refuse an unescaped apostrophe</th><td class="costs__alone" role="cell">1.2¢</td><td class="costs__track" role="presentation"><i style="--a: 14.7; --b: 68.4"><b style="--at: 14.7"></b><b style="--at: 68.4"></b></i></td><td class="costs__team" role="cell">5.5¢</td></tr><tr role="row"><th scope="row" role="rowheader">commander: keep the help option in its group</th><td class="costs__alone" role="cell">0.5¢</td><td class="costs__track" role="presentation"><i style="--a: 6.4; --b: 68.0"><b style="--at: 6.4"></b><b style="--at: 68.0"></b></i></td><td class="costs__team" role="cell">5.4¢</td></tr><tr role="row"><th scope="row" role="rowheader">click: drop color codes when color is off</th><td class="costs__alone" role="cell">2.4¢</td><td class="costs__track" role="presentation"><i style="--a: 29.8; --b: 64.5"><b style="--at: 29.8"></b><b style="--at: 64.5"></b></i></td><td class="costs__team" role="cell">5.2¢</td></tr><tr role="row"><th scope="row" role="rowheader">click: split a default into several values</th><td class="costs__alone" role="cell">1.3¢</td><td class="costs__track" role="presentation"><i style="--a: 15.7; --b: 61.4"><b style="--at: 15.7"></b><b style="--at: 61.4"></b></i></td><td class="costs__team" role="cell">4.9¢</td></tr><tr role="row"><th scope="row" role="rowheader">commander: move the inspector port on for IPv6</th><td class="costs__alone" role="cell">0.5¢</td><td class="costs__track" role="presentation"><i style="--a: 6.7; --b: 44.6"><b style="--at: 6.7"></b><b style="--at: 44.6"></b></i></td><td class="costs__team" role="cell">3.6¢</td></tr><tr role="row"><th scope="row" role="rowheader">commander: read placeholders in other scripts</th><td class="costs__alone" role="cell">0.5¢</td><td class="costs__track" role="presentation"><i style="--a: 6.1; --b: 34.5"><b style="--at: 6.1"></b><b style="--at: 34.5"></b></i></td><td class="costs__team" role="cell">2.8¢</td></tr><tr role="row"><th scope="row" role="rowheader">cobra: stop completion writing into os.Args</th><td class="costs__alone" role="cell">1.4¢</td><td class="costs__track" role="presentation"><i style="--a: 17.9; --b: 29.2"><b style="--at: 17.9"></b><b style="--at: 29.2"></b></i></td><td class="costs__team" role="cell">2.3¢</td></tr><tr role="row"><th scope="row" role="rowheader">cobra: refuse repeated arguments</th><td class="costs__alone" role="cell">0.3¢</td><td class="costs__track" role="presentation"><i style="--a: 3.9; --b: 29.1"><b style="--at: 3.9"></b><b style="--at: 29.1"></b></i></td><td class="costs__team" role="cell">2.3¢</td></tr><tr role="row"><th scope="row" role="rowheader">click: keep a type’s own error message</th><td class="costs__alone" role="cell">0.2¢</td><td class="costs__track" role="presentation"><i style="--a: 3.0; --b: 26.8"><b style="--at: 3.0"></b><b style="--at: 26.8"></b></i></td><td class="costs__team" role="cell">2.1¢</td></tr></tbody>
+  </table>
+  <figcaption>Cents at list price, from <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/switchyard.json">the gateway’s ledger of that run</a>. Each job was done once by either.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>Where the money went</h2>
+<p>Everybody on a team has to find their feet. The architect reads the code to design the change, the developer reads it again to make it, and the reviewer reads it again to judge it. The team got through <button class="fact" type="button" popovertarget="source-ensemble-cost-team">3.2 million</button> tokens, and the agent <span class="held"><button class="fact" type="button" popovertarget="source-ensemble-cost-alone">0.6 million</button>.</span> The architect’s calls alone came to <span class="held"><button class="fact" type="button" popovertarget="source-ensemble-cost-architect">$0.16</button>.</span> That’s more than the agent spent on all eleven jobs.</p>
+<p>The whole team also turned out for changes as small as <span class="held"><button class="fact" type="button" popovertarget="source-ensemble-two-lines">two lines</button>,</span> and that was my doing. My harness judged the size of a job by how many requirements it had. A thorough product owner writes a lot of requirements, so every job looked big.</p>
+</section>
+
+<section>
+<h2>What I changed</h2>
+<p>Now every job goes to one agent first, with a reviewer behind it. The team is still there. It gets the job when the change passes <button class="fact" type="button" popovertarget="source-ensemble-limit">200</button> lines, when the project’s tests keep failing, when the reviewer keeps asking for changes, or when the agent says it’s too much. Done that way, the same eleven jobs cost <span class="held"><button class="fact" type="button" popovertarget="source-ensemble-cost-now">$0.23</button>,</span> with the reviewer included.</p>
+<p>Then I gave it sixteen new ones. It solved <button class="fact" type="button" popovertarget="source-ensemble-sixteen">fourteen</button> and gave up on two. Those two taught me the most.</p>
+<p>In the first, the agent’s change passed every test the project had, at the first try. Only four tests failed, and the agent had written those itself, for a property that the library doesn’t have. My harness showed it the failures and never said that they were only its own.</p>
+<p>In the second, the team had a change that passed every test from the start. The reviewer sent it back three times over things it hadn’t seen proven, and never named an input that came out wrong. Then the rounds ran out, and the work was thrown away. I still don’t know whether it was right.</p>
+<p>The whole team had already had its turn at both, so more agents wouldn’t have helped. What needed mending was the part I’d written. Now the harness tells an agent when nothing fails but its own tests. And a reviewer who wants to hold work up has to show what’s wrong: what goes in, what comes out, and what should.</p>
+<p>After that I ran every real change I had, old and new, in one go. It solved <span class="held"><button class="fact" type="button" popovertarget="source-ensemble-public">27 of 27</button>,</span> for <span class="held"><button class="fact" type="button" popovertarget="source-ensemble-public-cost">$0.62</button>.</span></p>
+<figure class="essay__figure essay__figure--bricks" aria-labelledby="bricks-title">
+  <div class="bricks">
+    <div class="bricks__key">
+      <p class="essay__name" id="bricks-title"><span data-plain>All 27</span> real changes in one run. Every brick is one call to the model, and every stack is a job.</p>
+      <ul><li class="brick--agent">The agent</li><li class="brick--reviewer">Its reviewer</li><li class="brick--team">The team</li></ul>
+    </div>
+    <svg viewBox="-2 0 1075 468.5" preserveAspectRatio="none" role="img" aria-label="Twenty-seven stacks of bricks. In twenty-six of them one agent and its reviewer needed between three and twenty-six calls. The last one is more than twice as high as any other: forty calls by the agent and its reviewer, and fifteen by the team on top."><defs><g id="brick-agent" class="brick brick--agent"><rect width="31" height="7" rx="1.2"/><path d="M1 .7H30"/></g><g id="brick-reviewer" class="brick brick--reviewer"><rect width="31" height="7" rx="1.2"/><path d="M1 .7H30"/></g><g id="brick-team" class="brick brick--team"><rect width="31" height="7" rx="1.2"/><path d="M1 .7H30"/></g></defs><g><title>Suggest commands for a misspelled command name: 10 calls</title><use href="#brick-agent" x="-0.90" y="460.0"/><use href="#brick-agent" x="0.45" y="451.5"/><use href="#brick-agent" x="-0.45" y="443.0"/><use href="#brick-agent" x="0.90" y="434.5"/><use href="#brick-agent" x="0.00" y="426.0"/><use href="#brick-agent" x="-0.90" y="417.5"/><use href="#brick-agent" x="0.45" y="409.0"/><use href="#brick-agent" x="-0.45" y="400.5"/><use href="#brick-agent" x="0.90" y="392.0"/><use href="#brick-reviewer" x="0.00" y="383.5"/></g><g><title>A string in default_map is not split for options that take several values: 7 calls</title><use href="#brick-agent" x="40.00" y="460.0"/><use href="#brick-agent" x="39.10" y="451.5"/><use href="#brick-agent" x="40.45" y="443.0"/><use href="#brick-reviewer" x="39.55" y="434.5"/><use href="#brick-reviewer" x="40.90" y="426.0"/><use href="#brick-agent" x="40.00" y="417.5"/><use href="#brick-reviewer" x="39.10" y="409.0"/></g><g><title>A parameter type function's error message is thrown away: 3 calls</title><use href="#brick-agent" x="80.90" y="460.0"/><use href="#brick-agent" x="80.00" y="451.5"/><use href="#brick-reviewer" x="79.10" y="443.0"/></g><g><title>prompt and confirm keep color codes when color is off: 5 calls</title><use href="#brick-agent" x="119.55" y="460.0"/><use href="#brick-agent" x="120.90" y="451.5"/><use href="#brick-agent" x="120.00" y="443.0"/><use href="#brick-reviewer" x="119.10" y="434.5"/><use href="#brick-reviewer" x="120.45" y="426.0"/></g><g><title>Shell completion writes into os.Args: 7 calls</title><use href="#brick-agent" x="160.45" y="460.0"/><use href="#brick-agent" x="159.55" y="451.5"/><use href="#brick-agent" x="160.90" y="443.0"/><use href="#brick-agent" x="160.00" y="434.5"/><use href="#brick-agent" x="159.10" y="426.0"/><use href="#brick-reviewer" x="160.45" y="417.5"/><use href="#brick-reviewer" x="159.55" y="409.0"/></g><g><title>A validator that refuses repeated arguments: 3 calls</title><use href="#brick-agent" x="199.10" y="460.0"/><use href="#brick-agent" x="200.45" y="451.5"/><use href="#brick-reviewer" x="199.55" y="443.0"/></g><g><title>The help option leaves its group when one of its flags is taken: 4 calls</title><use href="#brick-agent" x="240.00" y="460.0"/><use href="#brick-agent" x="239.10" y="451.5"/><use href="#brick-agent" x="240.45" y="443.0"/><use href="#brick-reviewer" x="239.55" y="434.5"/></g><g><title>The inspector port is not moved on for an IPv6 host: 5 calls</title><use href="#brick-agent" x="280.90" y="460.0"/><use href="#brick-agent" x="280.00" y="451.5"/><use href="#brick-reviewer" x="279.10" y="443.0"/><use href="#brick-reviewer" x="280.45" y="434.5"/><use href="#brick-reviewer" x="279.55" y="426.0"/></g><g><title>Option placeholders in other scripts are not recognised as variadic: 3 calls</title><use href="#brick-agent" x="319.55" y="460.0"/><use href="#brick-agent" x="320.90" y="451.5"/><use href="#brick-reviewer" x="320.00" y="443.0"/></g><g><title>reduce and sortBy evaluate their third argument in the wrong scope: 12 calls</title><use href="#brick-agent" x="360.45" y="460.0"/><use href="#brick-agent" x="359.55" y="451.5"/><use href="#brick-agent" x="360.90" y="443.0"/><use href="#brick-agent" x="360.00" y="434.5"/><use href="#brick-agent" x="359.10" y="426.0"/><use href="#brick-agent" x="360.45" y="417.5"/><use href="#brick-agent" x="359.55" y="409.0"/><use href="#brick-agent" x="360.90" y="400.5"/><use href="#brick-agent" x="360.00" y="392.0"/><use href="#brick-reviewer" x="359.10" y="383.5"/><use href="#brick-agent" x="360.45" y="375.0"/><use href="#brick-reviewer" x="359.55" y="366.5"/></g><g><title>Let DisableBuiltin hide the $env variable: 26 calls</title><use href="#brick-agent" x="399.10" y="460.0"/><use href="#brick-agent" x="400.45" y="451.5"/><use href="#brick-agent" x="399.55" y="443.0"/><use href="#brick-agent" x="400.90" y="434.5"/><use href="#brick-agent" x="400.00" y="426.0"/><use href="#brick-agent" x="399.10" y="417.5"/><use href="#brick-agent" x="400.45" y="409.0"/><use href="#brick-agent" x="399.55" y="400.5"/><use href="#brick-agent" x="400.90" y="392.0"/><use href="#brick-agent" x="400.00" y="383.5"/><use href="#brick-agent" x="399.10" y="375.0"/><use href="#brick-reviewer" x="400.45" y="366.5"/><use href="#brick-agent" x="399.55" y="358.0"/><use href="#brick-agent" x="400.90" y="349.5"/><use href="#brick-agent" x="400.00" y="341.0"/><use href="#brick-agent" x="399.10" y="332.5"/><use href="#brick-agent" x="400.45" y="324.0"/><use href="#brick-agent" x="399.55" y="315.5"/><use href="#brick-agent" x="400.90" y="307.0"/><use href="#brick-agent" x="400.00" y="298.5"/><use href="#brick-agent" x="399.10" y="290.0"/><use href="#brick-agent" x="400.45" y="281.5"/><use href="#brick-agent" x="399.55" y="273.0"/><use href="#brick-agent" x="400.90" y="264.5"/><use href="#brick-reviewer" x="400.00" y="256.0"/><use href="#brick-reviewer" x="399.10" y="247.5"/></g><g><title>groupBy with a key Go cannot compare fails obscurely: 10 calls</title><use href="#brick-agent" x="440.00" y="460.0"/><use href="#brick-agent" x="439.10" y="451.5"/><use href="#brick-agent" x="440.45" y="443.0"/><use href="#brick-agent" x="439.55" y="434.5"/><use href="#brick-agent" x="440.90" y="426.0"/><use href="#brick-reviewer" x="440.00" y="417.5"/><use href="#brick-agent" x="439.10" y="409.0"/><use href="#brick-reviewer" x="440.45" y="400.5"/><use href="#brick-agent" x="439.55" y="392.0"/><use href="#brick-reviewer" x="440.90" y="383.5"/></g><g><title>An empty sequence item takes the next key of its map: 8 calls</title><use href="#brick-agent" x="480.90" y="460.0"/><use href="#brick-agent" x="480.00" y="451.5"/><use href="#brick-agent" x="479.10" y="443.0"/><use href="#brick-reviewer" x="480.45" y="434.5"/><use href="#brick-reviewer" x="479.55" y="426.0"/><use href="#brick-agent" x="480.90" y="417.5"/><use href="#brick-agent" x="480.00" y="409.0"/><use href="#brick-reviewer" x="479.10" y="400.5"/></g><g><title>OmitZero panics on an embedded unexported struct: 7 calls</title><use href="#brick-agent" x="519.55" y="460.0"/><use href="#brick-agent" x="520.90" y="451.5"/><use href="#brick-agent" x="520.00" y="443.0"/><use href="#brick-agent" x="519.10" y="434.5"/><use href="#brick-agent" x="520.45" y="426.0"/><use href="#brick-reviewer" x="519.55" y="417.5"/><use href="#brick-reviewer" x="520.90" y="409.0"/></g><g><title>An abbreviation with an empty definition is marked up after inline elements: 4 calls</title><use href="#brick-agent" x="560.45" y="460.0"/><use href="#brick-agent" x="559.55" y="451.5"/><use href="#brick-reviewer" x="560.90" y="443.0"/><use href="#brick-reviewer" x="560.00" y="434.5"/></g><g><title>codehilite writes the language name into HTML unescaped: 6 calls</title><use href="#brick-agent" x="599.10" y="460.0"/><use href="#brick-agent" x="600.45" y="451.5"/><use href="#brick-agent" x="599.55" y="443.0"/><use href="#brick-reviewer" x="600.90" y="434.5"/><use href="#brick-reviewer" x="600.00" y="426.0"/><use href="#brick-reviewer" x="599.10" y="417.5"/></g><g><title>The table of contents fails on a heading with a valueless data-toc-label: 4 calls</title><use href="#brick-agent" x="640.00" y="460.0"/><use href="#brick-agent" x="639.10" y="451.5"/><use href="#brick-agent" x="640.45" y="443.0"/><use href="#brick-reviewer" x="639.55" y="434.5"/></g><g><title>An unescaped apostrophe is accepted as a char and a byte literal: 9 calls</title><use href="#brick-agent" x="680.90" y="460.0"/><use href="#brick-agent" x="680.00" y="451.5"/><use href="#brick-agent" x="679.10" y="443.0"/><use href="#brick-agent" x="680.45" y="434.5"/><use href="#brick-agent" x="679.55" y="426.0"/><use href="#brick-agent" x="680.90" y="417.5"/><use href="#brick-agent" x="680.00" y="409.0"/><use href="#brick-agent" x="679.10" y="400.5"/><use href="#brick-reviewer" x="680.45" y="392.0"/></g><g><title>implicit_some drops a Some that has no parentheses: 11 calls</title><use href="#brick-agent" x="719.55" y="460.0"/><use href="#brick-agent" x="720.90" y="451.5"/><use href="#brick-agent" x="720.00" y="443.0"/><use href="#brick-agent" x="719.10" y="434.5"/><use href="#brick-agent" x="720.45" y="426.0"/><use href="#brick-agent" x="719.55" y="417.5"/><use href="#brick-agent" x="720.90" y="409.0"/><use href="#brick-agent" x="720.00" y="400.5"/><use href="#brick-reviewer" x="719.10" y="392.0"/><use href="#brick-reviewer" x="720.45" y="383.5"/><use href="#brick-reviewer" x="719.55" y="375.0"/></g><g><title>BEGIN TRANSACTION is split as if it began a block: 7 calls</title><use href="#brick-agent" x="760.45" y="460.0"/><use href="#brick-agent" x="759.55" y="451.5"/><use href="#brick-agent" x="760.90" y="443.0"/><use href="#brick-agent" x="760.00" y="434.5"/><use href="#brick-agent" x="759.10" y="426.0"/><use href="#brick-reviewer" x="760.45" y="417.5"/><use href="#brick-reviewer" x="759.55" y="409.0"/></g><g><title>An option for more compact reindented output: 3 calls</title><use href="#brick-agent" x="799.10" y="460.0"/><use href="#brick-agent" x="800.45" y="451.5"/><use href="#brick-reviewer" x="799.55" y="443.0"/></g><g><title>The real name of a name with more than two dotted parts is wrong: 6 calls</title><use href="#brick-agent" x="840.00" y="460.0"/><use href="#brick-agent" x="839.10" y="451.5"/><use href="#brick-agent" x="840.45" y="443.0"/><use href="#brick-agent" x="839.55" y="434.5"/><use href="#brick-reviewer" x="840.90" y="426.0"/><use href="#brick-reviewer" x="840.00" y="417.5"/></g><g><title>Python and PHP output can be broken out of with a backslash: 4 calls</title><use href="#brick-agent" x="880.90" y="460.0"/><use href="#brick-agent" x="880.00" y="451.5"/><use href="#brick-agent" x="879.10" y="443.0"/><use href="#brick-reviewer" x="880.45" y="434.5"/></g><g><title>withBase and withoutBase take a path for its base by its first letters: 4 calls</title><use href="#brick-agent" x="919.55" y="460.0"/><use href="#brick-agent" x="920.90" y="451.5"/><use href="#brick-agent" x="920.00" y="443.0"/><use href="#brick-reviewer" x="919.10" y="434.5"/></g><g><title>withoutBase can leave a protocol-relative URL: 3 calls</title><use href="#brick-agent" x="960.45" y="460.0"/><use href="#brick-agent" x="959.55" y="451.5"/><use href="#brick-reviewer" x="960.90" y="443.0"/></g><g><title>A blank line after an empty map value is doubled: 14 calls</title><use href="#brick-agent" x="999.10" y="460.0"/><use href="#brick-agent" x="1000.45" y="451.5"/><use href="#brick-agent" x="999.55" y="443.0"/><use href="#brick-agent" x="1000.90" y="434.5"/><use href="#brick-agent" x="1000.00" y="426.0"/><use href="#brick-agent" x="999.10" y="417.5"/><use href="#brick-agent" x="1000.45" y="409.0"/><use href="#brick-agent" x="999.55" y="400.5"/><use href="#brick-agent" x="1000.90" y="392.0"/><use href="#brick-agent" x="1000.00" y="383.5"/><use href="#brick-agent" x="999.10" y="375.0"/><use href="#brick-agent" x="1000.45" y="366.5"/><use href="#brick-reviewer" x="999.55" y="358.0"/><use href="#brick-reviewer" x="1000.90" y="349.5"/></g><g><title>A flow collection key after a blank line or a comment is not read: 55 calls</title><use href="#brick-agent" x="1040.00" y="460.0"/><use href="#brick-agent" x="1039.10" y="451.5"/><use href="#brick-agent" x="1040.45" y="443.0"/><use href="#brick-agent" x="1039.55" y="434.5"/><use href="#brick-agent" x="1040.90" y="426.0"/><use href="#brick-agent" x="1040.00" y="417.5"/><use href="#brick-agent" x="1039.10" y="409.0"/><use href="#brick-agent" x="1040.45" y="400.5"/><use href="#brick-agent" x="1039.55" y="392.0"/><use href="#brick-agent" x="1040.90" y="383.5"/><use href="#brick-agent" x="1040.00" y="375.0"/><use href="#brick-agent" x="1039.10" y="366.5"/><use href="#brick-agent" x="1040.45" y="358.0"/><use href="#brick-agent" x="1039.55" y="349.5"/><use href="#brick-reviewer" x="1040.90" y="341.0"/><use href="#brick-reviewer" x="1040.00" y="332.5"/><use href="#brick-agent" x="1039.10" y="324.0"/><use href="#brick-agent" x="1040.45" y="315.5"/><use href="#brick-agent" x="1039.55" y="307.0"/><use href="#brick-agent" x="1040.90" y="298.5"/><use href="#brick-agent" x="1040.00" y="290.0"/><use href="#brick-agent" x="1039.10" y="281.5"/><use href="#brick-agent" x="1040.45" y="273.0"/><use href="#brick-agent" x="1039.55" y="264.5"/><use href="#brick-reviewer" x="1040.90" y="256.0"/><use href="#brick-reviewer" x="1040.00" y="247.5"/><use href="#brick-agent" x="1039.10" y="239.0"/><use href="#brick-agent" x="1040.45" y="230.5"/><use href="#brick-agent" x="1039.55" y="222.0"/><use href="#brick-agent" x="1040.90" y="213.5"/><use href="#brick-agent" x="1040.00" y="205.0"/><use href="#brick-agent" x="1039.10" y="196.5"/><use href="#brick-agent" x="1040.45" y="188.0"/><use href="#brick-agent" x="1039.55" y="179.5"/><use href="#brick-agent" x="1040.90" y="171.0"/><use href="#brick-agent" x="1040.00" y="162.5"/><use href="#brick-agent" x="1039.10" y="154.0"/><use href="#brick-agent" x="1040.45" y="145.5"/><use href="#brick-reviewer" x="1039.55" y="137.0"/><use href="#brick-reviewer" x="1040.90" y="128.5"/><use href="#brick-team" x="1040.00" y="120.0"/><use href="#brick-team" x="1039.10" y="111.5"/><use href="#brick-team" x="1040.45" y="103.0"/><use href="#brick-team" x="1039.55" y="94.5"/><use href="#brick-team" x="1040.90" y="86.0"/><use href="#brick-team" x="1040.00" y="77.5"/><use href="#brick-team" x="1039.10" y="69.0"/><use href="#brick-team" x="1040.45" y="60.5"/><use href="#brick-team" x="1039.55" y="52.0"/><use href="#brick-team" x="1040.90" y="43.5"/><use href="#brick-team" x="1040.00" y="35.0"/><use href="#brick-team" x="1039.10" y="26.5"/><use href="#brick-team" x="1040.45" y="18.0"/><use href="#brick-team" x="1039.55" y="9.5"/><use href="#brick-team" x="1040.90" y="1.0"/></g></svg>
+  </div>
+  <figcaption>From <a href="https://github.com/0vertrained/Ensemble/tree/live-runs/runs/20261227-052519-benchmark11">the run’s own logs</a>, in the order the calls came. The jobs stand in the order of the benchmark’s list.</figcaption>
+</figure>
+<p>One agent and its reviewer did all but one of them. The tall stack is the one that went to the team, and even that says more about my harness than about the job. The agent’s change passed every test from its fourth try on, and its reviewer went on saying that the tests failed. So the team was called in and did the job over. <button class="fact" type="button" popovertarget="source-ensemble-tall">A third</button> of what the whole run cost went into that one stack.</p>
+</section>
+
+<section>
+<h2>What this doesn’t show</h2>
+<p>That teams of agents are a bad idea. These changes are small and described in full. Each was done once each way, the model may have seen some of them in training, and I mended the harness on the same jobs I score it with. On bigger or vaguer work, an architect may well earn those sixteen cents.</p>
+</section>
+
+<section>
+<h2>Before you build one</h2>
+<p>Build the one agent first, and keep it as the thing to beat. I did it the other way round.</p>
+<p>Then spend on the checks. The most useful part of Ensemble isn’t an agent. It’s the code that tries every change against the project’s own tests, reads the result itself, keeps an agent away from files it has no business in, and stops at a limit. One agent gets all of that with nobody else on the team.</p>
+<p>And add a role when you can name a mistake that it catches and nothing else does. The reviewer has earned its place that way. In the last run it sent back <button class="fact" type="button" popovertarget="source-ensemble-sent-back">three</button> real defects, and they were mended before anything landed. I can’t say that of the other seven yet.</p>
+</section>
+          <section class="essay__end"><p>Think I’ve got something wrong? <a href="https://www.linkedin.com/in/rami-m-2931099b">Tell me on LinkedIn</a>.</p></section>
+          </div>
+        </div>
+      </article>
+
+      <section class="scene scene--next" data-scene data-word="ROUTER" data-at="2026-12-26T16:46:00-07:00" data-pan="-0.4" style="--flat: #e6d1c6" data-down aria-labelledby="next-title">
+        <div class="scene__gap"><picture class="still"><source media="(max-width: 47.99rem)" srcset="../../assets/img/day/router-narrow.webp"><img src="../../assets/img/day/router.webp" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="wall" id="next">
+          <div class="next next--post">
+            <h2 id="next-title"><span class="said">Next: the second post. </span><a href="../../writing/router/">The router I didn’t ship.</a></h2>
+            <div>
+              <p class="lede">I built a gateway to send every prompt to the cheapest model that could answer it. Then I worked out what a perfect one would be worth.</p>
+              <div class="acts">
+                <a class="button button--main" href="../../writing/router/">Read it</a>
+                <a class="button" href="../../#writing">All three posts</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <div class="source" popover id="source-ensemble-jobs">
+      <p>Merged changes to click, cobra, commander.js and ron, taken from just before each was made. Every request says what a user would see, and hidden checks score the result.</p>
+      <p><b>What it doesn’t say</b> Each is one change to a few files. The model may have seen some of them in training.</p>
+      <p class="source__foot"><span>December 25 and 26, 2026</span> <a href="https://github.com/0vertrained/Ensemble/tree/main/benchmarks">The jobs and their checks</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-solved">
+      <p>Jobs solved each of the three ways: by the team, by one agent alone, and by one agent with a reviewer. A job is solved when every hidden check passes, 23 checks in all.</p>
+      <p><b>What it doesn’t say</b> Each job was done once each way.</p>
+      <p class="source__foot"><span>December 25 and 26, 2026</span> <a href="../../ensemble/results/">Every benchmark so far</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-cost-team">
+      <p>What the team of nine spent on the 11 jobs: 186 calls to Claude Haiku 5.5 and 3,198,583 tokens, at list price.</p>
+      <p class="source__foot"><span>December 25, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt">The report</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-cost-alone">
+      <p>What one agent alone spent on the same 11 jobs: 46 calls to the same model and 581,107 tokens, at list price.</p>
+      <p class="source__foot"><span>December 25, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt">The report</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-cost-architect">
+      <p>The architect’s share of what the team spent: 50 calls and $0.155, by Switchyard’s ledger, split by role.</p>
+      <p class="source__foot"><span>December 25, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/switchyard.json">The ledger</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-two-lines">
+      <p>The smallest changes the whole team worked on. The harness sent every job to the whole team then: it sized a job by how many criteria it had, which says more about who wrote them.</p>
+      <p class="source__foot"><span>December 25, 2026</span> <a href="https://github.com/0vertrained/Ensemble#known-limits">What it says now</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-limit">
+      <p>A change longer than this, its tests not counted, goes to the team whatever the agent says.</p>
+      <p><b>What it doesn’t say</b> It is a guess. No change to one of the benchmark’s jobs has come to 100 lines so far.</p>
+      <p class="source__foot"><a href="https://github.com/0vertrained/Ensemble#how-it-works">How the hand-over works</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-cost-now">
+      <p>What the 11 jobs cost with one agent first and a reviewer after it: 89 calls and 1,280,765 tokens. Ten were done by one agent. The eleventh went to the team over a mistake in the harness, since fixed.</p>
+      <p class="source__foot"><span>December 26, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261226-214638-benchmark8/summary.txt">The report</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-sixteen">
+      <p>Of the 16 other real changes in the benchmark, solved the first time it had them, all by one agent and a reviewer. The two it gave up on are both in a YAML library, and took $0.35 of the run’s $0.54.</p>
+      <p><b>What it doesn’t say</b> Work that isn’t approved isn’t scored, so nobody knows whether those two changes were right.</p>
+      <p class="source__foot"><span>December 27, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261227-004600-benchmark9/summary.txt">The report</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-public">
+      <p>Every real change in the benchmark, from ten public projects, done in one run: 26 by one agent and a reviewer, one by the team. All 55 hidden checks passed.</p>
+      <p><b>What it doesn’t say</b> Each job was done once. Earlier that day two of them had failed, and what they showed was fixed in the harness before this run.</p>
+      <p class="source__foot"><span>December 27, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261227-052519-benchmark11/summary.txt">The report</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-public-cost">
+      <p>What the 27 jobs cost: 240 calls to Claude Haiku 5.5 and 3,629,065 tokens, at list price. The one that went to the team took a third of it.</p>
+      <p class="source__foot"><span>December 27, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261227-052519-benchmark11/switchyard.json">The ledger</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-tall">
+      <p>The job that went to the team took 55 of the run’s 240 calls and $0.21 of its $0.62. The team made 15 of those calls. The other 40 had gone before, to the agent and its reviewer.</p>
+      <p class="source__foot"><span>December 27, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261227-052519-benchmark11/switchyard.json">The ledger</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-sent-back">
+      <p>In the run of all 27 the reviewer sent work back in six jobs. Three times it was for a defect in the code, which was then mended.</p>
+      <p><b>What it doesn’t say</b> What a reviewer says isn’t checked, and it can be wrong. In one job of that run it was.</p>
+      <p class="source__foot"><span>December 27, 2026</span> <a href="https://github.com/0vertrained/Ensemble#known-limits">Known limits</a></p>
+    </div>
+    </main>
+
+    <footer class="colophon page" style="--flat: #e6d1c6">
+      <div class="colophon__in">
+        <p>Press a number with a dotted line under it to see how it was measured. <span class="live">The light is Santa Fe’s at the hour over the page, on December 26, 2026, worked out in your browser.</span><span class="stills">The pictures are stills of December 26, 2026 in Santa Fe. In a browser that can draw it, the light is live.</span> <a href="../../#about">Who I am, and how to reach me</a>.</p>
+        <p>© 2026 Rami Martinez. Nothing about your visit is tracked.</p>
+        <button type="button" data-track-toggle hidden>Show what a computer picks out of the view</button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

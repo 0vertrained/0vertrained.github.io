@@ -1,0 +1,55 @@
+---
+{
+  "scene": "one-agent",
+  "next": "router",
+  "sky": "#94a3c2",
+  "date": "2026-12-27",
+  "title": "I built a nine-role agent team. One agent did the job.",
+  "stand": "Both solved the same eleven jobs with the same model, and the team’s bill was more than four times as high. This is where the money went, and what I changed.",
+  "description": "A team of nine AI agents and one agent alone solved the same eleven real code changes. The team cost more than four times as much. Where the money went, and what I changed.",
+  "share": "share/one-agent.jpg",
+  "shareAlt": "I built a nine-role agent team. One agent did the job. A post by Rami Martinez"
+}
+---
+<section>
+<p>In November I started building a team of AI agents that writes software. You tell <a href="../../work/ensemble/" translate="no">Ensemble</a> what you want changed in your code. A product owner writes down what has to be true when it’s done. An architect designs it, a lead splits up the work, and two developers write it. Then a reviewer reads it, a tester tests it, somebody checks that it’s secure, and somebody writes the release note. They hand each other typed documents, and nobody grades their own work.</p>
+<p>It worked. For six weeks that hid the question I should have started with: would one agent have done just as well?</p>
+</section>
+
+<section>
+<h2>The same eleven jobs</h2>
+<p>So in December I gave both the same work: [[11|ensemble.jobs]] changes that people really made to open-source projects. A command-line library should suggest the right command when you misspell one. A parser should refuse a character that it lets through. The request says what a user would see, and the score comes from tests the agents never see.</p>
+<p>The one agent got the same model, the same tools and the same budget as the team. What it didn’t get was colleagues.</p>
+<p>Both solved [[all 11|ensemble.solved]]. The team took [[186|ensemble.cost.team]] calls to the model and cost [[$0.49|ensemble.cost.team]]. The agent took [[46|ensemble.cost.alone]] and cost [[$0.11|ensemble.cost.alone]], in a little over a third of the time.</p>
+{{costs}}
+</section>
+
+<section>
+<h2>Where the money went</h2>
+<p>Everybody on a team has to find their feet. The architect reads the code to design the change, the developer reads it again to make it, and the reviewer reads it again to judge it. The team got through [[3.2 million|ensemble.cost.team]] tokens, and the agent [[0.6 million|ensemble.cost.alone]]. The architect’s calls alone came to [[$0.16|ensemble.cost.architect]]. That’s more than the agent spent on all eleven jobs.</p>
+<p>The whole team also turned out for changes as small as [[two lines|ensemble.two-lines]], and that was my doing. My harness judged the size of a job by how many requirements it had. A thorough product owner writes a lot of requirements, so every job looked big.</p>
+</section>
+
+<section>
+<h2>What I changed</h2>
+<p>Now every job goes to one agent first, with a reviewer behind it. The team is still there. It gets the job when the change passes [[200|ensemble.limit]] lines, when the project’s tests keep failing, when the reviewer keeps asking for changes, or when the agent says it’s too much. Done that way, the same eleven jobs cost [[$0.23|ensemble.cost.now]], with the reviewer included.</p>
+<p>Then I gave it sixteen new ones. It solved [[fourteen|ensemble.sixteen]] and gave up on two. Those two taught me the most.</p>
+<p>In the first, the agent’s change passed every test the project had, at the first try. Only four tests failed, and the agent had written those itself, for a property that the library doesn’t have. My harness showed it the failures and never said that they were only its own.</p>
+<p>In the second, the team had a change that passed every test from the start. The reviewer sent it back three times over things it hadn’t seen proven, and never named an input that came out wrong. Then the rounds ran out, and the work was thrown away. I still don’t know whether it was right.</p>
+<p>The whole team had already had its turn at both, so more agents wouldn’t have helped. What needed mending was the part I’d written. Now the harness tells an agent when nothing fails but its own tests. And a reviewer who wants to hold work up has to show what’s wrong: what goes in, what comes out, and what should.</p>
+<p>After that I ran every real change I had, old and new, in one go. It solved [[27 of 27|ensemble.public]], for [[$0.62|ensemble.public.cost]].</p>
+{{bricks}}
+<p>One agent and its reviewer did all but one of them. The tall stack is the one that went to the team, and even that says more about my harness than about the job. The agent’s change passed every test from its fourth try on, and its reviewer went on saying that the tests failed. So the team was called in and did the job over. [[A third|ensemble.tall]] of what the whole run cost went into that one stack.</p>
+</section>
+
+<section>
+<h2>What this doesn’t show</h2>
+<p>That teams of agents are a bad idea. These changes are small and described in full. Each was done once each way, the model may have seen some of them in training, and I mended the harness on the same jobs I score it with. On bigger or vaguer work, an architect may well earn those sixteen cents.</p>
+</section>
+
+<section>
+<h2>Before you build one</h2>
+<p>Build the one agent first, and keep it as the thing to beat. I did it the other way round.</p>
+<p>Then spend on the checks. The most useful part of Ensemble isn’t an agent. It’s the code that tries every change against the project’s own tests, reads the result itself, keeps an agent away from files it has no business in, and stops at a limit. One agent gets all of that with nobody else on the team.</p>
+<p>And add a role when you can name a mistake that it catches and nothing else does. The reviewer has earned its place that way. In the last run it sent back [[three|ensemble.sent-back]] real defects, and they were mended before anything landed. I can’t say that of the other seven yet.</p>
+</section>

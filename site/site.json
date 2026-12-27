@@ -34,6 +34,14 @@
       "menu": "A bank for four years, a hospital system for nearly five"
     },
     {
+      "id": "writing",
+      "name": "Writing",
+      "what": "Three posts",
+      "at": "2026-12-26T16:49:00-07:00",
+      "time": "4:49 pm",
+      "menu": "Three posts, on agents, routers and a hospital"
+    },
+    {
       "id": "more",
       "name": "More",
       "what": "Tutor, robots, training",
@@ -44,7 +52,7 @@
     {
       "id": "about",
       "name": "About",
-      "what": "And how to reach me",
+      "what": "How to reach me",
       "at": "2026-12-27T07:32:00-07:00",
       "time": "7:32 am",
       "menu": "Who I am, and how to reach me"
@@ -79,6 +87,27 @@
       "pan": -0.2,
       "flat": "#e9e2d9",
       "still": "experience"
+    },
+    "one-agent": {
+      "word": "ONE",
+      "at": "2026-12-26T16:36:00-07:00",
+      "pan": -0.6,
+      "flat": "#e9ddd1",
+      "still": "one-agent"
+    },
+    "router": {
+      "word": "ROUTER",
+      "at": "2026-12-26T16:46:00-07:00",
+      "pan": -0.4,
+      "flat": "#e6d1c6",
+      "still": "router"
+    },
+    "hospital": {
+      "word": "TRUST",
+      "at": "2026-12-26T16:50:00-07:00",
+      "pan": -0.2,
+      "flat": "#bfa3a8",
+      "still": "hospital"
     },
     "astrolabe": {
       "word": "ASTROLABE",
@@ -148,6 +177,20 @@
       "link": "work/experience/",
       "act": "Read about the work"
     },
+    "router": {
+      "name": "the second post",
+      "finding": "The router I didn’t ship.",
+      "line": "I built a gateway to send every prompt to the cheapest model that could answer it. Then I worked out what a perfect one would be worth.",
+      "link": "writing/router/",
+      "act": "Read it"
+    },
+    "hospital": {
+      "name": "the third post",
+      "finding": "What {{plain 600}} hospital staff taught me about AI interfaces",
+      "line": "Before I built software I taught clinics to use it. Four things I learned there are in what I build now.",
+      "link": "writing/hospital/",
+      "act": "Read it"
+    },
     "astrolabe": {
       "name": "Astrolabe",
       "finding": "A star lights only when you remember.",
@@ -176,5 +219,10 @@
       "link": "#about",
       "act": "Read about me"
     }
-  }
+  },
+  "posts": [
+    "one-agent",
+    "router",
+    "hospital"
+  ]
 }

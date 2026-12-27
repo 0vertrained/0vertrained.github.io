@@ -21,6 +21,14 @@
   font-display: block;
 }
 
+/* For what is said at length: the posts, and their titles here. */
+@font-face {
+  font-family: "Source Serif 4";
+  src: url("../fonts/source-serif-4.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: light;
   --ink: #141a21;
@@ -42,6 +50,7 @@
   --shade: 0.3;
 
   --sans: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --serif: "Source Serif 4", "Source Serif Pro", Charter, "Iowan Old Style", Georgia, serif;
   --gutter: clamp(1.25rem, 3.9vw, 3.5rem);
   --wide: 96rem;
   --bar: 4.75rem;
@@ -441,7 +450,7 @@ a:hover {
 .path {
   position: relative;
   flex: 0 0 auto;
-  width: 45rem;
+  width: 50rem;
   height: 3.75rem;
 }
 
@@ -462,7 +471,7 @@ a:hover {
 
 .path__stops {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns: repeat(7, minmax(0, 1fr));
   height: 100%;
 }
 
@@ -550,9 +559,9 @@ a:hover {
   cursor: pointer;
 }
 
-@media (max-width: 78rem) {
+@media (max-width: 88rem) {
   .path {
-    width: 33rem;
+    width: 35rem;
   }
 
   .path__stops a span {
@@ -716,6 +725,47 @@ a:hover {
 
 .proofs a:hover {
   text-decoration: underline;
+}
+
+/* ---------- What I've written ---------- */
+
+.essays li {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+  gap: 0.75rem 3.5rem;
+  align-items: baseline;
+  padding: 1.875rem 0 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.essays li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.essays h3 {
+  max-width: 17em;
+  font: 600 2.75rem/1.06 var(--serif);
+  font-stretch: 100%;
+  letter-spacing: -0.018em;
+}
+
+.essays a {
+  text-decoration: none;
+}
+
+.essays a span {
+  display: inline-block;
+}
+
+.essays a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.12em;
+}
+
+.essays p {
+  max-width: 31em;
 }
 
 /* ---------- Things hung on the wall ---------- */
@@ -1418,6 +1468,14 @@ html:not(.js) .hung__foot button {
   .proofs {
     justify-self: stretch;
     width: auto;
+  }
+
+  .essays li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .essays h3 {
+    font-size: 2.25rem;
   }
 
   /* The picture first, then what it shows. */

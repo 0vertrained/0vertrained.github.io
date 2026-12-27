@@ -88,7 +88,7 @@ function wireLinks() {
     if (a.getAttribute("href").startsWith("#")) {
       if (menu.open) menu.close();
       if (go?.(a.hash.slice(1))) event.preventDefault();
-    } else if (go && !calm.matches && a.origin === location.origin && /^\/(work\/[a-z]+\/)?$/.test(a.pathname)) {
+    } else if (go && !calm.matches && a.origin === location.origin && /^\/((work|writing)\/[a-z-]+\/)?$/.test(a.pathname)) {
       // To another page of the day: the words go at once, and the light stays until that page takes it over.
       menu.close();
       setAway(true);

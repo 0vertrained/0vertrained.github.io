@@ -23,7 +23,11 @@
     ]
   },
   "ensemble.cost.team": {
-    "value": "$0.49",
+    "value": [
+      "$0.49",
+      "186",
+      "3.2 million"
+    ],
     "is": "What the team of nine spent on the 11 jobs: 186 calls to Claude Haiku 5.5 and 3,198,583 tokens, at list price.",
     "when": "December 25, 2026",
     "link": [
@@ -32,7 +36,11 @@
     ]
   },
   "ensemble.cost.alone": {
-    "value": "$0.11",
+    "value": [
+      "$0.11",
+      "46",
+      "0.6 million"
+    ],
     "is": "What one agent alone spent on the same 11 jobs: 46 calls to the same model and 581,107 tokens, at list price.",
     "when": "December 25, 2026",
     "link": [
@@ -47,6 +55,16 @@
     "link": [
       "The report",
       "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261226-214638-benchmark8/summary.txt"
+    ]
+  },
+  "ensemble.sixteen": {
+    "value": "fourteen",
+    "is": "Of the 16 other real changes in the benchmark, solved the first time it had them, all by one agent and a reviewer. The two it gave up on are both in a YAML library, and took $0.35 of the run’s $0.54.",
+    "when": "December 27, 2026",
+    "limit": "Work that isn’t approved isn’t scored, so nobody knows whether those two changes were right.",
+    "link": [
+      "The report",
+      "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261227-004600-benchmark9/summary.txt"
     ]
   },
   "ensemble.cost.architect": {
@@ -105,6 +123,28 @@
     "link": [
       "The ledger",
       "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261227-052519-benchmark11/switchyard.json"
+    ]
+  },
+  "ensemble.tall": {
+    "value": [
+      "A third",
+      "a third"
+    ],
+    "is": "The job that went to the team took 55 of the run’s 240 calls and $0.21 of its $0.62. The team made 15 of those calls. The other 40 had gone before, to the agent and its reviewer.",
+    "when": "December 27, 2026",
+    "link": [
+      "The ledger",
+      "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261227-052519-benchmark11/switchyard.json"
+    ]
+  },
+  "ensemble.sent-back": {
+    "value": "three",
+    "is": "In the run of all 27 the reviewer sent work back in six jobs. Three times it was for a defect in the code, which was then mended.",
+    "when": "December 27, 2026",
+    "limit": "What a reviewer says isn’t checked, and it can be wrong. In one job of that run it was.",
+    "link": [
+      "Known limits",
+      "https://github.com/0vertrained/Ensemble#known-limits"
     ]
   },
   "ensemble.false-success": {
@@ -178,7 +218,8 @@
   "caduceus.messy": {
     "value": [
       "88.5%",
-      "138 of 156"
+      "138 of 156",
+      "36"
     ],
     "is": "Rulings that agreed with the right answer on 36 messy charts, run once: 138 of 156. Of the 18 that didn’t, four were unsafe, six would have stopped a request for nothing, and eight asked a doctor what the chart already said.",
     "when": "October 31, 2026",
@@ -244,7 +285,10 @@
     ]
   },
   "caduceus.fax": {
-    "value": "0 of 27",
+    "value": [
+      "0 of 27",
+      "27"
+    ],
     "is": "Fields read wrong from a fax and accepted without a person, over three faxes: one clean, one typical and one poor.",
     "when": "On every push, last on December 26, 2026",
     "limit": "The faxes are drawn, not received. Handwriting isn’t among them.",
@@ -392,7 +436,10 @@
     ]
   },
   "switchyard.disputes": {
-    "value": "19 of 22",
+    "value": [
+      "19 of 22",
+      "22"
+    ],
     "is": "The two judges’ disagreements that came out the way I graded them when the higher score wins. The mean of the two scores matched me on 2 of 22, so the higher score settles the rest.",
     "when": "December 20, 2026",
     "link": [
@@ -401,7 +448,10 @@
     ]
   },
   "switchyard.router": {
-    "value": "94%",
+    "value": [
+      "94%",
+      "pick Haiku"
+    ],
     "is": "The learned policy’s pass rate on prompts it hadn’t seen, at $0.0037 a prompt: the same as Claude Haiku 5.5 alone, because Haiku is what it learned to pick for every role.",
     "when": "December 21, 2026",
     "link": [
@@ -420,7 +470,10 @@
     ]
   },
   "switchyard.outage": {
-    "value": "0 of 2,000",
+    "value": [
+      "0 of 2,000",
+      "2,000"
+    ],
     "is": "Requests lost at 50 a second while the first provider answered with errors for 16 seconds. Another 900, with a provider that stopped answering at all, lost none either.",
     "when": "December 2026",
     "limit": "The providers were stand-ins, on one machine.",
@@ -514,7 +567,10 @@
     ]
   },
   "switchyard.prize": {
-    "value": "6 points",
+    "value": [
+      "6 points",
+      "$0.0041"
+    ],
     "is": "What a router that knew beforehand which prompts a cheaper model gets right could add: from 94% to every one of the 82 passed, at $0.0041 a prompt against $0.0037.",
     "when": "December 21, 2026",
     "link": [

@@ -1,0 +1,226 @@
+<!doctype html>
+<!-- Written by site/build.mjs from site/writing/hospital.html. Change that one, and build again. -->
+<html lang="en" class="study">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>What 600 hospital staff taught me about AI interfaces. By Rami Martinez</title>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#8495b9">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Before I built software I trained more than 600 hospital staff to use it. Four things they taught me about trust, and where each one is in the AI products I build now.">
+  <link rel="canonical" href="https://0vertrained.github.io/writing/hospital/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://0vertrained.github.io/writing/hospital/">
+  <meta property="og:title" content="What 600 hospital staff taught me about AI interfaces">
+  <meta property="og:description" content="Before I built software I trained more than 600 hospital staff to use it. Four things they taught me about trust, and where each one is in the AI products I build now.">
+  <meta property="og:image" content="https://0vertrained.github.io/assets/img/share/hospital.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="What 600 hospital staff taught me about AI interfaces. A post by Rami Martinez">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="article:published_time" content="2026-12-27">
+  <link rel="alternate" type="application/atom+xml" title="Rami Martinez" href="../feed.xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"What 600 hospital staff taught me about AI interfaces","description":"Before I built software I trained more than 600 hospital staff to use it. Four things they taught me about trust, and where each one is in the AI products I build now.","datePublished":"2026-12-27","author":{"@type":"Person","name":"Rami Martinez","url":"https://0vertrained.github.io/"},"image":"https://0vertrained.github.io/assets/img/share/hospital.jpg","mainEntityOfPage":"https://0vertrained.github.io/writing/hospital/"}</script>
+  <link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/day.css">
+  <link rel="stylesheet" href="../../assets/css/study.css">
+  <link rel="preload" href="../../assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/writing.css">
+  <link rel="modulepreload" href="../../assets/js/day.js">
+  <link rel="modulepreload" href="../../assets/js/scene.js">
+  <link rel="modulepreload" href="../../assets/js/plaster.js">
+  <link rel="modulepreload" href="../../assets/js/sky.js">
+  <link rel="modulepreload" href="../../assets/js/skyline.js">
+  <link rel="modulepreload" href="../../assets/js/skyline-data.js">
+  <link rel="modulepreload" href="../../assets/js/land.js">
+  <link rel="modulepreload" href="../../assets/js/palette.js">
+  <script>
+    // From one page of the site to the next, the old one stays in view until this one's light is drawn (day.js).
+    (function (html) {
+      var shown = "::view-transition-new(root)", drawn = false;
+      html.classList.add("js");
+      window.arrive = function () { drawn = true; };
+      addEventListener("pagereveal", function (event) {
+        if (event.viewTransition && !drawn) event.viewTransition.ready.then(function () {
+          var wait = html.animate({ opacity: [0, 0] }, { duration: 1600, pseudoElement: shown, fill: "forwards" });
+          window.arrive = function () {
+            window.arrive = function () {};
+            html.animate({ opacity: [0, 1] }, { duration: 340, easing: "ease-out", pseudoElement: shown, fill: "forwards" });
+            wait.cancel();
+          };
+          if (drawn) window.arrive();
+          wait.finished.then(window.arrive, function () {});
+        }, function () {});
+      });
+    })(document.documentElement);
+  </script>
+  <noscript><style>video[data-play], [data-needs-js] { display: none !important }</style></noscript>
+  <script type="module" src="../../assets/js/day.js"></script>
+  <script type="module" src="../../assets/js/study.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the post</a>
+
+  <header class="top" data-top>
+    <div class="top__in">
+      <a class="top__name" href="../../">Rami Martinez<span class="top__clock" data-clock aria-hidden="true"></span></a>
+      <nav class="path" data-path aria-label="The work">
+        <svg class="path__line" viewBox="0 0 720 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="" vector-effect="non-scaling-stroke"></polyline></svg>
+        <ul class="path__stops">
+          <li><a href="../../work/ensemble/" data-at="2026-12-26T02:10:00-07:00"><b translate="no">Ensemble</b> <span>AI agent team</span></a></li>
+          <li><a href="../../work/caduceus/" data-at="2026-12-26T10:40:00-07:00"><b translate="no">Caduceus</b> <span>Insurance approvals</span></a></li>
+          <li><a href="../../work/switchyard/" data-at="2026-12-26T12:00:00-07:00"><b translate="no">Switchyard</b> <span>LLM gateway</span></a></li>
+          <li><a href="../../work/experience/" data-at="2026-12-26T16:18:00-07:00"><b>Experience</b> <span>Bank and hospital</span></a></li>
+          <li><a href="../../#writing" data-at="2026-12-26T16:49:00-07:00" aria-current="true"><b>Writing</b> <span>Three posts</span></a></li>
+          <li><a href="../../#more" data-at="2026-12-26T20:49:00-07:00"><b>More</b> <span>Tutor, robots, training</span></a></li>
+          <li><a href="../../#about" data-at="2026-12-27T07:32:00-07:00"><b>About</b> <span>How to reach me</span></a></li>
+        </ul>
+        <span class="path__sun" data-sun aria-hidden="true" hidden></span>
+      </nav>
+      <nav class="top__links" aria-label="Elsewhere">
+        <a href="https://github.com/0vertrained">GitHub</a>
+        <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+        <a href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      </nav>
+      <button class="top__menu" type="button" data-menu-open aria-haspopup="dialog">Menu</button>
+    </div>
+  </header>
+
+  <dialog class="menu" data-menu aria-label="Menu">
+    <div class="menu__head">
+      <p>Rami Martinez</p>
+      <button class="top__menu" type="button" data-menu-close>Close</button>
+    </div>
+    <ul class="menu__stops">
+      <li><a href="../../work/ensemble/"><time>2:10 am</time><span><b translate="no">Ensemble</b> A team of AI agents that writes software</span></a></li>
+      <li><a href="../../work/caduceus/"><time>10:40 am</time><span><b translate="no">Caduceus</b> An agent for insurance approvals</span></a></li>
+      <li><a href="../../work/switchyard/"><time>12:00 pm</time><span><b translate="no">Switchyard</b> An LLM gateway that tests which model to use</span></a></li>
+      <li><a href="../../work/experience/"><time>4:18 pm</time><span><b>Experience</b> A bank for four years, a hospital system for nearly five</span></a></li>
+      <li><a href="../../#writing" aria-current="true"><time>4:49 pm</time><span><b>Writing</b> Three posts, on agents, routers and a hospital</span></a></li>
+      <li><a href="../../#more"><time>8:49 pm</time><span><b>More</b> A tutor, robots that keep to their mission, and a training app</span></a></li>
+      <li><a href="../../#about"><time>7:32 am</time><span><b>About</b> Who I am, and how to reach me</span></a></li>
+    </ul>
+    <p class="menu__links">
+      <a href="../../">Front page</a>
+      <a href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+      <a href="https://github.com/0vertrained">GitHub</a>
+    </p>
+  </dialog>
+
+  <div class="day" data-day data-land="../../assets/img/land/">
+    <canvas class="stage" data-stage aria-hidden="true"></canvas>
+    <canvas class="front" data-front aria-hidden="true"></canvas>
+
+    <main class="page" id="main" data-page>
+      <article class="scene scene--study" data-scene data-word="TRUST" data-at="2026-12-26T16:50:00-07:00" data-pan="-0.2" style="--flat: #bfa3a8" aria-labelledby="title">
+        <picture class="still"><source media="(max-width: 47.99rem)" srcset="../../assets/img/day/hospital-narrow.webp"><img src="../../assets/img/day/hospital.webp" alt="" loading="lazy" decoding="async"></picture>
+        <div class="wall" id="hospital">
+          <header class="essay__head">
+            <h1 id="title"><span data-plain>What 600 hospital staff taught me about AI interfaces</span></h1>
+            <p class="essay__stand">Before I built software I taught clinics to use it. Four things I learned there are in what I build now.</p>
+            <p class="essay__by"><a href="../../#about">Rami Martinez</a> <time datetime="2026-12-27">December 27, 2026</time> <span>Three minutes to read</span></p>
+          </header>
+          <div class="essay">
+<section>
+<p>For nearly five years, at Presbyterian Healthcare Services in Albuquerque, I trained the people who keep its clinics running. The clerical staff learned to register patients, book their visits and handle their referrals. Their managers learned to build schedule templates and to get their reports. In the end it was <span class="held"><button class="fact" type="button" popovertarget="source-experience-trained">more than 600 people</button>.</span></p>
+<p>Now I build AI products, and one of them, <a href="../../work/caduceus/" translate="no">Caduceus</a>, is for that same paperwork. It reads a faxed referral, checks the patient’s chart against the insurer’s rules and drafts the request for approval. What follows isn’t a study. It’s what I saw in those clinics, and what I do about it.</p>
+</section>
+
+<section>
+<h2>Move a button and you spend some trust</h2>
+<p>Nobody takes a job at a clinic because they’re good with computers. So when a screen was redesigned, or something was renamed or moved, the people I trained needed help to get back up to speed.</p>
+<p>That wasn’t the whole price. The next time something went wrong they blamed the system, even when it was fine and the trouble came from somewhere else. They’d learned that it could change under their hands, and it stopped getting the benefit of the doubt.</p>
+<p>AI products change under people’s hands all the time. Put in another model and the same question gets a different answer, on a screen that looks just like yesterday’s. It’s a moved button that nobody can see. So I treat it as one. Before a new model takes over, it answers the same prompts as the old one and both are graded side by side. When I <a href="../router/">changed my default</a> in December, that’s how I knew it was better.</p>
+</section>
+
+<section>
+<h2>When it goes wrong, say what happened</h2>
+<p>If people are going to blame the tool anyway, the tool had better tell them what happened. When my <a href="../one-agent/">team of agents</a> can’t finish a job, its screen opens with that: it needs help, and here’s why.</p>
+<p>Caduceus gets faxes, and some of them are barely readable. When it isn’t sure of a field, it doesn’t fill in its best guess and move on. It says how sure it is and shows the piece of the fax it was reading, and a person decides. On the worst fax I test it with, that’s <button class="fact" type="button" popovertarget="source-caduceus-fax-poor">8 of 9</button> fields. It looks like a bad score. But of the <button class="fact" type="button" popovertarget="source-caduceus-fax">27</button> fields on all three test faxes, not one was read wrong and let through.</p>
+<figure class="essay__figure essay__figure--screen hung">
+  <div class="hung__frame"><picture><source media="(max-width: 47.99rem)" srcset="../../assets/img/writing/fax-check-narrow.webp" width="1098" height="972"><img src="../../assets/img/writing/fax-check.webp" width="1460" height="552" loading="lazy" decoding="async" alt="A field in Caduceus called Referral number. A warning says: read with 14% confidence, below 90%. Under it are the piece of the fax with the number on it, the number as it was read, a box to tick that says Matches the fax, and a link that says Not on the fax: ask the clinic."></picture></div>
+  <figcaption>A field Caduceus isn’t sure of. The clinic and the patient are made up.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>The best ideas are already in the building</h2>
+<p>When I saw somebody doing a thing in less time than I’d taught it, with the record just as accurate and the data just as safe, I’d often work it into my training. And I’d say which clinic or which person had thought of it.</p>
+<p>Saying whose idea it was mattered. It tended to get other people to bring me theirs.</p>
+<p>I’ve kept looking over people’s shoulders since. At JPMorgan Chase I sat with bankers while they opened accounts with what we’d built, and fixed what confused them. And every page of <a href="../../work/astrolabe/" translate="no">Astrolabe</a>, a tutor I’m building, has a button that says “Something’s wrong here”. Whoever is using it will see things that my tests don’t.</p>
+</section>
+
+<section>
+<h2>A guess that looks like an answer</h2>
+<p>What would those clinics notice about AI today? That it makes things up. When it’s missing something it will often fill the gap to please you, and when you catch it, it apologizes. In healthcare the apology can come too late.</p>
+<p>It helps to make it say where it got something. In Caduceus every judgment opens the sentence in the chart that it rests on. Where the chart says nothing, it asks the clinician.</p>
+<p>That’s still not enough. I wrote <button class="fact" type="button" popovertarget="source-caduceus-messy">36</button> messy charts for it, and on the first run it made <button class="fact" type="button" popovertarget="source-caduceus-unsafe">four</button> unsafe errors. Two of them were about a knee to be replaced. The chart did show arthritis in a knee, so it said the rule was met. It was the other knee. The sentence it relied on was right there on the screen, and it said “left”.</p>
+<p>So a source is only half of it. Somebody still has to read it, and the screen has to make that easy on a busy day. The rule has changed too. It now asks which knee, and when the sides don’t match it stops and says so.</p>
+<figure class="essay__figure essay__figure--screen hung">
+  <div class="hung__frame"><picture><source media="(max-width: 47.99rem)" srcset="../../assets/img/writing/other-knee-narrow.webp" width="1104" height="1530"><img src="../../assets/img/writing/other-knee.webp" width="1152" height="804" loading="lazy" decoding="async" alt="Coverage criteria in Caduceus, five of six met. The first is arthritis of the knee being replaced, and it is not met: the left knee is charted, but the request is for the right side. Check which side the clinic meant."></picture></div>
+  <figcaption>The same mix-up in Caduceus today. The clinic and the patient are made up.</figcaption>
+</figure>
+</section>
+
+<section>
+<h2>The question they had</h2>
+<p>None of the people I trained cared how clever the software was. They wanted to know whether they could trust it, that day, with a patient waiting. I haven’t come across a better question to ask of an AI product.</p>
+</section>
+          <section class="essay__end"><p>Think I’ve got something wrong? <a href="https://www.linkedin.com/in/rami-m-2931099b">Tell me on LinkedIn</a>.</p></section>
+          </div>
+        </div>
+      </article>
+
+      <section class="scene scene--next" data-scene data-word="MARTINEZ" data-at="2026-12-27T07:32:00-07:00" data-pan="1" style="--flat: #9a90a3" data-down aria-labelledby="next-title">
+        <div class="scene__gap"><picture class="still"><source media="(max-width: 47.99rem)" srcset="../../assets/img/day/about-narrow.webp"><img src="../../assets/img/day/about.webp" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="wall" id="next">
+          <div class="next">
+            <h2 id="next-title"><span class="said">Next: About. </span><a href="../../#about">Why it has to show its work.</a></h2>
+            <div>
+              <p class="lede">Who I am, where I learned that, and how to reach me.</p>
+              <div class="acts">
+                <a class="button button--main" href="../../#about">Read about me</a>
+                <a class="button" href="../../#writing">All three posts</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <div class="source" popover id="source-experience-trained">
+      <p>Staff in about 100 departments, trained on Epic’s referral and scheduling tools in the specialty clinics and radiology.</p>
+      <p><b>What it doesn’t say</b> Counted over nearly five years, and not public either.</p>
+      <p class="source__foot"><a href="../../assets/Rami-Martinez-AI-Engineer.pdf">My résumé</a></p>
+    </div>
+    <div class="source" popover id="source-caduceus-fax-poor">
+      <p>Fields of the poorest fax that go to a person. On the clean one and the typical one, none do.</p>
+      <p class="source__foot"><span>On every push, last on December 26, 2026</span> <a href="https://github.com/0vertrained/Caduceus/blob/main/docs/adr/0006-confidence-routing.md">How confidence sends a field to a person</a></p>
+    </div>
+    <div class="source" popover id="source-caduceus-fax">
+      <p>Fields read wrong from a fax and accepted without a person, over three faxes: one clean, one typical and one poor.</p>
+      <p><b>What it doesn’t say</b> The faxes are drawn, not received. Handwriting isn’t among them.</p>
+      <p class="source__foot"><span>On every push, last on December 26, 2026</span> <a href="https://github.com/0vertrained/Caduceus/blob/main/src/caduceus/evals/run.py">The eval gate</a></p>
+    </div>
+    <div class="source" popover id="source-caduceus-messy">
+      <p>Rulings that agreed with the right answer on 36 messy charts, run once: 138 of 156. Of the 18 that didn’t, four were unsafe, six would have stopped a request for nothing, and eight asked a doctor what the chart already said.</p>
+      <p><b>What it doesn’t say</b> I wrote the charts and their right answers.</p>
+      <p class="source__foot"><span>October 31, 2026</span> <a href="https://github.com/0vertrained/Caduceus/blob/main/docs/hard-evaluation.md#engine">The report, as it came out</a></p>
+    </div>
+    <div class="source" popover id="source-caduceus-unsafe">
+      <p>Rulings that said a rule was met when it wasn’t. Two counted a diagnosis that had been voided as entered in error, and two counted arthritis in the other knee.</p>
+      <p class="source__foot"><span>October 31, 2026</span> <a href="https://github.com/0vertrained/Caduceus/blob/main/docs/hard-evaluation.md#engine">What failed, and what changed</a></p>
+    </div>
+    </main>
+
+    <footer class="colophon page" style="--flat: #9a90a3">
+      <div class="colophon__in">
+        <p>Press a number with a dotted line under it to see how it was measured. <span class="live">The light is Santa Fe’s at the hour over the page, on December 26, 2026, worked out in your browser.</span><span class="stills">The pictures are stills of December 26, 2026 in Santa Fe. In a browser that can draw it, the light is live.</span> <a href="../../#about">Who I am, and how to reach me</a>.</p>
+        <p>© 2026 Rami Martinez. Nothing about your visit is tracked.</p>
+        <button type="button" data-track-toggle hidden>Show what a computer picks out of the view</button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

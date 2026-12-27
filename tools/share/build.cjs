@@ -1,5 +1,5 @@
 // Makes the picture a link to each page unfolds into, 1200 × 630. A case study's (assets/img/share/<project>.jpg) is its
-// own first screen, with the finding large and the words about it left out. The front page's (assets/img/og.jpg) is
+// own first screen, with the finding large and the words about it left out, and a post's is its title. The front page's (assets/img/og.jpg) is
 // its opening on a winter evening, drawn by tools/day/view.html, over the words a small picture can carry. The site
 // must be served; SITE_URL overrides the default. Usage: node build.cjs [out-dir] [project ...]
 const fs = require('node:fs');
@@ -11,13 +11,18 @@ const out = process.argv[2] || path.join(__dirname, '../../assets/img/share');
 const only = process.argv.slice(3);
 const front = process.argv[2] ? path.join(out, 'og.jpg') : path.join(__dirname, '../../assets/img/og.jpg');
 
-const PROJECTS = fs.readdirSync(path.join(__dirname, '../../site/pages')).map((file) => path.basename(file, '.html'));
+const pagesIn = (folder, at) => fs.readdirSync(path.join(__dirname, '../../site', folder)).map((file) => [path.basename(file, '.html'), at]);
+const PAGES = [...pagesIn('pages', 'work'), ...pagesIn('writing', 'writing')];
 const CARD = `
   .top, .lead__words { display: none !important; }
   .lead { grid-template-columns: 500px minmax(0, 1fr) !important; gap: 0 56px !important; }
   .lead h1 { max-width: none; margin: 0; font-size: 66px !important; line-height: 1.02 !important; }
   .lead__show { grid-area: 1 / 2 / 3 / 3 !important; }
   .lead:has(.tubes) { grid-template-columns: 410px minmax(0, 1fr) !important; gap: 0 40px !important; }
+  .study:has(.essay__head) { --parapet: 292px !important; --below: 48px !important; }
+  .essay__head { display: block !important; }
+  .essay__head h1 { max-width: 1060px !important; font-size: 78px !important; line-height: 1.03 !important; }
+  .essay__stand, .essay__by, .essay { display: none !important; }
   .by { position: absolute; left: 48px; top: 560px; margin: 0; color: var(--ink); font: 620 30px/1.2 var(--sans); }
 `;
 
@@ -56,9 +61,9 @@ async function drawFront(page) {
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
-    for (const project of PROJECTS) {
+    for (const [project, at] of PAGES) {
       if (only.length && !only.includes(project)) continue;
-      await page.goto(`${SITE}work/${project}/?live&still`);
+      await page.goto(`${SITE}${at}/${project}/?live&still`);
       await page.addStyleTag({ content: CARD });
       await page.evaluate(() => {
         document.body.insertAdjacentHTML('beforeend', '<p class="by">Rami Martinez</p>');

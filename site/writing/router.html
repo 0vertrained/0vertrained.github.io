@@ -1,0 +1,58 @@
+---
+{
+  "scene": "router",
+  "next": "hospital",
+  "sky": "#8a9cbd",
+  "date": "2026-12-27",
+  "title": "The router I didn’t ship.",
+  "stand": "I built a gateway to send every prompt to the cheapest model that could answer it. Then I worked out what a perfect one would be worth.",
+  "description": "I built an LLM gateway to route each prompt to the cheapest model that could answer it, then worked out what a perfect router would be worth. Why I changed one setting instead.",
+  "share": "share/router.jpg",
+  "shareAlt": "The router I didn’t ship. A post by Rami Martinez"
+}
+---
+<section>
+<p>It sounds like free money. Most prompts are easy, so send those to a cheap model. Keep the good one for the hard ones, and nobody will notice but whoever pays the bill.</p>
+<p>I wanted to know whether that holds on real work, so in December I built <a href="../../work/switchyard/" translate="no">Switchyard</a>. It’s a gateway: it stands between a program and the companies that sell models, and every prompt goes through it. It knows who asked, what came back and what it cost. The program I put behind it was <a href="../one-agent/" translate="no">Ensemble</a>, my AI agents that write software.</p>
+</section>
+
+<section>
+<h2>First, who answers well?</h2>
+<p>I kept [[142|switchyard.sampled]] of Ensemble’s real calls and put the same prompts to other models. Two stronger models graded every answer. They fell out over [[22|switchyard.disputes]] of the first ones, so I graded those by hand, and my grades chose the rule that settles the rest.</p>
+<p>In the end there were [[82|switchyard.prompts]] prompts that all five models had answered.</p>
+{{board}}
+<p>Ensemble had been using Gemma 4 31B, the cheapest of the five. It got [[43%|switchyard.gemma]] of them right. Claude Haiku 5.5 got [[94%|switchyard.haiku]], for about a third of a cent a prompt, which is twice the price. The other three cost more than Haiku and did worse.</p>
+<p>So before routing anything I’d learned something more useful. My default was wrong more than half the time. I changed it on December 21.</p>
+</section>
+
+<section>
+<h2>Then, what’s a perfect router worth?</h2>
+<p>You can answer that before you build one. Take the graded answers, and for each prompt pick the cheapest model that got it right. That’s a router that can see the future. No real one will ever beat it.</p>
+<p>Mine gets every prompt right, at [[$0.0041|switchyard.prize]] each. Haiku by itself costs [[$0.0037|switchyard.haiku.cost]]. So the most that any router could add here is [[6 points|switchyard.prize]], and it would cost about a tenth more.</p>
+<p>There’s a saving in there too. Gemma got [[35 of 82|switchyard.gemma]] right, at half of Haiku’s price. All I’d need to know is which ones.</p>
+</section>
+
+<section>
+<h2>The router that learned one thing</h2>
+<p>Before it sends a prompt, the gateway knows two things about it: which of Ensemble’s agents is asking, and how long the prompt is. My first rules used the first of those. They sent the security reviews and the defect reports to a bigger model, and left the rest with Gemma. That was no better than Gemma alone, for twice the money.</p>
+<p>Then I let it learn. For each agent it looked for the cheapest model that did about as well as the best one. To keep it honest I held back one prompt at a time, let it learn from the others, and had it pick a model for the one it hadn’t seen.</p>
+<p>It learned to [[pick Haiku|switchyard.router]], for every agent, every time. No cheaper model came close on any agent’s work. Gemma’s good answers were real, and nothing the gateway knows beforehand says where they are.</p>
+<p>A router that always picks the same model is a setting. So I changed the setting, and left the router out.</p>
+</section>
+
+<section>
+<h2>What stayed</h2>
+<p>The gateway still earns its keep, in a duller way. When a provider goes down, the next one answers. I had one fail in the middle of [[2,000|switchyard.outage]] requests, and none of them was lost.</p>
+<p>The place for a router is still there as well. A new one runs in shadow first, where its picks are written down and not followed. Then it gets a small share of the traffic, with a guard that switches it off if things get worse. The one that gets that far will have to read the prompt itself. It’ll also need hundreds more graded answers than I have, or it will only have learned mine by heart.</p>
+</section>
+
+<section>
+<h2>What this doesn’t show</h2>
+<p>This is one weekend of one program’s work. Haiku’s answers are the ones Ensemble really got, with its tools at hand, and the others had to answer without them. That helps Haiku. The judges come from the same company as the winner, and I haven’t tried one from anywhere else. Finding it all out took [[$75.63|switchyard.spent]] of model calls, most of it for the judges.</p>
+</section>
+
+<section>
+<h2>What I’d do first next time</h2>
+<p>Price the perfect router before building a real one. All it takes is a table of graded answers. If the prize is small, you’ve saved yourself the work. If it’s big, you know what you’re aiming for.</p>
+<p>And check the default. Mine was wrong more than half the time, and I was about to build something clever on top of it.</p>
+</section>

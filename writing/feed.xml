@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Rami Martinez</title>
+  <subtitle>Posts on agents, evals and the people who use what we build</subtitle>
+  <link href="https://0vertrained.github.io/writing/feed.xml" rel="self"/>
+  <link href="https://0vertrained.github.io/#writing"/>
+  <id>https://0vertrained.github.io/</id>
+  <updated>2026-12-27T12:00:00Z</updated>
+  <author><name>Rami Martinez</name></author>
+  <entry>
+    <title>I built a nine-role agent team. One agent did the job.</title>
+    <link href="https://0vertrained.github.io/writing/one-agent/"/>
+    <id>https://0vertrained.github.io/writing/one-agent/</id>
+    <published>2026-12-27T12:00:00Z</published>
+    <updated>2026-12-27T12:00:00Z</updated>
+    <summary>Both solved the same eleven jobs with the same model, and the team’s bill was more than four times as high. This is where the money went, and what I changed.</summary>
+  </entry>
+  <entry>
+    <title>The router I didn’t ship.</title>
+    <link href="https://0vertrained.github.io/writing/router/"/>
+    <id>https://0vertrained.github.io/writing/router/</id>
+    <published>2026-12-27T12:00:00Z</published>
+    <updated>2026-12-27T12:00:00Z</updated>
+    <summary>I built a gateway to send every prompt to the cheapest model that could answer it. Then I worked out what a perfect one would be worth.</summary>
+  </entry>
+  <entry>
+    <title>What 600 hospital staff taught me about AI interfaces</title>
+    <link href="https://0vertrained.github.io/writing/hospital/"/>
+    <id>https://0vertrained.github.io/writing/hospital/</id>
+    <published>2026-12-27T12:00:00Z</published>
+    <updated>2026-12-27T12:00:00Z</updated>
+    <summary>Before I built software I taught clinics to use it. Four things I learned there are in what I build now.</summary>
+  </entry>
+</feed>

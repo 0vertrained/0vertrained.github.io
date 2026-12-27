@@ -1,0 +1,52 @@
+---
+{
+  "scene": "hospital",
+  "next": "about",
+  "sky": "#8495b9",
+  "date": "2026-12-27",
+  "title": "What 600 hospital staff taught me about AI interfaces",
+  "stand": "Before I built software I taught clinics to use it. Four things I learned there are in what I build now.",
+  "description": "Before I built software I trained more than 600 hospital staff to use it. Four things they taught me about trust, and where each one is in the AI products I build now.",
+  "share": "share/hospital.jpg",
+  "shareAlt": "What 600 hospital staff taught me about AI interfaces. A post by Rami Martinez"
+}
+---
+<section>
+<p>For nearly five years, at Presbyterian Healthcare Services in Albuquerque, I trained the people who keep its clinics running. The clerical staff learned to register patients, book their visits and handle their referrals. Their managers learned to build schedule templates and to get their reports. In the end it was [[more than 600 people|experience.trained]].</p>
+<p>Now I build AI products, and one of them, <a href="../../work/caduceus/" translate="no">Caduceus</a>, is for that same paperwork. It reads a faxed referral, checks the patient’s chart against the insurer’s rules and drafts the request for approval. What follows isn’t a study. It’s what I saw in those clinics, and what I do about it.</p>
+</section>
+
+<section>
+<h2>Move a button and you spend some trust</h2>
+<p>Nobody takes a job at a clinic because they’re good with computers. So when a screen was redesigned, or something was renamed or moved, the people I trained needed help to get back up to speed.</p>
+<p>That wasn’t the whole price. The next time something went wrong they blamed the system, even when it was fine and the trouble came from somewhere else. They’d learned that it could change under their hands, and it stopped getting the benefit of the doubt.</p>
+<p>AI products change under people’s hands all the time. Put in another model and the same question gets a different answer, on a screen that looks just like yesterday’s. It’s a moved button that nobody can see. So I treat it as one. Before a new model takes over, it answers the same prompts as the old one and both are graded side by side. When I <a href="../router/">changed my default</a> in December, that’s how I knew it was better.</p>
+</section>
+
+<section>
+<h2>When it goes wrong, say what happened</h2>
+<p>If people are going to blame the tool anyway, the tool had better tell them what happened. When my <a href="../one-agent/">team of agents</a> can’t finish a job, its screen opens with that: it needs help, and here’s why.</p>
+<p>Caduceus gets faxes, and some of them are barely readable. When it isn’t sure of a field, it doesn’t fill in its best guess and move on. It says how sure it is and shows the piece of the fax it was reading, and a person decides. On the worst fax I test it with, that’s [[8 of 9|caduceus.fax.poor]] fields. It looks like a bad score. But of the [[27|caduceus.fax]] fields on all three test faxes, not one was read wrong and let through.</p>
+{{fax}}
+</section>
+
+<section>
+<h2>The best ideas are already in the building</h2>
+<p>When I saw somebody doing a thing in less time than I’d taught it, with the record just as accurate and the data just as safe, I’d often work it into my training. And I’d say which clinic or which person had thought of it.</p>
+<p>Saying whose idea it was mattered. It tended to get other people to bring me theirs.</p>
+<p>I’ve kept looking over people’s shoulders since. At JPMorgan Chase I sat with bankers while they opened accounts with what we’d built, and fixed what confused them. And every page of <a href="../../work/astrolabe/" translate="no">Astrolabe</a>, a tutor I’m building, has a button that says “Something’s wrong here”. Whoever is using it will see things that my tests don’t.</p>
+</section>
+
+<section>
+<h2>A guess that looks like an answer</h2>
+<p>What would those clinics notice about AI today? That it makes things up. When it’s missing something it will often fill the gap to please you, and when you catch it, it apologizes. In healthcare the apology can come too late.</p>
+<p>It helps to make it say where it got something. In Caduceus every judgment opens the sentence in the chart that it rests on. Where the chart says nothing, it asks the clinician.</p>
+<p>That’s still not enough. I wrote [[36|caduceus.messy]] messy charts for it, and on the first run it made [[four|caduceus.unsafe]] unsafe errors. Two of them were about a knee to be replaced. The chart did show arthritis in a knee, so it said the rule was met. It was the other knee. The sentence it relied on was right there on the screen, and it said “left”.</p>
+<p>So a source is only half of it. Somebody still has to read it, and the screen has to make that easy on a busy day. The rule has changed too. It now asks which knee, and when the sides don’t match it stops and says so.</p>
+{{knee}}
+</section>
+
+<section>
+<h2>The question they had</h2>
+<p>None of the people I trained cared how clever the software was. They wanted to know whether they could trust it, that day, with a patient waiting. I haven’t come across a better question to ask of an AI product.</p>
+</section>
