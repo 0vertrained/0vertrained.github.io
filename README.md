@@ -19,7 +19,7 @@ to install, and committed, so GitHub Pages serves every page as it is.
   | Caduceus | CADUCEUS | 10:40 am |
   | Switchyard | SWITCHYARD | noon |
   | Experience | EXPERIENCE | 4:18 pm |
-  | Lattice and 0VERTRAINED | MORE | 8:49 pm, as the moon comes over the range |
+  | Astrolabe, Lattice and 0VERTRAINED | MORE | 8:49 pm, as the moon comes over the range |
   | About and contact | MARTINEZ | 7:32 the next morning |
 
   The hours belong to December 26, 2026, and are written on each section (`data-at`), with its word
@@ -30,7 +30,7 @@ to install, and committed, so GitHub Pages serves every page as it is.
 - `404.html` is what GitHub Pages serves for an address with nothing at it: the word LOST, in the light that Santa Fe
   has at that minute, and every page there is. Its links are written from the root so they work at any depth.
 - `assets/img/share/` holds the picture each case study's link unfolds into when it is shared, and `assets/img/og.jpg`
-  the front page's. Serve the site, then `node tools/share/build.cjs` makes all seven again: each case study's is its own
+  the front page's. Serve the site, then `node tools/share/build.cjs` makes them all again: each case study's is its own
   first screen, with the finding large.
 - `sitemap.xml` lists the pages for search engines, so a new page goes in it.
 
@@ -62,6 +62,7 @@ What there is to operate is loaded by `assets/js/study.js` from `assets/js/parts
 | Switchyard | Sets the least that has to pass and the most it may cost (`pegs.js`), and takes a provider down (`yard.js`) | Its results, and its circuit breaker, ported line for line | The numbers are in `site/facts.json` |
 | Experience | Opens an account, with and without two of the services (`tubes.js`) | The real shape of the services. The pace is made up, and the page says so | |
 | Lattice | Approves what two robots do next, and closes aisles (`floor.js`, `hall.js`) | Its route planner, compiled from its own Rust (`planner.js`, `assets/wasm/`), and two recorded runs | `tools/lattice/build.mjs --check` compiles it again, and `tools/lattice/same.mjs` asks it the 30 questions of its recorded evaluation |
+| Astrolabe | Answers from memory until a star lights (`star.js`), and turns the year to see what fades (`fade.js`) | The app's own questions, marking and timing, bundled from its source (`astrolabe-engine.js`). The progress is made up, and the page says so | `tools/astrolabe/build.mjs --check` bundles it again, and `same.mjs` compares 3,900 questions and 7,263 dates with the app itself |
 | 0VERTRAINED | Changes last night, and gets the call for the day (`morning.js`, `twice.js`) | The app's own engine, bundled from its source (`overtrained-engine.js`) | `tools/overtrained/build.mjs --check` bundles it again, `same.py` compares 40 mornings with the app itself, and `rule.mjs` tries its one rule on 4,319,568 |
 
 Every part has its last state in the page as text or a still, so a reader without scripts misses the playing and not the
@@ -115,6 +116,8 @@ They run without sound while they are on screen, with a button to stop them. Eac
 - `assets/video/ensemble-run.mp4` is a recorded run of Ensemble, played back by its app (below).
 - `assets/video/caduceus-evidence.mp4` is a made-up case in the live demo, opening the evidence behind three of
   the insurer's criteria.
+- `assets/video/astrolabe-star.mp4` is a question answered in Astrolabe's case study, until its star lights.
+  `node tools/astrolabe/film.cjs` films it from the page.
 - `assets/video/lattice-mission.mp4` is the mission of Lattice's case study. `node tools/lattice/film.cjs` films it from the
   page, one frame at a time.
 - `assets/img/overtrained/*-dark.webp` are three screens of the 0VERTRAINED demo in its dark theme.
@@ -147,11 +150,13 @@ python3 -m http.server 8000
 
 ## Credits
 
-Set in Archivo, with Ensemble's display in VT323 and 0VERTRAINED's screens in its own Newsreader, IBM Plex Sans and IBM
-Plex Mono, all under the SIL Open Font License (`assets/fonts/`). Star positions are from the Hipparcos catalogue by way of d3-celestial, BSD-3-Clause (`assets/js/LICENSE-d3-celestial.txt`).
-The skyline comes from the USGS 3D Elevation Program, which is public domain. The land photographs were
-generated with Higgsfield from this page's own renders. The tone curve in Lattice's hall is Krzysztof Narkowicz's fit of
-ACES.
+Set in Archivo, with Ensemble's display in VT323, 0VERTRAINED's screens in its own Newsreader, IBM Plex Sans and IBM
+Plex Mono, and Astrolabe's in its own Commissioner, STIX Two Text and Mynerve, all under the SIL Open Font License
+(`assets/fonts/`). Astrolabe's timing is FSRS-7, by Open Spaced Repetition, with its licenses beside it
+(`assets/js/parts/LICENSE-fsrs.txt`). Star positions are from the Hipparcos catalogue by way of d3-celestial,
+BSD-3-Clause (`assets/js/LICENSE-d3-celestial.txt`). The skyline comes from the USGS 3D Elevation Program, which is
+public domain. The land photographs were generated with Higgsfield from this page's own renders. The tone curve in
+Lattice's hall is Krzysztof Narkowicz's fit of ACES.
 
 ## Lattice guided tour
 
