@@ -1,6 +1,498 @@
 {
-  "builtAt": "2026-12-27T03:53:46.281Z",
+  "builtAt": "2026-12-27T05:25:46.781Z",
   "runs": [
+    {
+      "name": "20261227-052519-benchmark11",
+      "number": 11,
+      "startedAt": "2026-12-27T04:43:23.470Z",
+      "finished": true,
+      "cutOff": 0,
+      "models": {
+        "strong": "switchyard/ensemble",
+        "fast": "switchyard/ensemble",
+        "roles": {}
+      },
+      "answered": [
+        "switchyard/anthropic/claude-haiku-5-5"
+      ],
+      "repeats": 1,
+      "crews": [
+        {
+          "crew": "team",
+          "scored": 27,
+          "solved": 27,
+          "tasks": 27,
+          "rate": 1,
+          "margin": 0,
+          "checksPassed": 55,
+          "checksTotal": 55,
+          "modelCalls": 240,
+          "tokens": 3629065,
+          "durationSec": 4112
+        }
+      ],
+      "tasks": [
+        {
+          "id": "click-command-suggestions",
+          "title": "Suggest commands for a misspelled command name",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 3,
+          "checksTotal": 3,
+          "modelCalls": 10,
+          "tokens": 201921,
+          "durationSec": 280,
+          "source": {
+            "repo": "pallets/click",
+            "link": "https://github.com/pallets/click/pull/3228"
+          }
+        },
+        {
+          "id": "click-default-map-nargs",
+          "title": "A string in default_map is not split for options that take several values",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 7,
+          "tokens": 57473,
+          "durationSec": 97,
+          "source": {
+            "repo": "pallets/click",
+            "link": "https://github.com/pallets/click/pull/3364"
+          }
+        },
+        {
+          "id": "click-func-type-message",
+          "title": "A parameter type function's error message is thrown away",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 3,
+          "tokens": 19972,
+          "durationSec": 44,
+          "source": {
+            "repo": "pallets/click",
+            "link": "https://github.com/pallets/click/pull/3211"
+          }
+        },
+        {
+          "id": "click-prompt-ansi",
+          "title": "prompt and confirm keep color codes when color is off",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 5,
+          "tokens": 54373,
+          "durationSec": 70,
+          "source": {
+            "repo": "pallets/click",
+            "link": "https://github.com/pallets/click/pull/3653"
+          }
+        },
+        {
+          "id": "cobra-completion-os-args",
+          "title": "Shell completion writes into os.Args",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 7,
+          "tokens": 77810,
+          "durationSec": 92,
+          "source": {
+            "repo": "spf13/cobra",
+            "link": "https://github.com/spf13/cobra/pull/2356"
+          }
+        },
+        {
+          "id": "cobra-no-duplicate-args",
+          "title": "A validator that refuses repeated arguments",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 3,
+          "tokens": 22762,
+          "durationSec": 42,
+          "source": {
+            "repo": "spf13/cobra",
+            "link": "https://github.com/spf13/cobra/pull/2397"
+          }
+        },
+        {
+          "id": "commander-help-group-conflict",
+          "title": "The help option leaves its group when one of its flags is taken",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 4,
+          "tokens": 34186,
+          "durationSec": 96,
+          "source": {
+            "repo": "tj/commander.js",
+            "link": "https://github.com/tj/commander.js/pull/2637"
+          }
+        },
+        {
+          "id": "commander-inspect-ipv6",
+          "title": "The inspector port is not moved on for an IPv6 host",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 5,
+          "tokens": 46110,
+          "durationSec": 98,
+          "source": {
+            "repo": "tj/commander.js",
+            "link": "https://github.com/tj/commander.js/pull/2636"
+          }
+        },
+        {
+          "id": "commander-unicode-variadic",
+          "title": "Option placeholders in other scripts are not recognised as variadic",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 3,
+          "tokens": 23725,
+          "durationSec": 95,
+          "source": {
+            "repo": "tj/commander.js",
+            "link": "https://github.com/tj/commander.js/pull/2615"
+          }
+        },
+        {
+          "id": "expr-aggregate-scope",
+          "title": "reduce and sortBy evaluate their third argument in the wrong scope",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 12,
+          "tokens": 191221,
+          "durationSec": 203,
+          "source": {
+            "repo": "expr-lang/expr",
+            "link": "https://github.com/expr-lang/expr/pull/1002"
+          }
+        },
+        {
+          "id": "expr-disable-env",
+          "title": "Let DisableBuiltin hide the $env variable",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 26,
+          "tokens": 424786,
+          "durationSec": 396,
+          "source": {
+            "repo": "expr-lang/expr",
+            "link": "https://github.com/expr-lang/expr/pull/949"
+          }
+        },
+        {
+          "id": "expr-groupby-noncomparable",
+          "title": "groupBy with a key Go cannot compare fails obscurely",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 10,
+          "tokens": 105266,
+          "durationSec": 200,
+          "source": {
+            "repo": "expr-lang/expr",
+            "link": "https://github.com/expr-lang/expr/pull/940"
+          }
+        },
+        {
+          "id": "goyaml-empty-sequence-item",
+          "title": "An empty sequence item takes the next key of its map",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 8,
+          "tokens": 59730,
+          "durationSec": 82,
+          "source": {
+            "repo": "goccy/go-yaml",
+            "link": "https://github.com/goccy/go-yaml/pull/850"
+          }
+        },
+        {
+          "id": "goyaml-omitzero-unexported",
+          "title": "OmitZero panics on an embedded unexported struct",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 7,
+          "tokens": 52660,
+          "durationSec": 72,
+          "source": {
+            "repo": "goccy/go-yaml",
+            "link": "https://github.com/goccy/go-yaml/pull/852"
+          }
+        },
+        {
+          "id": "markdown-abbr-empty",
+          "title": "An abbreviation with an empty definition is marked up after inline elements",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 4,
+          "tokens": 28578,
+          "durationSec": 37,
+          "source": {
+            "repo": "Python-Markdown/markdown",
+            "link": "https://github.com/Python-Markdown/markdown/commit/8bfb9aaa49399b3c5104bc85402097f6cd11b67d"
+          }
+        },
+        {
+          "id": "markdown-codehilite-escape",
+          "title": "codehilite writes the language name into HTML unescaped",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 6,
+          "tokens": 40183,
+          "durationSec": 43,
+          "source": {
+            "repo": "Python-Markdown/markdown",
+            "link": "https://github.com/Python-Markdown/markdown/commit/3d70cfccdc0b54c0783edd5e7d168c5d8bfc0b1e"
+          }
+        },
+        {
+          "id": "markdown-toc-bare-label",
+          "title": "The table of contents fails on a heading with a valueless data-toc-label",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 4,
+          "tokens": 28943,
+          "durationSec": 47,
+          "source": {
+            "repo": "Python-Markdown/markdown",
+            "link": "https://github.com/Python-Markdown/markdown/issues/1712"
+          }
+        },
+        {
+          "id": "ron-char-apostrophe",
+          "title": "An unescaped apostrophe is accepted as a char and a byte literal",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 9,
+          "tokens": 133712,
+          "durationSec": 195,
+          "source": {
+            "repo": "ron-rs/ron",
+            "link": "https://github.com/ron-rs/ron/pull/656"
+          }
+        },
+        {
+          "id": "ron-implicit-some",
+          "title": "implicit_some drops a Some that has no parentheses",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 11,
+          "tokens": 148102,
+          "durationSec": 201,
+          "source": {
+            "repo": "ron-rs/ron",
+            "link": "https://github.com/ron-rs/ron/pull/655"
+          }
+        },
+        {
+          "id": "sqlparse-begin-transaction",
+          "title": "BEGIN TRANSACTION is split as if it began a block",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 7,
+          "tokens": 127840,
+          "durationSec": 184,
+          "source": {
+            "repo": "andialbrecht/sqlparse",
+            "link": "https://github.com/andialbrecht/sqlparse/issues/826"
+          }
+        },
+        {
+          "id": "sqlparse-compact",
+          "title": "An option for more compact reindented output",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 3,
+          "tokens": 33286,
+          "durationSec": 40,
+          "source": {
+            "repo": "andialbrecht/sqlparse",
+            "link": "https://github.com/andialbrecht/sqlparse/issues/783"
+          }
+        },
+        {
+          "id": "sqlparse-dotted-names",
+          "title": "The real name of a name with more than two dotted parts is wrong",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 6,
+          "tokens": 62832,
+          "durationSec": 54,
+          "source": {
+            "repo": "andialbrecht/sqlparse",
+            "link": "https://github.com/andialbrecht/sqlparse/issues/332"
+          }
+        },
+        {
+          "id": "sqlparse-escape-backslashes",
+          "title": "Python and PHP output can be broken out of with a backslash",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 4,
+          "tokens": 43836,
+          "durationSec": 56,
+          "source": {
+            "repo": "andialbrecht/sqlparse",
+            "link": "https://github.com/andialbrecht/sqlparse/commit/53ff44b53e27cff78259acc1af015506fea60f63"
+          }
+        },
+        {
+          "id": "ufo-base-prefix",
+          "title": "withBase and withoutBase take a path for its base by its first letters",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 4,
+          "tokens": 29811,
+          "durationSec": 62,
+          "source": {
+            "repo": "unjs/ufo",
+            "link": "https://github.com/unjs/ufo/pull/313"
+          }
+        },
+        {
+          "id": "ufo-leading-slashes",
+          "title": "withoutBase can leave a protocol-relative URL",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 3,
+          "tokens": 17974,
+          "durationSec": 35,
+          "source": {
+            "repo": "unjs/ufo",
+            "link": "https://github.com/unjs/ufo/pull/335"
+          }
+        },
+        {
+          "id": "yaml-empty-value-newlines",
+          "title": "A blank line after an empty map value is doubled",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 14,
+          "tokens": 230480,
+          "durationSec": 218,
+          "source": {
+            "repo": "eemeli/yaml",
+            "link": "https://github.com/eemeli/yaml/pull/642"
+          }
+        },
+        {
+          "id": "yaml-flow-key-blank-line",
+          "title": "A flow collection key after a blank line or a comment is not read",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 55,
+          "tokens": 1331493,
+          "durationSec": 1073,
+          "source": {
+            "repo": "eemeli/yaml",
+            "link": "https://github.com/eemeli/yaml/pull/700"
+          }
+        }
+      ]
+    },
     {
       "name": "20261227-035322-benchmark10",
       "number": 10,
@@ -2040,6 +2532,133 @@
     }
   ],
   "groups": [
+    {
+      "tasks": [
+        {
+          "id": "click-command-suggestions",
+          "title": "Suggest commands for a misspelled command name"
+        },
+        {
+          "id": "click-default-map-nargs",
+          "title": "A string in default_map is not split for options that take several values"
+        },
+        {
+          "id": "click-func-type-message",
+          "title": "A parameter type function's error message is thrown away"
+        },
+        {
+          "id": "click-prompt-ansi",
+          "title": "prompt and confirm keep color codes when color is off"
+        },
+        {
+          "id": "cobra-completion-os-args",
+          "title": "Shell completion writes into os.Args"
+        },
+        {
+          "id": "cobra-no-duplicate-args",
+          "title": "A validator that refuses repeated arguments"
+        },
+        {
+          "id": "commander-help-group-conflict",
+          "title": "The help option leaves its group when one of its flags is taken"
+        },
+        {
+          "id": "commander-inspect-ipv6",
+          "title": "The inspector port is not moved on for an IPv6 host"
+        },
+        {
+          "id": "commander-unicode-variadic",
+          "title": "Option placeholders in other scripts are not recognised as variadic"
+        },
+        {
+          "id": "expr-aggregate-scope",
+          "title": "reduce and sortBy evaluate their third argument in the wrong scope"
+        },
+        {
+          "id": "expr-disable-env",
+          "title": "Let DisableBuiltin hide the $env variable"
+        },
+        {
+          "id": "expr-groupby-noncomparable",
+          "title": "groupBy with a key Go cannot compare fails obscurely"
+        },
+        {
+          "id": "goyaml-empty-sequence-item",
+          "title": "An empty sequence item takes the next key of its map"
+        },
+        {
+          "id": "goyaml-omitzero-unexported",
+          "title": "OmitZero panics on an embedded unexported struct"
+        },
+        {
+          "id": "markdown-abbr-empty",
+          "title": "An abbreviation with an empty definition is marked up after inline elements"
+        },
+        {
+          "id": "markdown-codehilite-escape",
+          "title": "codehilite writes the language name into HTML unescaped"
+        },
+        {
+          "id": "markdown-toc-bare-label",
+          "title": "The table of contents fails on a heading with a valueless data-toc-label"
+        },
+        {
+          "id": "ron-char-apostrophe",
+          "title": "An unescaped apostrophe is accepted as a char and a byte literal"
+        },
+        {
+          "id": "ron-implicit-some",
+          "title": "implicit_some drops a Some that has no parentheses"
+        },
+        {
+          "id": "sqlparse-begin-transaction",
+          "title": "BEGIN TRANSACTION is split as if it began a block"
+        },
+        {
+          "id": "sqlparse-compact",
+          "title": "An option for more compact reindented output"
+        },
+        {
+          "id": "sqlparse-dotted-names",
+          "title": "The real name of a name with more than two dotted parts is wrong"
+        },
+        {
+          "id": "sqlparse-escape-backslashes",
+          "title": "Python and PHP output can be broken out of with a backslash"
+        },
+        {
+          "id": "ufo-base-prefix",
+          "title": "withBase and withoutBase take a path for its base by its first letters"
+        },
+        {
+          "id": "ufo-leading-slashes",
+          "title": "withoutBase can leave a protocol-relative URL"
+        },
+        {
+          "id": "yaml-empty-value-newlines",
+          "title": "A blank line after an empty map value is doubled"
+        },
+        {
+          "id": "yaml-flow-key-blank-line",
+          "title": "A flow collection key after a blank line or a comment is not read"
+        }
+      ],
+      "runs": [
+        11
+      ],
+      "models": [
+        {
+          "model": "switchyard/ensemble (anthropic/claude-haiku-5-5)",
+          "crew": "team",
+          "runs": 1,
+          "scored": 27,
+          "solved": 27,
+          "modelCalls": 240,
+          "tokens": 3629065,
+          "durationSec": 4112
+        }
+      ]
+    },
     {
       "tasks": [
         {
