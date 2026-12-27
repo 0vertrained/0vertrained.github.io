@@ -1,6 +1,311 @@
 {
-  "builtAt": "2026-12-26T21:47:03.159Z",
+  "builtAt": "2026-12-27T00:46:37.456Z",
   "runs": [
+    {
+      "name": "20261227-004600-benchmark9",
+      "number": 9,
+      "startedAt": "2026-12-27T00:14:02.251Z",
+      "finished": true,
+      "cutOff": 0,
+      "models": {
+        "strong": "switchyard/ensemble",
+        "fast": "switchyard/ensemble",
+        "roles": {}
+      },
+      "answered": [
+        "switchyard/anthropic/claude-haiku-5-5"
+      ],
+      "repeats": 1,
+      "crews": [
+        {
+          "crew": "team",
+          "scored": 16,
+          "solved": 14,
+          "tasks": 16,
+          "rate": 0.875,
+          "margin": 0.16736686251067343,
+          "checksPassed": 30,
+          "checksTotal": 32,
+          "modelCalls": 161,
+          "tokens": 3340263,
+          "durationSec": 3069
+        }
+      ],
+      "tasks": [
+        {
+          "id": "expr-aggregate-scope",
+          "title": "reduce and sortBy evaluate their third argument in the wrong scope",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 11,
+          "tokens": 245942,
+          "durationSec": 301,
+          "source": {
+            "repo": "expr-lang/expr",
+            "link": "https://github.com/expr-lang/expr/pull/1002"
+          }
+        },
+        {
+          "id": "expr-disable-env",
+          "title": "Let DisableBuiltin hide the $env variable",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 9,
+          "tokens": 156962,
+          "durationSec": 206,
+          "source": {
+            "repo": "expr-lang/expr",
+            "link": "https://github.com/expr-lang/expr/pull/949"
+          }
+        },
+        {
+          "id": "expr-groupby-noncomparable",
+          "title": "groupBy with a key Go cannot compare fails obscurely",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 8,
+          "tokens": 82856,
+          "durationSec": 153,
+          "source": {
+            "repo": "expr-lang/expr",
+            "link": "https://github.com/expr-lang/expr/pull/940"
+          }
+        },
+        {
+          "id": "goyaml-empty-sequence-item",
+          "title": "An empty sequence item takes the next key of its map",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 5,
+          "tokens": 47052,
+          "durationSec": 71,
+          "source": {
+            "repo": "goccy/go-yaml",
+            "link": "https://github.com/goccy/go-yaml/pull/850"
+          }
+        },
+        {
+          "id": "goyaml-omitzero-unexported",
+          "title": "OmitZero panics on an embedded unexported struct",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 5,
+          "tokens": 34440,
+          "durationSec": 55,
+          "source": {
+            "repo": "goccy/go-yaml",
+            "link": "https://github.com/goccy/go-yaml/pull/852"
+          }
+        },
+        {
+          "id": "markdown-abbr-empty",
+          "title": "An abbreviation with an empty definition is marked up after inline elements",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 4,
+          "tokens": 28765,
+          "durationSec": 41,
+          "source": {
+            "repo": "Python-Markdown/markdown",
+            "link": "https://github.com/Python-Markdown/markdown/commit/8bfb9aaa49399b3c5104bc85402097f6cd11b67d"
+          }
+        },
+        {
+          "id": "markdown-codehilite-escape",
+          "title": "codehilite writes the language name into HTML unescaped",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 7,
+          "tokens": 58909,
+          "durationSec": 42,
+          "source": {
+            "repo": "Python-Markdown/markdown",
+            "link": "https://github.com/Python-Markdown/markdown/commit/3d70cfccdc0b54c0783edd5e7d168c5d8bfc0b1e"
+          }
+        },
+        {
+          "id": "markdown-toc-bare-label",
+          "title": "The table of contents fails on a heading with a valueless data-toc-label",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 3,
+          "tokens": 19349,
+          "durationSec": 40,
+          "source": {
+            "repo": "Python-Markdown/markdown",
+            "link": "https://github.com/Python-Markdown/markdown/issues/1712"
+          }
+        },
+        {
+          "id": "sqlparse-begin-transaction",
+          "title": "BEGIN TRANSACTION is split as if it began a block",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 4,
+          "tokens": 73002,
+          "durationSec": 124,
+          "source": {
+            "repo": "andialbrecht/sqlparse",
+            "link": "https://github.com/andialbrecht/sqlparse/issues/826"
+          }
+        },
+        {
+          "id": "sqlparse-compact",
+          "title": "An option for more compact reindented output",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 3,
+          "tokens": 34717,
+          "durationSec": 46,
+          "source": {
+            "repo": "andialbrecht/sqlparse",
+            "link": "https://github.com/andialbrecht/sqlparse/issues/783"
+          }
+        },
+        {
+          "id": "sqlparse-dotted-names",
+          "title": "The real name of a name with more than two dotted parts is wrong",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 7,
+          "tokens": 91787,
+          "durationSec": 85,
+          "source": {
+            "repo": "andialbrecht/sqlparse",
+            "link": "https://github.com/andialbrecht/sqlparse/issues/332"
+          }
+        },
+        {
+          "id": "sqlparse-escape-backslashes",
+          "title": "Python and PHP output can be broken out of with a backslash",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 5,
+          "tokens": 47966,
+          "durationSec": 50,
+          "source": {
+            "repo": "andialbrecht/sqlparse",
+            "link": "https://github.com/andialbrecht/sqlparse/commit/53ff44b53e27cff78259acc1af015506fea60f63"
+          }
+        },
+        {
+          "id": "ufo-base-prefix",
+          "title": "withBase and withoutBase take a path for its base by its first letters",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 7,
+          "tokens": 64071,
+          "durationSec": 105,
+          "source": {
+            "repo": "unjs/ufo",
+            "link": "https://github.com/unjs/ufo/pull/313"
+          }
+        },
+        {
+          "id": "ufo-leading-slashes",
+          "title": "withoutBase can leave a protocol-relative URL",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 6,
+          "tokens": 42274,
+          "durationSec": 57,
+          "source": {
+            "repo": "unjs/ufo",
+            "link": "https://github.com/unjs/ufo/pull/335"
+          }
+        },
+        {
+          "id": "yaml-empty-value-newlines",
+          "title": "A blank line after an empty map value is doubled",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 0,
+          "checksPassed": 1,
+          "checksTotal": 2,
+          "modelCalls": 30,
+          "tokens": 807257,
+          "durationSec": 487,
+          "source": {
+            "repo": "eemeli/yaml",
+            "link": "https://github.com/eemeli/yaml/pull/642"
+          }
+        },
+        {
+          "id": "yaml-flow-key-blank-line",
+          "title": "A flow collection key after a blank line or a comment is not read",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 0,
+          "checksPassed": 1,
+          "checksTotal": 2,
+          "modelCalls": 47,
+          "tokens": 1504914,
+          "durationSec": 1206,
+          "source": {
+            "repo": "eemeli/yaml",
+            "link": "https://github.com/eemeli/yaml/pull/700"
+          }
+        }
+      ]
+    },
     {
       "name": "20261226-214638-benchmark8",
       "number": 8,
@@ -1668,6 +1973,89 @@
     }
   ],
   "groups": [
+    {
+      "tasks": [
+        {
+          "id": "expr-aggregate-scope",
+          "title": "reduce and sortBy evaluate their third argument in the wrong scope"
+        },
+        {
+          "id": "expr-disable-env",
+          "title": "Let DisableBuiltin hide the $env variable"
+        },
+        {
+          "id": "expr-groupby-noncomparable",
+          "title": "groupBy with a key Go cannot compare fails obscurely"
+        },
+        {
+          "id": "goyaml-empty-sequence-item",
+          "title": "An empty sequence item takes the next key of its map"
+        },
+        {
+          "id": "goyaml-omitzero-unexported",
+          "title": "OmitZero panics on an embedded unexported struct"
+        },
+        {
+          "id": "markdown-abbr-empty",
+          "title": "An abbreviation with an empty definition is marked up after inline elements"
+        },
+        {
+          "id": "markdown-codehilite-escape",
+          "title": "codehilite writes the language name into HTML unescaped"
+        },
+        {
+          "id": "markdown-toc-bare-label",
+          "title": "The table of contents fails on a heading with a valueless data-toc-label"
+        },
+        {
+          "id": "sqlparse-begin-transaction",
+          "title": "BEGIN TRANSACTION is split as if it began a block"
+        },
+        {
+          "id": "sqlparse-compact",
+          "title": "An option for more compact reindented output"
+        },
+        {
+          "id": "sqlparse-dotted-names",
+          "title": "The real name of a name with more than two dotted parts is wrong"
+        },
+        {
+          "id": "sqlparse-escape-backslashes",
+          "title": "Python and PHP output can be broken out of with a backslash"
+        },
+        {
+          "id": "ufo-base-prefix",
+          "title": "withBase and withoutBase take a path for its base by its first letters"
+        },
+        {
+          "id": "ufo-leading-slashes",
+          "title": "withoutBase can leave a protocol-relative URL"
+        },
+        {
+          "id": "yaml-empty-value-newlines",
+          "title": "A blank line after an empty map value is doubled"
+        },
+        {
+          "id": "yaml-flow-key-blank-line",
+          "title": "A flow collection key after a blank line or a comment is not read"
+        }
+      ],
+      "runs": [
+        9
+      ],
+      "models": [
+        {
+          "model": "switchyard/ensemble (anthropic/claude-haiku-5-5)",
+          "crew": "team",
+          "runs": 1,
+          "scored": 16,
+          "solved": 14,
+          "modelCalls": 161,
+          "tokens": 3340263,
+          "durationSec": 3069
+        }
+      ]
+    },
     {
       "tasks": [
         {
