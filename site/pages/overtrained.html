@@ -1,0 +1,195 @@
+---
+{
+  "scene": "overtrained",
+  "stop": "more",
+  "next": "about",
+  "sky": "#141d3c",
+  "title": "0VERTRAINED: a training app that gives one answer each morning, by Rami Martinez",
+  "description": "0VERTRAINED is a training app for people who lift and race. It weighs last night against your own last two weeks and says how hard to train today. A reason to rest may only make the answer more cautious. Change a night here and try it.",
+  "share": "share/overtrained.jpg",
+  "shareTitle": "One answer each morning.",
+  "shareLine": "0VERTRAINED, by Rami Martinez: a training app that says how hard to train today, with one rule that wasn’t true until it was tested on 4.3 million mornings.",
+  "shareAlt": "0VERTRAINED, a training app that gives one answer each morning, by Rami Martinez",
+  "styles": ["morning.css"]
+}
+---
+          <header class="lead">
+            <h1 id="title"><span class="said">0VERTRAINED. </span>One answer each morning.</h1>
+            <div class="lead__words">
+              <p class="lede"><span translate="no">0VERTRAINED</span> is my training app for people who lift and race. It weighs last night against your own last two weeks, asks how you feel, and says how hard to train today. Its one rule: a reason to rest can only make the answer more cautious. I tried that on [[4.3 million mornings|overtrained.mornings]], and it failed on [[18,048|overtrained.easier]]. <strong>This is the app’s own code, with that fixed.</strong></p>
+              <div class="acts">
+                <a class="button button--main" href="https://0vertrained.com">Visit the app</a>
+                <a class="button" href="https://github.com/0vertrained/0vertrained.exe">Read the code</a>
+              </div>
+            </div>
+            <figure class="lead__show morning" data-morning aria-labelledby="morning-title">
+              <p class="morning__title" id="morning-title"><span data-needs-js>Change last night, and say how you feel</span><noscript>One morning in the app</noscript></p>
+              <canvas class="morning__bar" data-morning-bar aria-hidden="true"></canvas>
+              <div class="night">
+                <span class="night__head" aria-hidden="true"></span><span class="night__head">Last night</span><span class="night__head night__points">Points</span>
+                <label for="night-hrv">Heart-rate variability</label><output for="night-hrv" data-plain>61 ms</output><span class="night__points" data-morning-points="hrv" data-plain>35/35</span>
+                <div class="rail"><input type="range" id="night-hrv" name="hrv" min="30" max="90" step="1" value="61"></div>
+                <label for="night-rhr">Resting heart rate</label><output for="night-rhr" data-plain>57 bpm</output><span class="night__points" data-morning-points="rhr" data-plain>25/25</span>
+                <div class="rail"><input type="range" id="night-rhr" name="rhr" min="48" max="74" step="1" value="57"></div>
+                <label for="night-hours">Sleep</label><output for="night-hours" data-plain>7 h 15 m</output><span class="night__points" data-morning-points="hours" data-plain>22/25</span>
+                <div class="rail"><input type="range" id="night-hours" name="hours" min="3" max="9.5" step="0.25" value="7.25"></div>
+                <span class="night__same">Skin temperature</span><span class="night__is">As usual</span><span class="night__points" data-plain>15/15</span>
+                <p class="morning__key" data-needs-js>Each small peg is a night in the two weeks before. The athlete is made up.</p>
+              </div>
+              <div class="phone">
+                <div class="app" translate="no">
+                  <p class="app__top"><b>Today</b><span data-plain>6:16</span></p>
+                  <div class="app__card">
+                    <p class="app__call"><span class="app__meter" data-morning-meter aria-hidden="true"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i></span><b class="app__stamp" data-morning-stamp>Push</b><span class="app__score"><b data-morning-score data-plain>97</b><span data-plain>/100</span></span></p>
+                    <p class="app__headline" data-morning-headline>Green light — load the bar.</p>
+                    <p class="app__todo" data-morning-todo>Run your planned session and push the top sets.</p>
+                  </div>
+                  <div class="feel" role="group" aria-label="How do you feel?">
+                    <p aria-hidden="true">How do you feel?</p>
+                    <fieldset><legend>Slept</legend><label><input type="radio" name="sleepQuality" value="3">poorly</label><label><input type="radio" name="sleepQuality" value="6" checked>fine</label><label><input type="radio" name="sleepQuality" value="9">well</label></fieldset>
+                    <fieldset><legend>Sore</legend><label><input type="radio" name="soreness" value="2" checked>no</label><label><input type="radio" name="soreness" value="5">some</label><label><input type="radio" name="soreness" value="8">very</label></fieldset>
+                    <fieldset><legend>Stress</legend><label><input type="radio" name="stress" value="2" checked>low</label><label><input type="radio" name="stress" value="5">some</label><label><input type="radio" name="stress" value="8">high</label></fieldset>
+                    <fieldset><legend>Energy</legend><label><input type="radio" name="energy" value="3">low</label><label><input type="radio" name="energy" value="6" checked>ok</label><label><input type="radio" name="energy" value="9">high</label></fieldset>
+                  </div>
+                </div>
+              </div>
+              <p class="morning__said" data-morning-said>Two engines read it, one for each of the app’s screens. Both say Push.</p>
+              <p class="said" data-morning-heard aria-live="polite"></p>
+            </figure>
+          </header>
+
+          <section class="part">
+            <div class="part__said">
+              <h2>Everything had an opinion about my morning.</h2>
+              <p>A ring gives you one score, a band gives you another, and your legs have a third. By version {{plain 19.5}} my own app had joined in. About twenty modules gave advice, and two of its screens read the same night with two engines that could disagree. I train this way myself, and I wanted what a coach would tell me: how hard, today?</p>
+            </div>
+            <dl class="made">
+              <div><dt>Made by</dt><dd>Me, alone: the design, the data model, the app and the watch</dd></div>
+              <div><dt>Made with</dt><dd>React, Postgres on Supabase, and Netlify Functions. Swift on the iPhone and the watch</dd></div>
+              <div><dt>It reads</dt><dd>Oura, Whoop, Strava, Apple Health and Bluetooth heart-rate monitors</dd></div>
+              <div><dt>Where it is</dt><dd>In beta at <a href="https://0vertrained.com">0vertrained.com</a>, with a cap on sign-ups. The iPhone and watch apps are in a private beta</dd></div>
+            </dl>
+          </section>
+
+          <section class="part">
+            <div class="part__told">
+              <h2>One morning, read four times over.</h2>
+              <p>This is the app’s Recovery screen as it was, on one made-up morning. The verdict comes first. Then a list of signals says it again, a coach’s reading says it in other words, and a score says it once more, with a warning between them. It ran to [[2.7 screens|overtrained.screens]].</p>
+              <p>Beside it is the same morning in the version that kept the verdict and put the rest a tap away. Nothing it weighed was dropped: the verdict had counted every signal already.</p>
+            </div>
+            <figure class="strips" aria-label="The Recovery screen before and after, the same morning, to scale">
+              <div class="strip">
+                <p class="strip__name">Before</p>
+                <img src="../../assets/img/overtrained/recovery-before.webp" width="520" height="3016" loading="lazy" decoding="async" alt="The Recovery screen of version 19.2.1, almost three phone screens long.">
+                <i class="strip__mark" style="--tall: 2262; --at: 412; --to: 442; --wide: 79"></i>
+                <i class="strip__mark" style="--tall: 2262; --at: 613; --to: 630; --wide: 14"></i>
+                <i class="strip__mark" style="--tall: 2262; --at: 784; --to: 801; --wide: 18"></i>
+                <i class="strip__mark" style="--tall: 2262; --at: 1594; --to: 1640; --wide: 88"></i>
+                <i class="strip__mark" style="--tall: 2262; --at: 1856; --to: 1930; --wide: 62"></i>
+                <ol class="strip__said" style="--tall: 2262">
+                  <li style="--at: 412; --to: 442">“Green light”</li>
+                  <li style="--at: 613; --to: 630">“Ready”</li>
+                  <li style="--at: 784; --to: 801">“Caution”</li>
+                  <li style="--at: 1594; --to: 1640">“Normal training is reasonable”</li>
+                  <li style="--at: 1856; --to: 1930">“Push”</li>
+                </ol>
+              </div>
+              <div class="strip">
+                <p class="strip__name">After</p>
+                <img src="../../assets/img/overtrained/recovery-after.webp" width="520" height="1224" loading="lazy" decoding="async" alt="The Recovery screen of version 19.6.0, just over one phone screen long, with the verdict and the numbers behind it.">
+                <i class="strip__mark" style="--tall: 918; --at: 412; --to: 442; --wide: 79"></i>
+              </div>
+            </figure>
+          </section>
+
+          <section class="part">
+            <h2>Three decisions</h2>
+            <ul class="choices">
+              <li>
+                <h3>It compares you with yourself.</h3>
+                <p><b>Why</b> The app once said that somebody was [[more than nine hours|overtrained.debt]] behind on sleep while the ring and the band both said they were fine. It had expected too much of them. Now every number is held against your own nights on the same device, and two devices are never averaged.</p>
+                <p><b>What it cost</b> It needs a week of you before it says where you’re heading, and it tells you how many mornings are left.</p>
+              </li>
+              <li>
+                <h3>Of two answers, the more cautious.</h3>
+                <p><b>Why</b> Both engines stayed, since each sees something the other doesn’t. Both screens now show the lower of the two, by the same name. Feeling great changes nothing: a check-in can take a plate off and never put one on.</p>
+                <p><b>What it cost</b> On a day when you’re better than your numbers, it holds you back.</p>
+              </li>
+              <li>
+                <h3>Finished features went too.</h3>
+                <p><b>Why</b> The one answer needed room. I took out the check that watched a video of your lift, the social boards, an approval step for the coach and a Google Health link nobody used: [[13,457 lines|overtrained.deleted]], in a day.</p>
+                <p><b>What it cost</b> Work that was done. The video check alone was [[8,459 lines|overtrained.formcheck]].</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="part">
+            <div class="part__told">
+              <h2>What went wrong: a second reason to rest put a plate back on.</h2>
+              <p>The rule stood in a comment at the top of the file, and no test held the code to it. I found out while moving the verdict to this portfolio. After four and a half hours of sleep, the app said to hold back. Add that you feel rough, and it said to train as planned.</p>
+              <p>The limit for lost sleep only worked while the answer was still Push. Whatever lowered it first switched that limit off. The fix is one line, and a test now tries [[77,760|overtrained.grid]] mornings on every push.</p>
+              <p class="line" role="group" aria-label="The line before and after"><del data-plain>if (call === "push")</del><ins data-plain>if (call === "push" || (score !== null &amp;&amp; score &gt;= 85))</ins></p>
+              <div class="acts">
+                <a class="button" href="https://github.com/0vertrained/0vertrained.exe/commit/b1680295f4677fbc02dae928c3bbec1581f38f1c">See the fix</a>
+              </div>
+            </div>
+            <figure class="twice" data-twice aria-labelledby="twice-title">
+              <p class="twice__title" id="twice-title">A morning with a good score, and reasons to rest</p>
+              <div class="twice__why" role="group" aria-label="Reasons to rest" data-needs-js>
+                <label><input type="checkbox" checked data-twice-short><span>Slept four and a half hours</span></label>
+                <label><input type="checkbox" data-twice-rough><span>Feels rough: slept badly, stressed, no energy</span></label>
+              </div>
+              <div class="twice__side"><h3 data-plain>Version 19.6.0</h3><p data-twice-call="before">Train — capped</p><canvas data-twice-bar="before" aria-hidden="true"></canvas></div>
+              <div class="twice__side"><h3 data-plain>Since 19.6.1</h3><p data-twice-call="now">Train — capped</p><canvas data-twice-bar="now" aria-hidden="true"></canvas></div>
+              <p class="twice__said" data-twice-said aria-live="polite">One reason to rest: both step down to Train — capped.</p>
+            </figure>
+          </section>
+
+          <section class="part">
+            <h2>The rest of the day</h2>
+            <div class="devices" role="group" aria-label="Five screens of the app">
+              <figure class="device"><div class="device__body"><img src="../../assets/img/overtrained/session-dark.webp" width="540" height="1169" loading="lazy" decoding="async" alt="A set of bench press in the app, filled in from the target: 245 pounds for six reps, up from 240 last time."></div><figcaption><b>Training</b>Every set arrives filled in. Last time went clean, so the target is one step up.</figcaption></figure>
+              <figure class="device device--watch">
+                <div class="wrist" role="img" aria-label="The watch app on set one of four of the bench press: 245 pounds, six reps, and a button to log the set.">
+                  <div class="wrist__screen" aria-hidden="true">
+                    <p class="wrist__bar"><i class="wrist__back"></i><b data-plain>Set 1/4</b><span data-plain>6:41</span></p>
+                    <p class="wrist__lift">Barbell Bench Press</p>
+                    <p class="wrist__tiles"><span class="on"><b data-plain>245</b>lb</span><span><b data-plain>6</b>reps</span></p>
+                    <p class="wrist__log">Log set</p>
+                  </div>
+                </div>
+                <figcaption><b>On the wrist</b>The watch app, redrawn from its SwiftUI code. A double tap of finger and thumb logs the set, and the watch keeps it until the phone is back in range.</figcaption>
+              </figure>
+              <figure class="device"><div class="device__body"><img src="../../assets/img/overtrained/recovery-dark.webp" width="540" height="1169" loading="lazy" decoding="async" alt="The Recovery screen: a week of scores, and heart-rate variability, resting heart rate, sleep and temperature, each against the athlete’s own usual."></div><figcaption><b>Recovery</b>What stands behind the answer, each signal against your own usual.</figcaption></figure>
+              <figure class="device"><div class="device__body"><img src="../../assets/img/overtrained/fuel.webp" width="540" height="1169" loading="lazy" decoding="async" alt="The Fuel screen: what is still needed today, and a meal that would close it."></div><figcaption><b>Food</b>What’s still missing today, and a meal that would fill it.</figcaption></figure>
+              <figure class="device"><div class="device__body"><img src="../../assets/img/overtrained/race-the-climb.webp" width="540" height="1169" loading="lazy" decoding="async" alt="Race the Climb: a race course’s climb, run on a treadmill against a pacer."></div><figcaption><b>Race the Climb</b>A race’s hardest climb, rehearsed on a treadmill from the course’s own file.</figcaption></figure>
+            </div>
+          </section>
+
+          <section class="part">
+            <h2>What I measured</h2>
+            <ul class="counts">
+              <li><strong>[[0 of 4,319,568|overtrained.now]]</strong><p>mornings on which one more reason to rest makes today’s version say to train harder.</p></li>
+              <li><strong>[[40 of 40|overtrained.same]]</strong><p>mornings on which this page gave the app’s own answer, word for word.</p>{{dots 40 across 20}}</li>
+              <li><strong>[[28 of 28|overtrained.tables]]</strong><p>tables where the database itself keeps one athlete’s data from another.</p>{{dots 28}}</li>
+              <li><strong>[[10 of 10|overtrained.coach]]</strong><p>questions to the AI coach sent to the right model, or stopped by the right rule.</p>{{dots 10}}</li>
+              <li><strong>[[3,617|overtrained.tests]]</strong><p>automated tests, all passing.</p></li>
+            </ul>
+            <details class="all">
+              <summary>Every measurement, with its source</summary>
+              {{facts overtrained.now overtrained.easier overtrained.grid overtrained.same overtrained.agrees overtrained.tests overtrained.tables overtrained.coach overtrained.secrets overtrained.screens overtrained.deleted}}
+            </details>
+          </section>
+
+          <section class="part">
+            <div class="halves">
+              <div>
+                <h2>What this doesn’t prove</h2>
+                <p>That following it makes anybody fitter, or keeps them from getting hurt. That takes athletes who followed it and athletes who didn’t, and I have neither yet. Where one answer ends and the next begins is a judgment too, from sports science and two weeks of one athlete’s real nights.</p>
+              </div>
+              <div>
+                <h2>What comes next</h2>
+                <p>The App Store, for the iPhone and the watch. And the question above: the app already asks whether you did what it said, so in time it can show how those days went.</p>
+              </div>
+            </div>
+          </section>

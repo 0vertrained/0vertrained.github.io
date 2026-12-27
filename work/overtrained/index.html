@@ -1,135 +1,377 @@
 <!doctype html>
-<html lang="en">
+<!-- Written by site/build.mjs from site/pages/overtrained.html. Change that one, and build again. -->
+<html lang="en" class="study study--night dark sky-dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>0VERTRAINED: a training app for athletes, by Rami Martinez</title>
-  <meta name="description" content="0VERTRAINED is a private training ledger for people who lift and race, on the web, the iPhone and Apple Watch: strength, cardio, food and recovery, and one answer each morning to how hard today should be. Designed and built alone, with 3,617 automated tests and row-level security on all 28 tables.">
-  <meta name="theme-color" content="#edefea" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d131a" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <title>0VERTRAINED: a training app that gives one answer each morning, by Rami Martinez</title>
+  <meta name="description" content="0VERTRAINED is a training app for people who lift and race. It weighs last night against your own last two weeks and says how hard to train today. A reason to rest may only make the answer more cautious. Change a night here and try it.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#141d3c">
   <link rel="canonical" href="https://0vertrained.github.io/work/overtrained/">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://0vertrained.github.io/work/overtrained/">
-  <meta property="og:title" content="0VERTRAINED: a training app for people who lift and race, designed and built alone">
-  <meta property="og:description" content="A case study by Rami Martinez: the product, how recovery and training are worked out, and how it is checked.">
+  <meta property="og:title" content="One answer each morning.">
+  <meta property="og:description" content="0VERTRAINED, by Rami Martinez: a training app that says how hard to train today, with one rule that wasn’t true until it was tested on 4.3 million mornings.">
   <meta property="og:image" content="https://0vertrained.github.io/assets/img/share/overtrained.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Three 0VERTRAINED screens on a phone: Today, Recovery and a session on the bench press.">
+  <meta property="og:image:alt" content="0VERTRAINED, a training app that gives one answer each morning, by Rami Martinez">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css">
-  <script>document.documentElement.classList.add("js")</script>
-  <script type="module" src="../../assets/js/main.js"></script>
+  <link rel="stylesheet" href="../../assets/css/day.css">
+  <link rel="stylesheet" href="../../assets/css/study.css">
+  <link rel="stylesheet" href="../../assets/css/parts/morning.css">
+  <link rel="modulepreload" href="../../assets/js/day.js">
+  <link rel="modulepreload" href="../../assets/js/scene.js">
+  <link rel="modulepreload" href="../../assets/js/plaster.js">
+  <link rel="modulepreload" href="../../assets/js/sky.js">
+  <link rel="modulepreload" href="../../assets/js/skyline.js">
+  <link rel="modulepreload" href="../../assets/js/skyline-data.js">
+  <link rel="modulepreload" href="../../assets/js/land.js">
+  <link rel="modulepreload" href="../../assets/js/palette.js">
+  <script>
+    // From one page of the site to the next, the old one stays in view until this one's light is drawn (day.js).
+    (function (html) {
+      var shown = "::view-transition-new(root)", drawn = false;
+      html.classList.add("js");
+      window.arrive = function () { drawn = true; };
+      addEventListener("pagereveal", function (event) {
+        if (event.viewTransition && !drawn) event.viewTransition.ready.then(function () {
+          var wait = html.animate({ opacity: [0, 0] }, { duration: 1600, pseudoElement: shown, fill: "forwards" });
+          window.arrive = function () {
+            window.arrive = function () {};
+            html.animate({ opacity: [0, 1] }, { duration: 340, easing: "ease-out", pseudoElement: shown, fill: "forwards" });
+            wait.cancel();
+          };
+          if (drawn) window.arrive();
+          wait.finished.then(window.arrive, function () {});
+        }, function () {});
+      });
+    })(document.documentElement);
+  </script>
+  <noscript><style>video[data-play], [data-needs-js] { display: none !important }</style></noscript>
+  <script type="module" src="../../assets/js/day.js"></script>
+  <script type="module" src="../../assets/js/study.js"></script>
 </head>
-<body class="page">
+<body>
   <a class="skip" href="#main">Skip to the case study</a>
 
-  <nav class="sitebar" data-sitebar aria-label="Rami Martinez’s work">
-    <ul class="sitebar__links">
-      <li><a class="sitebar__home" href="../../"><span>Rami<span class="sitebar__surname"> Martinez</span></span></a></li>
-      <li><a href="../ensemble/"><span translate="no">Ensemble</span> <span class="sitebar__what">AI agent team</span></a></li>
-      <li><a href="../caduceus/"><span translate="no">Caduceus</span> <span class="sitebar__what">Insurance approvals</span></a></li>
-      <li><a href="../switchyard/"><span translate="no">Switchyard</span> <span class="sitebar__what">LLM gateway</span></a></li>
-      <li><a href="../lattice/"><span translate="no">Lattice</span> <span class="sitebar__what">Robot missions</span></a></li>
-      <li><a href="../overtrained/" aria-current="page"><span translate="no">0VERTRAINED</span> <span class="sitebar__what">Training app</span></a></li>
-      <li><a href="../experience/">Experience</a></li>
-      <li><a href="../../#contact">Contact</a></li>
-    </ul>
-    <a class="sitebar__resume" href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
-  </nav>
-
-  <main id="main">
-    <article class="project" id="overtrained" aria-labelledby="overtrained-title">
-      <header class="project__head">
-        <h1 class="project__title" id="overtrained-title" translate="no">0VERTRAINED</h1>
-        <p class="project__kind">A training app for people who lift and race, designed and built alone</p>
-      </header>
-
-      <div class="project__lead">
-        <ul class="phones" tabindex="0" aria-label="0VERTRAINED screens">
-          <li><figure><img src="../../assets/img/overtrained/today.webp" width="540" height="1169" loading="lazy" decoding="async" alt="The Today screen on a Monday: the morning check-in, then the day’s call, Push at 97, Green light, load the bar, over Upper A, push and triceps, with a Start session button; below it, yesterday’s daytime stress from Oura, today’s lift and run, and tomorrow’s session."><figcaption>Today: the morning’s check-in, the day’s call and the session, one tap from starting.</figcaption></figure></li>
-          <li><figure><img src="../../assets/img/overtrained/recovery.webp" width="540" height="1169" loading="lazy" decoding="async" alt="Recovery, below the day’s call: the score’s seven-day trend, rising to 97, then heart-rate variability, resting heart rate, sleep and temperature from Oura, each against its baseline, and Oura’s resilience over the last 14 days, Strong."><figcaption>Recovery shows the evidence behind the call, each signal against your own baseline.</figcaption></figure></li>
-          <li><figure><img src="../../assets/img/overtrained/session.webp" width="540" height="1169" loading="lazy" decoding="async" alt="A session on barbell bench press: last time 240 pounds for four sets of six, and today’s target, 245, since every set reached six reps without a technique flag."><figcaption>Every set last time hit its reps cleanly, so today’s target goes up the smallest step.</figcaption></figure></li>
-          <li><figure><img src="../../assets/img/overtrained/race-the-climb.webp" width="540" height="1169" loading="lazy" decoding="async" alt="Race the Climb with its sample course, Switchback Ridge: an elevation profile 0.79 kilometers long with 60 meters of ascent and three landmarks, raced against a target pacer at 6:00 per kilometer."><figcaption>Race the Climb rehearses a course’s climb indoors, against a pacer or a ghost of an earlier run.</figcaption></figure></li>
-          <li><figure><img src="../../assets/img/overtrained/fuel.webp" width="540" height="1169" loading="lazy" decoding="async" alt="Fuel: protein first, with 78 grams and 1,530 calories still to go today, and the meal that closes the gap best, a chicken and rice bowl."><figcaption>Fuel shows what’s still needed today and the next meal that closes it.</figcaption></figure></li>
+  <header class="top" data-top>
+    <div class="top__in">
+      <a class="top__name" href="../../">Rami Martinez<span class="top__clock" data-clock aria-hidden="true"></span></a>
+      <nav class="path" data-path aria-label="The work">
+        <svg class="path__line" viewBox="0 0 720 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="" vector-effect="non-scaling-stroke"></polyline></svg>
+        <ul class="path__stops">
+          <li><a href="../../work/ensemble/" data-at="2026-12-26T02:10:00-07:00"><b translate="no">Ensemble</b> <span>AI agent team</span></a></li>
+          <li><a href="../../work/caduceus/" data-at="2026-12-26T10:40:00-07:00"><b translate="no">Caduceus</b> <span>Insurance approvals</span></a></li>
+          <li><a href="../../work/switchyard/" data-at="2026-12-26T12:00:00-07:00"><b translate="no">Switchyard</b> <span>LLM gateway</span></a></li>
+          <li><a href="../../work/experience/" data-at="2026-12-26T16:18:00-07:00"><b>Experience</b> <span>Bank and hospital</span></a></li>
+          <li><a href="../../#more" data-at="2026-12-26T20:49:00-07:00" aria-current="true"><b>More</b> <span>Training app, robots</span></a></li>
+          <li><a href="../../#about" data-at="2026-12-27T07:32:00-07:00"><b>About</b> <span>And how to reach me</span></a></li>
         </ul>
-        <p class="note">Captured from the demo build of December 1, 2026, with seeded, made-up data.</p>
-      </div>
+        <span class="path__sun" data-sun aria-hidden="true" hidden></span>
+      </nav>
+      <nav class="top__links" aria-label="Elsewhere">
+        <a href="https://github.com/0vertrained">GitHub</a>
+        <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+        <a href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      </nav>
+      <button class="top__menu" type="button" data-menu-open aria-haspopup="dialog">Menu</button>
+    </div>
+  </header>
 
-      <div class="project__body">
-        <div class="project__main">
-          <div class="prose">
-            <p>0VERTRAINED is a private training ledger for people who lift and race. It logs strength, cardio, food and recovery, typed in or pulled from a wearable, and answers one question each morning: how hard should today be? It runs on the web and as an iPhone app, with an Apple Watch app beside it. I train this way myself, and I designed and built all of it, from the design system and the data model to the wearable integrations, the coach and the watch.</p>
-            <p>It’s in beta on the web, with a cap on sign-ups, and in a private beta on the iPhone and watch. The AI coach is open only to my account for now. Version 20.0 rebuilt every screen in one design system, Ledger, with primary controls at least 44&nbsp;px, text never under 12&nbsp;px and motion that follows the system’s reduce-motion setting.</p>
+  <dialog class="menu" data-menu aria-label="Menu">
+    <div class="menu__head">
+      <p>Rami Martinez</p>
+      <button class="top__menu" type="button" data-menu-close>Close</button>
+    </div>
+    <ul class="menu__stops">
+      <li><a href="../../work/ensemble/"><time>2:10 am</time><span><b translate="no">Ensemble</b> A team of AI agents that writes software</span></a></li>
+      <li><a href="../../work/caduceus/"><time>10:40 am</time><span><b translate="no">Caduceus</b> An agent for insurance approvals</span></a></li>
+      <li><a href="../../work/switchyard/"><time>12:00 pm</time><span><b translate="no">Switchyard</b> An LLM gateway that tests which model to use</span></a></li>
+      <li><a href="../../work/experience/"><time>4:18 pm</time><span><b>Experience</b> A bank for four years, a hospital system for nearly five</span></a></li>
+      <li><a href="../../#more" aria-current="true"><time>8:49 pm</time><span><b>More</b> A training app, and robots that keep to their mission</span></a></li>
+      <li><a href="../../#about"><time>7:32 am</time><span><b>About</b> Who I am, and how to reach me</span></a></li>
+    </ul>
+    <p class="menu__links">
+      <a href="../../">Front page</a>
+      <a href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+      <a href="https://github.com/0vertrained">GitHub</a>
+    </p>
+  </dialog>
+
+  <div class="day" data-day data-land="../../assets/img/land/">
+    <canvas class="stage" data-stage aria-hidden="true"></canvas>
+    <canvas class="front" data-front aria-hidden="true"></canvas>
+
+    <main class="page" id="main" data-page>
+      <article class="scene scene--study scene--night" data-scene data-word="0VERTRAINED" data-at="2026-12-27T06:16:00-07:00" data-pan="-0.5" style="--flat: #5f6a88; --flat-ink: #fff; --flat-soft: 100%" aria-labelledby="title">
+        <picture class="still"><source media="(max-width: 47.99rem)" srcset="../../assets/img/day/overtrained-narrow.webp"><img src="../../assets/img/day/overtrained.webp" alt="" loading="lazy" decoding="async"></picture>
+        <div class="wall" id="overtrained">
+          <header class="lead">
+            <h1 id="title"><span class="said">0VERTRAINED. </span>One answer each morning.</h1>
+            <div class="lead__words">
+              <p class="lede"><span translate="no">0VERTRAINED</span> is my training app for people who lift and race. It weighs last night against your own last two weeks, asks how you feel, and says how hard to train today. Its one rule: a reason to rest can only make the answer more cautious. I tried that on <button class="fact" type="button" popovertarget="source-overtrained-mornings">4.3 million mornings</button>, and it failed on <button class="fact" type="button" popovertarget="source-overtrained-easier">18,048</button>. <strong>This is the app’s own code, with that fixed.</strong></p>
+              <div class="acts">
+                <a class="button button--main" href="https://0vertrained.com">Visit the app</a>
+                <a class="button" href="https://github.com/0vertrained/0vertrained.exe">Read the code</a>
+              </div>
+            </div>
+            <figure class="lead__show morning" data-morning aria-labelledby="morning-title">
+              <p class="morning__title" id="morning-title"><span data-needs-js>Change last night, and say how you feel</span><noscript>One morning in the app</noscript></p>
+              <canvas class="morning__bar" data-morning-bar aria-hidden="true"></canvas>
+              <div class="night">
+                <span class="night__head" aria-hidden="true"></span><span class="night__head">Last night</span><span class="night__head night__points">Points</span>
+                <label for="night-hrv">Heart-rate variability</label><output for="night-hrv" data-plain>61 ms</output><span class="night__points" data-morning-points="hrv" data-plain>35/35</span>
+                <div class="rail"><input type="range" id="night-hrv" name="hrv" min="30" max="90" step="1" value="61"></div>
+                <label for="night-rhr">Resting heart rate</label><output for="night-rhr" data-plain>57 bpm</output><span class="night__points" data-morning-points="rhr" data-plain>25/25</span>
+                <div class="rail"><input type="range" id="night-rhr" name="rhr" min="48" max="74" step="1" value="57"></div>
+                <label for="night-hours">Sleep</label><output for="night-hours" data-plain>7 h 15 m</output><span class="night__points" data-morning-points="hours" data-plain>22/25</span>
+                <div class="rail"><input type="range" id="night-hours" name="hours" min="3" max="9.5" step="0.25" value="7.25"></div>
+                <span class="night__same">Skin temperature</span><span class="night__is">As usual</span><span class="night__points" data-plain>15/15</span>
+                <p class="morning__key" data-needs-js>Each small peg is a night in the two weeks before. The athlete is made up.</p>
+              </div>
+              <div class="phone">
+                <div class="app" translate="no">
+                  <p class="app__top"><b>Today</b><span data-plain>6:16</span></p>
+                  <div class="app__card">
+                    <p class="app__call"><span class="app__meter" data-morning-meter aria-hidden="true"><i style="--n:1"></i><i style="--n:2"></i><i style="--n:3"></i><i style="--n:4"></i><i style="--n:5"></i></span><b class="app__stamp" data-morning-stamp>Push</b><span class="app__score"><b data-morning-score data-plain>97</b><span data-plain>/100</span></span></p>
+                    <p class="app__headline" data-morning-headline>Green light — load the bar.</p>
+                    <p class="app__todo" data-morning-todo>Run your planned session and push the top sets.</p>
+                  </div>
+                  <div class="feel" role="group" aria-label="How do you feel?">
+                    <p aria-hidden="true">How do you feel?</p>
+                    <fieldset><legend>Slept</legend><label><input type="radio" name="sleepQuality" value="3">poorly</label><label><input type="radio" name="sleepQuality" value="6" checked>fine</label><label><input type="radio" name="sleepQuality" value="9">well</label></fieldset>
+                    <fieldset><legend>Sore</legend><label><input type="radio" name="soreness" value="2" checked>no</label><label><input type="radio" name="soreness" value="5">some</label><label><input type="radio" name="soreness" value="8">very</label></fieldset>
+                    <fieldset><legend>Stress</legend><label><input type="radio" name="stress" value="2" checked>low</label><label><input type="radio" name="stress" value="5">some</label><label><input type="radio" name="stress" value="8">high</label></fieldset>
+                    <fieldset><legend>Energy</legend><label><input type="radio" name="energy" value="3">low</label><label><input type="radio" name="energy" value="6" checked>ok</label><label><input type="radio" name="energy" value="9">high</label></fieldset>
+                  </div>
+                </div>
+              </div>
+              <p class="morning__said" data-morning-said>Two engines read it, one for each of the app’s screens. Both say Push.</p>
+              <p class="said" data-morning-heard aria-live="polite"></p>
+            </figure>
+          </header>
+
+          <section class="part">
+            <div class="part__said">
+              <h2>Everything had an opinion about my morning.</h2>
+              <p>A ring gives you one score, a band gives you another, and your legs have a third. By version <span data-plain>19.5</span> my own app had joined in. About twenty modules gave advice, and two of its screens read the same night with two engines that could disagree. I train this way myself, and I wanted what a coach would tell me: how hard, today?</p>
+            </div>
+            <dl class="made">
+              <div><dt>Made by</dt><dd>Me, alone: the design, the data model, the app and the watch</dd></div>
+              <div><dt>Made with</dt><dd>React, Postgres on Supabase, and Netlify Functions. Swift on the iPhone and the watch</dd></div>
+              <div><dt>It reads</dt><dd>Oura, Whoop, Strava, Apple Health and Bluetooth heart-rate monitors</dd></div>
+              <div><dt>Where it is</dt><dd>In beta at <a href="https://0vertrained.com">0vertrained.com</a>, with a cap on sign-ups. The iPhone and watch apps are in a private beta</dd></div>
+            </dl>
+          </section>
+
+          <section class="part">
+            <div class="part__told">
+              <h2>One morning, read four times over.</h2>
+              <p>This is the app’s Recovery screen as it was, on one made-up morning. The verdict comes first. Then a list of signals says it again, a coach’s reading says it in other words, and a score says it once more, with a warning between them. It ran to <button class="fact" type="button" popovertarget="source-overtrained-screens">2.7 screens</button>.</p>
+              <p>Beside it is the same morning in the version that kept the verdict and put the rest a tap away. Nothing it weighed was dropped: the verdict had counted every signal already.</p>
+            </div>
+            <figure class="strips" aria-label="The Recovery screen before and after, the same morning, to scale">
+              <div class="strip">
+                <p class="strip__name">Before</p>
+                <img src="../../assets/img/overtrained/recovery-before.webp" width="520" height="3016" loading="lazy" decoding="async" alt="The Recovery screen of version 19.2.1, almost three phone screens long.">
+                <i class="strip__mark" style="--tall: 2262; --at: 412; --to: 442; --wide: 79"></i>
+                <i class="strip__mark" style="--tall: 2262; --at: 613; --to: 630; --wide: 14"></i>
+                <i class="strip__mark" style="--tall: 2262; --at: 784; --to: 801; --wide: 18"></i>
+                <i class="strip__mark" style="--tall: 2262; --at: 1594; --to: 1640; --wide: 88"></i>
+                <i class="strip__mark" style="--tall: 2262; --at: 1856; --to: 1930; --wide: 62"></i>
+                <ol class="strip__said" style="--tall: 2262">
+                  <li style="--at: 412; --to: 442">“Green light”</li>
+                  <li style="--at: 613; --to: 630">“Ready”</li>
+                  <li style="--at: 784; --to: 801">“Caution”</li>
+                  <li style="--at: 1594; --to: 1640">“Normal training is reasonable”</li>
+                  <li style="--at: 1856; --to: 1930">“Push”</li>
+                </ol>
+              </div>
+              <div class="strip">
+                <p class="strip__name">After</p>
+                <img src="../../assets/img/overtrained/recovery-after.webp" width="520" height="1224" loading="lazy" decoding="async" alt="The Recovery screen of version 19.6.0, just over one phone screen long, with the verdict and the numbers behind it.">
+                <i class="strip__mark" style="--tall: 918; --at: 412; --to: 442; --wide: 79"></i>
+              </div>
+            </figure>
+          </section>
+
+          <section class="part">
+            <h2>Three decisions</h2>
+            <ul class="choices">
+              <li>
+                <h3>It compares you with yourself.</h3>
+                <p><b>Why</b> The app once said that somebody was <button class="fact" type="button" popovertarget="source-overtrained-debt">more than nine hours</button> behind on sleep while the ring and the band both said they were fine. It had expected too much of them. Now every number is held against your own nights on the same device, and two devices are never averaged.</p>
+                <p><b>What it cost</b> It needs a week of you before it says where you’re heading, and it tells you how many mornings are left.</p>
+              </li>
+              <li>
+                <h3>Of two answers, the more cautious.</h3>
+                <p><b>Why</b> Both engines stayed, since each sees something the other doesn’t. Both screens now show the lower of the two, by the same name. Feeling great changes nothing: a check-in can take a plate off and never put one on.</p>
+                <p><b>What it cost</b> On a day when you’re better than your numbers, it holds you back.</p>
+              </li>
+              <li>
+                <h3>Finished features went too.</h3>
+                <p><b>Why</b> The one answer needed room. I took out the check that watched a video of your lift, the social boards, an approval step for the coach and a Google Health link nobody used: <button class="fact" type="button" popovertarget="source-overtrained-deleted">13,457 lines</button>, in a day.</p>
+                <p><b>What it cost</b> Work that was done. The video check alone was <button class="fact" type="button" popovertarget="source-overtrained-formcheck">8,459 lines</button>.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="part">
+            <div class="part__told">
+              <h2>What went wrong: a second reason to rest put a plate back on.</h2>
+              <p>The rule stood in a comment at the top of the file, and no test held the code to it. I found out while moving the verdict to this portfolio. After four and a half hours of sleep, the app said to hold back. Add that you feel rough, and it said to train as planned.</p>
+              <p>The limit for lost sleep only worked while the answer was still Push. Whatever lowered it first switched that limit off. The fix is one line, and a test now tries <button class="fact" type="button" popovertarget="source-overtrained-grid">77,760</button> mornings on every push.</p>
+              <p class="line" role="group" aria-label="The line before and after"><del data-plain>if (call === "push")</del><ins data-plain>if (call === "push" || (score !== null &amp;&amp; score &gt;= 85))</ins></p>
+              <div class="acts">
+                <a class="button" href="https://github.com/0vertrained/0vertrained.exe/commit/b1680295f4677fbc02dae928c3bbec1581f38f1c">See the fix</a>
+              </div>
+            </div>
+            <figure class="twice" data-twice aria-labelledby="twice-title">
+              <p class="twice__title" id="twice-title">A morning with a good score, and reasons to rest</p>
+              <div class="twice__why" role="group" aria-label="Reasons to rest" data-needs-js>
+                <label><input type="checkbox" checked data-twice-short><span>Slept four and a half hours</span></label>
+                <label><input type="checkbox" data-twice-rough><span>Feels rough: slept badly, stressed, no energy</span></label>
+              </div>
+              <div class="twice__side"><h3 data-plain>Version 19.6.0</h3><p data-twice-call="before">Train — capped</p><canvas data-twice-bar="before" aria-hidden="true"></canvas></div>
+              <div class="twice__side"><h3 data-plain>Since 19.6.1</h3><p data-twice-call="now">Train — capped</p><canvas data-twice-bar="now" aria-hidden="true"></canvas></div>
+              <p class="twice__said" data-twice-said aria-live="polite">One reason to rest: both step down to Train — capped.</p>
+            </figure>
+          </section>
+
+          <section class="part">
+            <h2>The rest of the day</h2>
+            <div class="devices" role="group" aria-label="Five screens of the app">
+              <figure class="device"><div class="device__body"><img src="../../assets/img/overtrained/session-dark.webp" width="540" height="1169" loading="lazy" decoding="async" alt="A set of bench press in the app, filled in from the target: 245 pounds for six reps, up from 240 last time."></div><figcaption><b>Training</b>Every set arrives filled in. Last time went clean, so the target is one step up.</figcaption></figure>
+              <figure class="device device--watch">
+                <div class="wrist" role="img" aria-label="The watch app on set one of four of the bench press: 245 pounds, six reps, and a button to log the set.">
+                  <div class="wrist__screen" aria-hidden="true">
+                    <p class="wrist__bar"><i class="wrist__back"></i><b data-plain>Set 1/4</b><span data-plain>6:41</span></p>
+                    <p class="wrist__lift">Barbell Bench Press</p>
+                    <p class="wrist__tiles"><span class="on"><b data-plain>245</b>lb</span><span><b data-plain>6</b>reps</span></p>
+                    <p class="wrist__log">Log set</p>
+                  </div>
+                </div>
+                <figcaption><b>On the wrist</b>The watch app, redrawn from its SwiftUI code. A double tap of finger and thumb logs the set, and the watch keeps it until the phone is back in range.</figcaption>
+              </figure>
+              <figure class="device"><div class="device__body"><img src="../../assets/img/overtrained/recovery-dark.webp" width="540" height="1169" loading="lazy" decoding="async" alt="The Recovery screen: a week of scores, and heart-rate variability, resting heart rate, sleep and temperature, each against the athlete’s own usual."></div><figcaption><b>Recovery</b>What stands behind the answer, each signal against your own usual.</figcaption></figure>
+              <figure class="device"><div class="device__body"><img src="../../assets/img/overtrained/fuel.webp" width="540" height="1169" loading="lazy" decoding="async" alt="The Fuel screen: what is still needed today, and a meal that would close it."></div><figcaption><b>Food</b>What’s still missing today, and a meal that would fill it.</figcaption></figure>
+              <figure class="device"><div class="device__body"><img src="../../assets/img/overtrained/race-the-climb.webp" width="540" height="1169" loading="lazy" decoding="async" alt="Race the Climb: a race course’s climb, run on a treadmill against a pacer."></div><figcaption><b>Race the Climb</b>A race’s hardest climb, rehearsed on a treadmill from the course’s own file.</figcaption></figure>
+            </div>
+          </section>
+
+          <section class="part">
+            <h2>What I measured</h2>
+            <ul class="counts">
+              <li><strong><button class="fact" type="button" popovertarget="source-overtrained-now">0 of 4,319,568</button></strong><p>mornings on which one more reason to rest makes today’s version say to train harder.</p></li>
+              <li><strong><button class="fact" type="button" popovertarget="source-overtrained-same">40 of 40</button></strong><p>mornings on which this page gave the app’s own answer, word for word.</p><svg class="dots" viewBox="0 0 200 20" width="200" height="20" aria-hidden="true" focusable="false"><path d="M5 5h190.5M5 15h190.5"/></svg></li>
+              <li><strong><button class="fact" type="button" popovertarget="source-overtrained-tables">28 of 28</button></strong><p>tables where the database itself keeps one athlete’s data from another.</p><svg class="dots" viewBox="0 0 280 10" width="280" height="10" aria-hidden="true" focusable="false"><path d="M5 5h270.5"/></svg></li>
+              <li><strong><button class="fact" type="button" popovertarget="source-overtrained-coach">10 of 10</button></strong><p>questions to the AI coach sent to the right model, or stopped by the right rule.</p><svg class="dots" viewBox="0 0 100 10" width="100" height="10" aria-hidden="true" focusable="false"><path d="M5 5h90.5"/></svg></li>
+              <li><strong><button class="fact" type="button" popovertarget="source-overtrained-tests">3,617</button></strong><p>automated tests, all passing.</p></li>
+            </ul>
+            <details class="all">
+              <summary>Every measurement, with its source</summary>
+              <table><thead><tr><th scope="col">Result</th><th scope="col">What was measured</th><th scope="col">When, and where to check</th></tr></thead><tbody><tr><td>0 of 4,319,568</td><td>The same mornings on version 20.0.0, the one in use.</td><td>December 26, 2026<br><a href="https://github.com/0vertrained/0vertrained.exe/blob/b1680295f4677fbc02dae928c3bbec1581f38f1c/V19_6_1_SLEEP_CEILING_HOLDS_RELEASE.md">What was tried</a></td></tr><tr><td>18,048</td><td>Mornings on which one more reason to rest made version 19.6.0 say to train harder. The limit for lost sleep only worked while the answer was still Push, so whatever lowered it first switched that limit off.</td><td>November 1, 2026, and again on December 26<br><a href="https://github.com/0vertrained/0vertrained.exe/blob/b1680295f4677fbc02dae928c3bbec1581f38f1c/V19_6_1_SLEEP_CEILING_HOLDS_RELEASE.md">What happened</a></td></tr><tr><td>77,760</td><td>Mornings in the test that keeps it so, on every push. It fails on version 19.6.0.</td><td>Since November 1, 2026<br><a href="https://github.com/0vertrained/0vertrained.exe/blob/main/src/__tests__/verdictMonotone.test.js">The test</a></td></tr><tr><td>40 of 40</td><td>Mornings on which this page and the app’s own Today screen gave the same answer, word for word: the call, the score, the headline and the line under it.</td><td>December 26, 2026<br><a href="https://github.com/0vertrained/0vertrained.github.io/tree/main/tools/overtrained">How it was compared</a></td></tr><tr><td>0.79</td><td>How closely the app’s score followed Oura’s own readiness score, day by day, where 1 is exactly. With Whoop’s recovery score it was 0.68. The two devices followed each other at 0.77.</td><td>Version 16.7.0<br><a href="https://github.com/0vertrained/0vertrained.exe/blob/0f6e66178f50d4a8d1be90b66c5478027a1c0545/V16_7_0_DATA_DRIVEN_CALIBRATION_RELEASE.md">The comparison</a></td></tr><tr><td>3,617</td><td>Automated tests, in 330 files, all passing. The Swift tests of the iPhone and watch apps run apart and aren’t counted.</td><td>December 26, 2026<br><a href="https://github.com/0vertrained/0vertrained.exe/tree/main/src/__tests__">The tests</a></td></tr><tr><td>28 of 28</td><td>Tables in the database where the database itself keeps one athlete’s rows from another.</td><td>December 26, 2026<br><a href="https://github.com/0vertrained/0vertrained.exe/tree/main/supabase">The schema</a></td></tr><tr><td>10 of 10</td><td>Questions to the coach that went to the right model, or were stopped by the right safety rule.</td><td>December 26, 2026<br><a href="https://github.com/0vertrained/0vertrained.exe/blob/main/evals/coach-cases.json">The cases</a></td></tr><tr><td>0</td><td>Keys and passwords found in the built app by the scan that runs before every release.</td><td>December 26, 2026<br><a href="https://github.com/0vertrained/0vertrained.exe/blob/main/scripts/quality-gate.mjs">The release gate</a></td></tr><tr><td>2.7 screens</td><td>How far the Recovery screen ran down a phone in version 19.5: 2,313 pixels, with 45 labels. In 19.6 it’s 969 pixels and 20 labels, just over one screen. Nothing it weighed was dropped.</td><td>Version 19.6.0<br><a href="https://github.com/0vertrained/0vertrained.exe/blob/b1680295f4677fbc02dae928c3bbec1581f38f1c/V19_6_0_LESS_ON_EVERY_SCREEN_RELEASE.md">What went where</a></td></tr><tr><td>13,457 lines</td><td>Lines taken out from version 19.6.1 to 19.9.0, against 729 put in. 4,205 of them were tests of what went.</td><td>November 24, 2026<br><a href="https://github.com/0vertrained/0vertrained.exe/compare/82c1f32f93d2d596f66efbf213969803f0686095...1b1059587f8d40cc3e7effcd5b25f35e410717d1">The change, line by line</a></td></tr></tbody></table>
+            </details>
+          </section>
+
+          <section class="part">
+            <div class="halves">
+              <div>
+                <h2>What this doesn’t prove</h2>
+                <p>That following it makes anybody fitter, or keeps them from getting hurt. That takes athletes who followed it and athletes who didn’t, and I have neither yet. Where one answer ends and the next begins is a judgment too, from sports science and two weeks of one athlete’s real nights.</p>
+              </div>
+              <div>
+                <h2>What comes next</h2>
+                <p>The App Store, for the iPhone and the watch. And the question above: the app already asks whether you did what it said, so in time it can show how those days went.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <section class="scene scene--next" data-scene data-word="MARTINEZ" data-at="2026-12-27T07:32:00-07:00" data-pan="1" style="--flat: #9a90a3" data-down aria-labelledby="next-title">
+        <div class="scene__gap"><picture class="still"><source media="(max-width: 47.99rem)" srcset="../../assets/img/day/about-narrow.webp"><img src="../../assets/img/day/about.webp" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="wall" id="next">
+          <div class="next">
+            <h2 id="next-title"><span class="said">Next: About. </span><a href="../../#about">Why it has to show its work.</a></h2>
+            <div>
+              <p class="lede">Who I am, where I learned that, and how to reach me.</p>
+              <div class="acts">
+                <a class="button button--main" href="../../#about">Read about me</a>
+                <a class="button" href="../../#work">All the work</a>
+              </div>
+            </div>
           </div>
-          <ul class="actions">
-            <li><a class="button button--primary" href="https://0vertrained.netlify.app/#/demo">See the demo</a></li>
-            <li><a class="button" href="https://0vertrained.netlify.app/"><span>Visit <span translate="no">0VERTRAINED</span></span></a></li>
-            <li><a class="button" href="https://github.com/0vertrained/0vertrained.exe">Read the code</a></li>
-          </ul>
         </div>
-        <dl class="facts">
-          <div><dt>Built with</dt><dd>React, Vite, Supabase (Postgres with row-level security), Netlify Functions and Web Push; Capacitor and Swift for the iPhone app, SwiftUI for the watch</dd></div>
-          <div><dt>Wearables</dt><dd>Oura, Whoop and Strava over OAuth, Apple Health, and heart-rate monitors over Bluetooth</dd></div>
-          <div><dt>Models</dt><dd>A coach on Ollama Cloud, routed between fast, main and deep models</dd></div>
-          <div><dt>Status</dt><dd>In beta on the web, with a cap on sign-ups; the iPhone and watch apps are in a private beta. The screens are from the version of December 1, 2026.</dd></div>
-        </dl>
+      </section>
+
+    <div class="source" popover id="source-overtrained-mornings">
+      <p>Every morning on a grid: each score from 0 to 100, sleep debt from 0 to 8 hours in quarter hours, four levels of training load, signs of illness or none, and all 81 check-ins, with and without illness or injury. For each, every reason to rest is taken away in turn, and the answer may not get more cautious.</p>
+      <p><b>What it doesn’t say</b> It tries one of the app’s two engines, the one behind the Recovery screen.</p>
+      <p class="source__foot"><span>November 1, 2026, and again on December 26</span> <a href="https://github.com/0vertrained/0vertrained.exe/blob/b1680295f4677fbc02dae928c3bbec1581f38f1c/V19_6_1_SLEEP_CEILING_HOLDS_RELEASE.md">What was tried, and what came of it</a></p>
+    </div>
+    <div class="source" popover id="source-overtrained-easier">
+      <p>Mornings on which one more reason to rest made version 19.6.0 say to train harder. The limit for lost sleep only worked while the answer was still Push, so whatever lowered it first switched that limit off.</p>
+      <p class="source__foot"><span>November 1, 2026, and again on December 26</span> <a href="https://github.com/0vertrained/0vertrained.exe/blob/b1680295f4677fbc02dae928c3bbec1581f38f1c/V19_6_1_SLEEP_CEILING_HOLDS_RELEASE.md">What happened</a></p>
+    </div>
+    <div class="source" popover id="source-overtrained-screens">
+      <p>How far the Recovery screen ran down a phone in version 19.5: 2,313 pixels, with 45 labels. In 19.6 it’s 969 pixels and 20 labels, just over one screen. Nothing it weighed was dropped.</p>
+      <p><b>What it doesn’t say</b> Measured in the demo, 390 pixels wide.</p>
+      <p class="source__foot"><span>Version 19.6.0</span> <a href="https://github.com/0vertrained/0vertrained.exe/blob/b1680295f4677fbc02dae928c3bbec1581f38f1c/V19_6_0_LESS_ON_EVERY_SCREEN_RELEASE.md">What went where</a></p>
+    </div>
+    <div class="source" popover id="source-overtrained-debt">
+      <p>The sleep that the app said one athlete was behind, in a week when an Oura ring and a Whoop band both called it minimal. It took its bar from a single night, counted naps for nothing, and expected at least seven hours of everyone. The same week reads 1.3 hours since.</p>
+      <p class="source__foot"><span>Version 16.9.0</span> <a href="https://github.com/0vertrained/0vertrained.exe/blob/0f6e66178f50d4a8d1be90b66c5478027a1c0545/V16_9_0_SLEEP_DEBT_RECONCILIATION_RELEASE.md">What was wrong</a></p>
+    </div>
+    <div class="source" popover id="source-overtrained-deleted">
+      <p>Lines taken out from version 19.6.1 to 19.9.0, against 729 put in. 4,205 of them were tests of what went.</p>
+      <p class="source__foot"><span>November 24, 2026</span> <a href="https://github.com/0vertrained/0vertrained.exe/compare/82c1f32f93d2d596f66efbf213969803f0686095...1b1059587f8d40cc3e7effcd5b25f35e410717d1">The change, line by line</a></p>
+    </div>
+    <div class="source" popover id="source-overtrained-formcheck">
+      <p>The lines that went with Form Check, its tests among them. It looked at a video of a lift.</p>
+      <p class="source__foot"><span>November 24, 2026</span> <a href="https://github.com/0vertrained/0vertrained.exe/commit/535969c">The commit</a></p>
+    </div>
+    <div class="source" popover id="source-overtrained-grid">
+      <p>Mornings in the test that keeps it so, on every push. It fails on version 19.6.0.</p>
+      <p class="source__foot"><span>Since November 1, 2026</span> <a href="https://github.com/0vertrained/0vertrained.exe/blob/main/src/__tests__/verdictMonotone.test.js">The test</a></p>
+    </div>
+    <div class="source" popover id="source-overtrained-now">
+      <p>The same mornings on version 20.0.0, the one in use.</p>
+      <p><b>What it doesn’t say</b> It says the engine keeps its own rule. It doesn’t say that the rule is right for you.</p>
+      <p class="source__foot"><span>December 26, 2026</span> <a href="https://github.com/0vertrained/0vertrained.exe/blob/b1680295f4677fbc02dae928c3bbec1581f38f1c/V19_6_1_SLEEP_CEILING_HOLDS_RELEASE.md">What was tried</a></p>
+    </div>
+    <div class="source" popover id="source-overtrained-same">
+      <p>Mornings on which this page and the app’s own Today screen gave the same answer, word for word: the call, the score, the headline and the line under it.</p>
+      <p><b>What it doesn’t say</b> With one wearable connected, and the same training behind every morning.</p>
+      <p class="source__foot"><span>December 26, 2026</span> <a href="https://github.com/0vertrained/0vertrained.github.io/tree/main/tools/overtrained">How it was compared</a></p>
+    </div>
+    <div class="source" popover id="source-overtrained-tables">
+      <p>Tables in the database where the database itself keeps one athlete’s rows from another.</p>
+      <p class="source__foot"><span>December 26, 2026</span> <a href="https://github.com/0vertrained/0vertrained.exe/tree/main/supabase">The schema</a></p>
+    </div>
+    <div class="source" popover id="source-overtrained-coach">
+      <p>Questions to the coach that went to the right model, or were stopped by the right safety rule.</p>
+      <p><b>What it doesn’t say</b> Run without a model, so it doesn’t grade what the coach says.</p>
+      <p class="source__foot"><span>December 26, 2026</span> <a href="https://github.com/0vertrained/0vertrained.exe/blob/main/evals/coach-cases.json">The cases</a></p>
+    </div>
+    <div class="source" popover id="source-overtrained-tests">
+      <p>Automated tests, in 330 files, all passing. The Swift tests of the iPhone and watch apps run apart and aren’t counted.</p>
+      <p class="source__foot"><span>December 26, 2026</span> <a href="https://github.com/0vertrained/0vertrained.exe/tree/main/src/__tests__">The tests</a></p>
+    </div>
+    </main>
+
+    <footer class="colophon page" style="--flat: #9a90a3">
+      <div class="colophon__in">
+        <p>Press a number with a dotted line under it to see how it was measured. <span class="live">The light is Santa Fe’s at the hour over the page, on December 26, 2026, worked out in your browser.</span><span class="stills">The pictures are stills of December 26, 2026 in Santa Fe. In a browser that can draw it, the light is live.</span> <a href="../../#about">Who I am, and how to reach me</a>.</p>
+        <p>© 2026 Rami Martinez. Nothing about your visit is tracked.</p>
+        <button type="button" data-track-toggle hidden>Show what a computer picks out of the view</button>
       </div>
-
-      <dl class="features">
-        <div><dt>Recovery</dt><dd>Six named states, from Fresh to Deload advised, worked out from a week of HRV against the athlete’s own four-week baseline, never from a single morning. Oura is the main series and Whoop the fallback, and the two are never mixed.</dd></div>
-        <div><dt>One call</dt><dd>Today and Recovery read the morning in two ways and both show the more cautious read, named the same everywhere: Push, Train, Train — capped, Easy or Recover. A limiter, from sleep debt to a rough check-in, can only make it more cautious.</dd></div>
-        <div><dt>Training</dt><dd>Targets that move from the last session, reps in reserve on every set, estimated one-rep-max trends, weekly sets per muscle against its growth range, a box score after every session, and a race plan that counts down through build and taper.</dd></div>
-        <div><dt>Plans</dt><dd>Seven research-based programs, an eight-week road and trail race block among them, and custom plans that adapt to what you log. Race the Climb rehearses a course’s climb indoors, on a treadmill, from its course file.</dd></div>
-        <div><dt>Food</dt><dd>Calorie needs measured from what the athlete eats against their smoothed weight trend, not a population formula, and meal plans from a constraint solver over 92&nbsp;recipes.</dd></div>
-        <div><dt>Coach</dt><dd>Each question goes to a fast, main or deep model by what it asks, with a fallback, a daily limit and a kill switch. The server picks the model, never the browser, and the coach’s logs keep no questions or answers.</dd></div>
-        <div><dt>On the wrist</dt><dd>The watch shows the day’s lifts one set at a time and logs a set with a double tap, keeping it until the phone is back in range. Planned runs open in the Workout app, and Apple Health fills in their splits, along with steps, weight and sleep.</dd></div>
-        <div><dt>Privacy</dt><dd>Wearable tokens are encrypted and stay on the server. Server functions take the user from a verified session, never from the request. Strava data never reaches a model, and a forgotten password is reset with a recovery phrase, so no email is involved.</dd></div>
-      </dl>
-
-      <section class="evidence" aria-labelledby="overtrained-title overtrained-checked">
-        <h2 class="section-title" id="overtrained-checked">How it’s checked</h2>
-        <table class="scorecard">
-          <thead>
-            <tr><th scope="col">What was measured</th><th scope="col">Result</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Automated tests, all passing</th><td>3,617 in 330 files</td></tr>
-            <tr><th scope="row">Lint errors</th><td>0, with 17 warnings</td></tr>
-            <tr><th scope="row">Secrets found by the release gate’s scan of the built app</th><td>0</td></tr>
-            <tr><th scope="row">Database tables with row-level security</th><td>28 of 28</td></tr>
-            <tr><th scope="row">Coach routing and safety cases, run offline</th><td>10 of 10</td></tr>
-          </tbody>
-        </table>
-        <p class="note">Measured on the main branch, version 20.0.0, as of December 26, 2026. Its Swift tests for the iPhone and watch run as separate suites, so they aren’t counted here.</p>
-      </section>
-
-      <section class="lesson" aria-labelledby="overtrained-lesson">
-        <h2 class="section-title" id="overtrained-lesson">The same morning, four times</h2>
-        <div class="prose">
-          <p>By version 19.5, about twenty modules gave advice, and a dozen had a panel of their own. The Recovery tab read the same morning four times on the way down a phone: a verdict, a list of signals, a coach’s interpretation and a readiness score, with a caution between them. It ran to 2.7 screens.</p>
-          <p>Version 19.6 keeps the verdict at the top and moves the rest under Technical details, which brings the tab to just over one screen. Nothing it weighed was dropped. The verdict already counted every limiter, so moving the signals changed what you see, not what decides the day.</p>
-          <p>That still left two answers to the same question. Today read the morning with one engine and Recovery with another, so the two screens could make different calls. Version 20.0 shows one call on both, the more cautious of the two reads. On the way there, 19.7 to 19.9 took out Form Check, the social boards, the coaching approval loop and a Google Health integration that never left its feature flag: more than 13,000 lines deleted.</p>
-        </div>
-      </section>
-    </article>
-
-    <nav class="onward" aria-label="More work">
-      <a class="onward__next" href="../ensemble/">
-        <span class="onward__label">Next</span>
-        <span class="onward__name" translate="no">Ensemble</span>
-        <span class="onward__what">A team of AI agents that writes software and isn’t allowed to grade its own work</span>
-      </a>
-      <a class="onward__all" href="../../#work">All five pieces of work</a>
-    </nav>
-  </main>
-
-  <footer class="colophon">
-    <p>© 2026 Rami Martinez. Set in Archivo and Source Serif&nbsp;4. Nothing about your visit is tracked.</p>
-  </footer>
+    </footer>
+  </div>
 </body>
 </html>

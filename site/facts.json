@@ -517,5 +517,169 @@
       "My résumé",
       "https://0vertrained.github.io/assets/Rami-Martinez-AI-Engineer.pdf"
     ]
+  },
+  "overtrained.mornings": {
+    "value": [
+      "4.3 million mornings",
+      "4,319,568"
+    ],
+    "is": "Every morning on a grid: each score from 0 to 100, sleep debt from 0 to 8 hours in quarter hours, four levels of training load, signs of illness or none, and all 81 check-ins, with and without illness or injury. For each, every reason to rest is taken away in turn, and the answer may not get more cautious.",
+    "when": "November 1, 2026, and again on December 26",
+    "limit": "It tries one of the app’s two engines, the one behind the Recovery screen.",
+    "link": [
+      "What was tried, and what came of it",
+      "https://github.com/0vertrained/0vertrained.exe/blob/b1680295f4677fbc02dae928c3bbec1581f38f1c/V19_6_1_SLEEP_CEILING_HOLDS_RELEASE.md"
+    ]
+  },
+  "overtrained.easier": {
+    "value": [
+      "18,048",
+      "18,048 of 4,319,568"
+    ],
+    "is": "Mornings on which one more reason to rest made version 19.6.0 say to train harder. The limit for lost sleep only worked while the answer was still Push, so whatever lowered it first switched that limit off.",
+    "when": "November 1, 2026, and again on December 26",
+    "link": [
+      "What happened",
+      "https://github.com/0vertrained/0vertrained.exe/blob/b1680295f4677fbc02dae928c3bbec1581f38f1c/V19_6_1_SLEEP_CEILING_HOLDS_RELEASE.md"
+    ]
+  },
+  "overtrained.now": {
+    "value": [
+      "0 of 4,319,568",
+      "none"
+    ],
+    "is": "The same mornings on version 20.0.0, the one in use.",
+    "when": "December 26, 2026",
+    "limit": "It says the engine keeps its own rule. It doesn’t say that the rule is right for you.",
+    "link": [
+      "What was tried",
+      "https://github.com/0vertrained/0vertrained.exe/blob/b1680295f4677fbc02dae928c3bbec1581f38f1c/V19_6_1_SLEEP_CEILING_HOLDS_RELEASE.md"
+    ]
+  },
+  "overtrained.grid": {
+    "value": [
+      "77,760"
+    ],
+    "is": "Mornings in the test that keeps it so, on every push. It fails on version 19.6.0.",
+    "when": "Since November 1, 2026",
+    "link": [
+      "The test",
+      "https://github.com/0vertrained/0vertrained.exe/blob/main/src/__tests__/verdictMonotone.test.js"
+    ]
+  },
+  "overtrained.same": {
+    "value": [
+      "40 of 40"
+    ],
+    "is": "Mornings on which this page and the app’s own Today screen gave the same answer, word for word: the call, the score, the headline and the line under it.",
+    "when": "December 26, 2026",
+    "limit": "With one wearable connected, and the same training behind every morning.",
+    "link": [
+      "How it was compared",
+      "https://github.com/0vertrained/0vertrained.github.io/tree/main/tools/overtrained"
+    ]
+  },
+  "overtrained.debt": {
+    "value": [
+      "more than nine hours"
+    ],
+    "is": "The sleep that the app said one athlete was behind, in a week when an Oura ring and a Whoop band both called it minimal. It took its bar from a single night, counted naps for nothing, and expected at least seven hours of everyone. The same week reads 1.3 hours since.",
+    "when": "Version 16.9.0",
+    "link": [
+      "What was wrong",
+      "https://github.com/0vertrained/0vertrained.exe/blob/0f6e66178f50d4a8d1be90b66c5478027a1c0545/V16_9_0_SLEEP_DEBT_RECONCILIATION_RELEASE.md"
+    ]
+  },
+  "overtrained.deleted": {
+    "value": [
+      "13,457 lines",
+      "13,457"
+    ],
+    "is": "Lines taken out from version 19.6.1 to 19.9.0, against 729 put in. 4,205 of them were tests of what went.",
+    "when": "November 24, 2026",
+    "link": [
+      "The change, line by line",
+      "https://github.com/0vertrained/0vertrained.exe/compare/82c1f32f93d2d596f66efbf213969803f0686095...1b1059587f8d40cc3e7effcd5b25f35e410717d1"
+    ]
+  },
+  "overtrained.formcheck": {
+    "value": [
+      "8,459 lines"
+    ],
+    "is": "The lines that went with Form Check, its tests among them. It looked at a video of a lift.",
+    "when": "November 24, 2026",
+    "link": [
+      "The commit",
+      "https://github.com/0vertrained/0vertrained.exe/commit/535969c"
+    ]
+  },
+  "overtrained.screens": {
+    "value": [
+      "2.7 screens"
+    ],
+    "is": "How far the Recovery screen ran down a phone in version 19.5: 2,313 pixels, with 45 labels. In 19.6 it’s 969 pixels and 20 labels, just over one screen. Nothing it weighed was dropped.",
+    "when": "Version 19.6.0",
+    "limit": "Measured in the demo, 390 pixels wide.",
+    "link": [
+      "What went where",
+      "https://github.com/0vertrained/0vertrained.exe/blob/b1680295f4677fbc02dae928c3bbec1581f38f1c/V19_6_0_LESS_ON_EVERY_SCREEN_RELEASE.md"
+    ]
+  },
+  "overtrained.agrees": {
+    "value": [
+      "0.79"
+    ],
+    "is": "How closely the app’s score followed Oura’s own readiness score, day by day, where 1 is exactly. With Whoop’s recovery score it was 0.68. The two devices followed each other at 0.77.",
+    "when": "Version 16.7.0",
+    "limit": "Fourteen days of one athlete. The score has changed since, and this hasn’t been measured again.",
+    "link": [
+      "The comparison",
+      "https://github.com/0vertrained/0vertrained.exe/blob/0f6e66178f50d4a8d1be90b66c5478027a1c0545/V16_7_0_DATA_DRIVEN_CALIBRATION_RELEASE.md"
+    ]
+  },
+  "overtrained.tests": {
+    "value": [
+      "3,617"
+    ],
+    "is": "Automated tests, in 330 files, all passing. The Swift tests of the iPhone and watch apps run apart and aren’t counted.",
+    "when": "December 26, 2026",
+    "link": [
+      "The tests",
+      "https://github.com/0vertrained/0vertrained.exe/tree/main/src/__tests__"
+    ]
+  },
+  "overtrained.tables": {
+    "value": [
+      "28 of 28"
+    ],
+    "is": "Tables in the database where the database itself keeps one athlete’s rows from another.",
+    "when": "December 26, 2026",
+    "link": [
+      "The schema",
+      "https://github.com/0vertrained/0vertrained.exe/tree/main/supabase"
+    ]
+  },
+  "overtrained.coach": {
+    "value": [
+      "10 of 10"
+    ],
+    "is": "Questions to the coach that went to the right model, or were stopped by the right safety rule.",
+    "when": "December 26, 2026",
+    "limit": "Run without a model, so it doesn’t grade what the coach says.",
+    "link": [
+      "The cases",
+      "https://github.com/0vertrained/0vertrained.exe/blob/main/evals/coach-cases.json"
+    ]
+  },
+  "overtrained.secrets": {
+    "value": [
+      "0"
+    ],
+    "is": "Keys and passwords found in the built app by the scan that runs before every release.",
+    "when": "December 26, 2026",
+    "link": [
+      "The release gate",
+      "https://github.com/0vertrained/0vertrained.exe/blob/main/scripts/quality-gate.mjs"
+    ]
   }
 }
