@@ -380,14 +380,46 @@
 
 /* ---------- Narrower ---------- */
 
-@media (max-width: 69rem) and (min-width: 56rem) {
+@media (max-width: 84rem) {
   .morning {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 18rem);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 18.5rem);
     gap: 0 1.75rem;
+  }
+
+  .app__call {
+    gap: 0.5rem;
+  }
+
+  .app__stamp {
+    font-size: 0.8125rem;
+  }
+
+  .app__score b {
+    font-size: 1.5rem;
+  }
+
+  .app__headline {
+    font-size: 1.1875rem;
   }
 }
 
-@media (max-width: 39.99rem) {
+@media (min-width: 75rem) and (max-width: 79.99rem) {
+  .night {
+    gap: 0 0.75rem;
+    font-size: 0.9375rem;
+  }
+
+  .night :is(label, .night__same) {
+    font-size: 0.9375rem;
+  }
+
+  .night__points {
+    min-width: 2.875rem;
+  }
+}
+
+/* No room for the two side by side: on a phone, and where the words stand beside the part in a small window. */
+@media (max-width: 46.99rem), (min-width: 56rem) and (max-width: 74.99rem) {
   .morning {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
@@ -417,12 +449,15 @@
     min-height: 7.875rem;
   }
 
-  .app__headline {
-    font-size: 1.1875rem;
-  }
-
   .feel label {
     min-height: 2.75rem;
+  }
+}
+
+/* The largest number on the page is longer than its column on the others. */
+@media (min-width: 48rem) and (max-width: 55.99rem) {
+  .study .counts li {
+    grid-template-columns: 17rem minmax(0, 1fr);
   }
 }
 
