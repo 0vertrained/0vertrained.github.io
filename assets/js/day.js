@@ -394,6 +394,13 @@ async function start() {
     tint: null,
     level: 1,
   }));
+  // A part may say itself what light it gives, as its screen changes.
+  for (const lamp of lamps) {
+    lamp.figure.addEventListener("relight", ({ detail }) => {
+      Object.assign(lamp, detail);
+      wake();
+    });
+  }
   const sample = document.createElement("canvas");
   sample.width = 16;
   sample.height = 10;

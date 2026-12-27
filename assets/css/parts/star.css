@@ -1,0 +1,941 @@
+/* Astrolabe on an opened phone. Its two pages lie side by side where there is room, and one over the other where there
+   isn't. Colours, letters and measures are the app's own, at the size of the screen drawn here. */
+
+@font-face {
+  font-family: "Commissioner";
+  src: url("../../fonts/commissioner.woff2") format("woff2");
+  font-weight: 300 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "STIX Two Text";
+  src: url("../../fonts/stix-two-text-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Mynerve";
+  src: url("../../fonts/mynerve.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+.star__title,
+.fade__title {
+  margin-bottom: 0.625rem;
+  font-weight: 650;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.star__foot,
+.fade__foot {
+  margin-top: 1.125rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+/* ---------- The phone ---------- */
+
+.duo {
+  --night: #12286f;
+  --night-hi: #21409b;
+  --ink-blue: #0c1536;
+  --paper-white: #f4f6fa;
+  --lapis: #1f3fa8;
+  --ember: #ffa877;
+  position: relative;
+  padding: 0.4375rem;
+  border-radius: 1.625rem;
+  background: #08090b;
+  box-shadow: inset 0 0 0 1px #4a4e57, inset 0 0 0 0.1875rem #15171b;
+}
+
+.duo::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.5rem;
+  border-radius: inherit;
+  background: rgb(14 18 28 / calc(var(--shade) * 1.2));
+  filter: blur(0.75rem);
+  transform: translate3d(var(--dx), calc(var(--dy) * 1.4), 0);
+  pointer-events: none;
+}
+
+.duo__glass {
+  position: relative;
+  container: duo / inline-size;
+  aspect-ratio: 951 / 662;
+  overflow: hidden;
+  border-radius: 1.1875rem;
+  background: var(--night);
+  color: #fff;
+  font: 400 1rem/1.5 "Commissioner", "Segoe UI", system-ui, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Where it folds. */
+.duo__glass::after {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: 0 calc(50% - 0.75rem);
+  background: linear-gradient(90deg, transparent, rgb(4 8 28 / 0.1) 42%, rgb(255 255 255 / 0.05) 52%, transparent);
+  pointer-events: none;
+}
+
+.duo.hung__frame::before {
+  display: none;
+}
+
+.duo__glass > picture img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.star--live .duo__glass > picture {
+  visibility: hidden;
+}
+
+.duo__sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.star:not(.star--live) .duo__sky {
+  display: none;
+}
+
+/* ---------- A page ---------- */
+
+.sheet {
+  position: absolute;
+  inset: 0;
+  color: var(--page-ink);
+}
+
+.sheet--night {
+  --page-ink: #fff;
+  --page-soft: #b9c6ee;
+  --page-line: rgb(127 147 210 / 0.5);
+  --page-key: #213d97;
+  --page-key-hi: #2c4caf;
+  --page-field: rgb(255 255 255 / 0.11);
+  --page-hand: #dfe7ff;
+  --page-go: #fff;
+  --page-go-ink: var(--night);
+  pointer-events: none; /* the sky lies under it, and wants to be touched */
+  transition: opacity 0.24s;
+}
+
+.sheet--night :is(button, select, input, label, .sheet__stage, .keys) {
+  pointer-events: auto;
+}
+
+.sheet--gone {
+  opacity: 0;
+}
+
+.sheet--paper {
+  --page-ink: var(--ink-blue);
+  --page-soft: #4a5578;
+  --page-line: #c9d1e4;
+  --page-key: #e2e7f4;
+  --page-key-hi: #d3dbef;
+  --page-field: #e2e7f4;
+  --page-hand: var(--lapis);
+  --page-go: var(--night);
+  --page-go-ink: #fff;
+  z-index: 2;
+  background: var(--paper-white);
+}
+
+/* The sheet as it goes over: its shadow on the page it leaves, the round of the paper, and its shadow on the page it shows. */
+.duo__roll {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 0;
+  width: 9rem;
+  transform-origin: 0 0;
+  background: linear-gradient(90deg, transparent, rgb(4 8 28 / 0.34) 30%, #aab4d0 31%, #eef1f8 41%, #fff 50%, #e3e8f3 60%, #c3cce2 68%, rgb(20 30 70 / 0.24) 69%, transparent);
+  pointer-events: none;
+}
+
+.sheet__in {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  height: 100%;
+}
+
+.sheet__in--low {
+  grid-template-rows: minmax(0, 1fr);
+  align-items: end;
+}
+
+/* On a narrow screen the two halves of a page share its rows, so that the question comes before what it is about. */
+.sheet__left,
+.sheet__right {
+  min-width: 0;
+}
+
+.sheet p {
+  max-width: none;
+  margin: 0;
+}
+
+.sheet__head {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.875rem;
+  line-height: 1.375rem;
+}
+
+.sheet__head b {
+  font-weight: 600;
+}
+
+.sheet__head span {
+  color: var(--page-soft);
+}
+
+.sheet__title,
+.sheet__big {
+  margin-top: 0.5rem !important;
+  font-weight: 300;
+  font-size: 1.625rem;
+  line-height: 1.22;
+  letter-spacing: -0.006em;
+  text-wrap: balance;
+}
+
+.sheet__title--long {
+  font-size: 1.3125rem;
+}
+
+.sheet__title i,
+.sheet__say i,
+.sheet__rule i {
+  font-family: "STIX Two Text", serif;
+}
+
+.sheet__say {
+  margin-top: 0.4375rem !important;
+  color: var(--page-soft);
+  font-size: 0.9375rem;
+  line-height: 1.375rem;
+}
+
+.sheet--night[data-view="ask"] .sheet__say,
+.sheet--paper .sheet__say {
+  color: var(--page-ink);
+}
+
+.sheet__rule {
+  display: block;
+  margin-bottom: 0.375rem;
+  color: var(--page-ink);
+}
+
+/* The rule of the idea, once the book is open. */
+.sheet__law {
+  font: 400 1.4375rem/1.36 "STIX Two Text", Georgia, serif;
+  text-wrap: pretty;
+}
+
+.sheet__table {
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.25rem;
+}
+
+.sheet__table th {
+  padding: 0 0.875rem 0.375rem 0.5rem;
+  color: var(--page-soft);
+  font-weight: 500;
+  font-size: 0.8125rem;
+  text-align: left;
+}
+
+.sheet__table td {
+  padding: 0.3125rem 0.875rem 0.3125rem 0.5rem;
+  border-bottom: 1px solid var(--page-line);
+  font-variant-numeric: tabular-nums;
+}
+
+.sheet__table thead td {
+  padding-block: 0;
+}
+
+.sheet__table thead :is(th, td) {
+  border-bottom: 1px solid var(--page-ink);
+}
+
+.sheet__table--long td {
+  padding-block: 0.125rem;
+}
+
+.sheet__lines {
+  margin: 0.625rem 0 0;
+  padding: 0;
+  list-style: none;
+  font: 400 1.4375rem/2.25rem "STIX Two Text", Georgia, serif;
+}
+
+.sheet__stage > .sheet__lines:first-child {
+  margin-top: 0;
+}
+
+.sheet--night .later {
+  visibility: hidden;
+}
+
+.blank {
+  width: calc(var(--wide) * 1ch + 1.125rem);
+  height: 2rem;
+  margin: 0 0.1875rem;
+  padding: 0 0.25rem;
+  border: 0;
+  border-bottom: 2px solid var(--page-ink);
+  border-radius: 0.25rem 0.25rem 0 0;
+  background: var(--page-field);
+  color: var(--page-hand);
+  font: 400 1.5rem/2rem "Mynerve", "Bradley Hand", cursive;
+  text-align: center;
+  vertical-align: baseline;
+  opacity: 1;
+}
+
+.sheet__table .blank {
+  width: calc(var(--wide) * 1ch + 0.875rem);
+  height: 1.5rem;
+  margin: -0.125rem 0;
+  font-size: 1.1875rem;
+  line-height: 1.5rem;
+}
+
+.blank:disabled {
+  border-bottom-color: var(--page-line);
+  background: none;
+}
+
+.blank--done {
+  border-bottom: 2px dotted var(--page-soft);
+  background: none;
+}
+
+.blank--wrong {
+  border-bottom-color: var(--ember);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+}
+
+.sheet--paper .blank--wrong {
+  border-bottom-color: #b8431a;
+  color: #b8431a;
+}
+
+/* ---------- Hands ---------- */
+
+.keys {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.375rem;
+  transition: opacity 0.2s;
+}
+
+.keys--dec {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+}
+
+.keys--dec button:last-child {
+  grid-column: span 2;
+}
+
+.keys[inert] {
+  opacity: 0;
+}
+
+.keys button {
+  display: grid;
+  place-items: center;
+  min-height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--page-key);
+  color: inherit;
+  font: 400 1.25rem/1 "Commissioner", sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.keys button:hover {
+  background: var(--page-key-hi);
+}
+
+.keys button:active {
+  transform: scale(0.95);
+}
+
+.keys svg {
+  width: 1.375rem;
+  height: 1.375rem;
+}
+
+.options {
+  display: grid;
+}
+
+.option {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.375rem minmax(0, 1fr);
+  gap: 0.625rem;
+  align-items: center;
+  min-height: 2.75rem;
+  padding: 0.3125rem 0;
+  border-top: 1px solid var(--page-line);
+  line-height: 1.3125rem;
+  cursor: pointer;
+}
+
+.option input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* A choice is a star that isn't lit yet. */
+.option i {
+  width: 0.875rem;
+  height: 0.875rem;
+  margin: auto;
+  border: 1.5px solid var(--page-soft);
+  border-radius: 50%;
+}
+
+.option:has(:checked) i {
+  border-color: var(--page-ink);
+  background: var(--page-ink);
+  box-shadow: 0 0 0.625rem var(--page-ink);
+}
+
+.option--out span {
+  color: var(--page-soft);
+  text-decoration: line-through;
+}
+
+.option--right span {
+  font-weight: 600;
+}
+
+.option:has(:focus-visible) {
+  outline: 2px solid var(--page-ink);
+  outline-offset: -2px;
+  border-radius: 0.375rem;
+}
+
+.sheet__acts {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 0.375rem;
+}
+
+.sheet__tool {
+  display: grid;
+  justify-items: center;
+  min-width: 3.25rem;
+  min-height: 3.25rem;
+  padding: 0.25rem 0.375rem 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: none;
+  color: var(--page-soft);
+  font: 400 0.8125rem/1.25rem "Commissioner", sans-serif;
+  cursor: pointer;
+}
+
+.sheet__tool:hover {
+  color: var(--page-ink);
+}
+
+.sheet__go {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 4.25rem;
+  height: 4.25rem;
+  margin-left: 0.625rem;
+  padding: 0 0.375rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--page-go);
+  color: var(--page-go-ink);
+  font: 600 0.9375rem/1.15 "Commissioner", sans-serif;
+  cursor: pointer;
+  transition: transform 0.18s;
+}
+
+.sheet__go:hover {
+  transform: scale(1.045);
+}
+
+.sheet__go:active {
+  transform: scale(0.97);
+}
+
+.sheet__go[aria-disabled="true"] {
+  background: color-mix(in srgb, var(--page-go) 68%, var(--night));
+  transform: none;
+  cursor: default;
+}
+
+.sheet :is(button, select, .blank):focus-visible {
+  outline: 2px solid var(--page-ink);
+  outline-offset: 2px;
+}
+
+.sheet .blank:focus-visible {
+  outline: 1.5px solid color-mix(in srgb, var(--page-ink) 75%, transparent);
+  outline-offset: 1px;
+}
+
+.sheet__jump {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  min-height: 2.75rem;
+  margin-top: 0.375rem;
+  color: var(--page-soft);
+  font-size: 0.875rem;
+}
+
+.sheet__jump span {
+  flex: none;
+}
+
+.sheet__jump select {
+  flex: 0 1 11rem;
+  min-width: 0;
+  min-height: 2.25rem;
+  padding: 0 0.5rem;
+  border: 1px solid var(--page-line);
+  border-radius: 0.5rem;
+  background: var(--night);
+  color: var(--page-ink);
+  color-scheme: dark;
+  font: 400 0.875rem/1.25rem "Commissioner", sans-serif;
+  cursor: pointer;
+}
+
+/* ---------- Folded: one page over the other ---------- */
+
+@container duo (max-width: 599.98px) {
+  .sheet__in {
+    display: flex;
+    flex-direction: column;
+    padding: 0 1.125rem 0.875rem;
+  }
+
+  .sheet__left,
+  .sheet__right {
+    display: contents;
+  }
+
+  .sheet__sky,
+  .sheet__law {
+    order: 0;
+    flex: none;
+    height: 6.75rem;
+  }
+
+  .sheet__law {
+    display: grid;
+    align-content: center;
+    height: auto;
+    min-height: 6.75rem;
+    font-size: 1.1875rem;
+  }
+
+  .sheet__head { order: 1; }
+  .sheet__title { order: 2; }
+  .sheet__say { order: 3; }
+
+  .sheet__stage {
+    order: 4;
+    margin-top: 0.875rem;
+  }
+
+  .sheet__hands {
+    order: 5;
+    margin-top: auto;
+    padding-top: 0.75rem;
+  }
+
+  .sheet__acts {
+    order: 6;
+    min-height: 4.25rem;
+    margin-top: 0.75rem;
+  }
+
+  .sheet__title,
+  .sheet__big {
+    margin-top: 0.25rem !important;
+    font-size: 1.5rem;
+  }
+
+  .sheet__title--long {
+    font-size: 1.1875rem;
+  }
+
+  .sheet__lines {
+    font-size: 1.3125rem;
+    line-height: 2.125rem;
+  }
+
+  .keys button {
+    min-height: 2.75rem;
+  }
+
+  .sheet__in--low {
+    align-items: stretch;
+    justify-content: flex-end;
+  }
+
+  .sheet__in--low .sheet__head { order: 0; }
+  .sheet__in--low .sheet__low { order: 1; }
+
+  .sheet__in--low .sheet__acts {
+    margin-top: -2.75rem;
+    pointer-events: none;
+  }
+
+  .sheet__in--low .sheet__jump {
+    max-width: calc(100% - 5.5rem);
+  }
+}
+
+/* ---------- Opened: the question on the right, and what it is about on the left ---------- */
+
+@container duo (min-width: 600px) {
+  .sheet__in {
+    grid-template-rows: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .sheet__left {
+    display: grid;
+    grid-template-rows: 41% minmax(0, 1fr);
+    height: 100%;
+    padding: 1.5rem 1.5rem 1.25rem 1.875rem;
+  }
+
+  .sheet--night .sheet__left {
+    padding-top: 0;
+  }
+
+  .sheet__stage {
+    align-self: center;
+  }
+
+  .sheet__right {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 1.5rem 1.375rem 1.125rem 1.75rem;
+  }
+
+  .sheet__in--low .sheet__right {
+    grid-column: 2;
+  }
+
+  .sheet__low,
+  .sheet__hands {
+    margin-top: auto;
+  }
+
+  .sheet__acts {
+    min-height: 4.25rem;
+    margin-top: 0.875rem;
+  }
+}
+
+@media (max-width: 55.99rem) {
+  .duo {
+    max-width: 47rem;
+  }
+}
+
+@media (max-width: 47.99rem), (min-width: 56rem) and (max-width: 75.99rem) {
+  .duo__glass {
+    aspect-ratio: auto;
+    height: 37.5rem;
+  }
+
+  .duo__glass::after {
+    inset: calc(50% - 0.75rem) 0;
+    background: linear-gradient(transparent, rgb(4 8 28 / 0.07) 42%, rgb(255 255 255 / 0.05) 52%, transparent);
+  }
+}
+
+@media (forced-colors: active) {
+  .sheet__go,
+  .keys button,
+  .blank {
+    border: 1px solid ButtonText;
+  }
+}
+
+/* ---------- A year ahead: the sky in a brass ring ---------- */
+
+.fade {
+  display: grid;
+  grid-column: 7 / -1;
+  justify-items: center;
+}
+
+.fade > p {
+  width: min(100%, 32rem);
+}
+
+.fade__plate {
+  position: relative;
+  width: min(100%, 32rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.fade__plate::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0.375rem;
+  border-radius: 50%;
+  background: rgb(14 18 28 / calc(var(--shade) * 1.2));
+  filter: blur(0.8125rem);
+  transform: translate3d(var(--dx), calc(var(--dy) * 1.3), 0);
+}
+
+.fade__plate img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.fade--live .fade__plate :is(picture, img) {
+  visibility: hidden;
+}
+
+.fade__sky {
+  position: absolute;
+  inset: 7.6%;
+  width: 84.8%;
+  height: 84.8%;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px #000;
+}
+
+.fade__ring {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+}
+
+.fade:not(.fade--live) canvas {
+  display: none;
+}
+
+.fade__hands {
+  display: grid;
+  gap: 0.25rem;
+  width: min(100%, 32rem);
+  margin-top: 1rem;
+}
+
+.fade__day {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  font-weight: 620;
+}
+
+.fade__day output {
+  font-variant-numeric: tabular-nums;
+}
+
+.fade__range {
+  width: 100%;
+  height: 2.75rem;
+  margin: 0;
+  appearance: none;
+  background: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.fade__range::-webkit-slider-runnable-track {
+  height: 0.375rem;
+  border-radius: 0.1875rem;
+  background: rgb(12 16 30 / 0.4);
+  box-shadow: inset 0 1px 2px rgb(8 11 22 / 0.6), 0 1px 0 rgb(255 255 255 / 0.2);
+}
+
+.fade__range::-moz-range-track {
+  height: 0.375rem;
+  border-radius: 0.1875rem;
+  background: rgb(12 16 30 / 0.4);
+}
+
+.fade__range::-webkit-slider-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  margin-top: -0.6875rem;
+  appearance: none;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 28%, #ffedc8, #dcb074 52%, #a67c48 88%);
+  box-shadow: 0 0.5rem 0.625rem rgb(8 11 22 / 0.5), inset 0 -1px 2px rgb(60 38 12 / 0.4);
+}
+
+.fade__range::-moz-range-thumb {
+  width: 1.75rem;
+  height: 1.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 42% 28%, #ffedc8, #dcb074 52%, #a67c48 88%);
+  box-shadow: 0 0.5rem 0.625rem rgb(8 11 22 / 0.5);
+}
+
+.fade__range:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: -0.25rem;
+  border-radius: 1.375rem;
+}
+
+.fade__modes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.625rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.fade__modes label {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 2.75rem;
+  padding: 0.25rem 0.75rem;
+  border: 1.5px solid var(--line);
+  border-radius: 0.375rem;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  cursor: pointer;
+}
+
+.fade__modes input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.fade__modes label:has(:checked) {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: color-mix(in srgb, var(--wall) 40%, var(--paper));
+}
+
+.fade__modes label:has(:focus-visible) {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.fade__said {
+  min-height: 4.35em;
+  margin-top: 0.875rem;
+  font-weight: 560;
+  font-size: 1.0625rem;
+  line-height: 1.45;
+}
+
+.fade__said b {
+  font-weight: 700;
+}
+
+.fade:not(.fade--live) .fade__hands {
+  visibility: hidden;
+}
+
+@media (scripting: none) {
+  .fade .fade__hands {
+    display: none;
+  }
+}
+
+@media (max-width: 55.99rem) {
+  .fade {
+    justify-items: start;
+    margin-top: 2.25rem;
+  }
+}
+
+/* ---------- Four sentences, before and after ---------- */
+
+.redone {
+  display: grid;
+  grid-column: 7 / -1;
+  gap: 1.25rem;
+  font: 400 1.25rem/1.45 "STIX Two Text", Georgia, serif;
+}
+
+.redone li {
+  padding-top: 1.125rem;
+  border-top: 1px solid var(--line);
+}
+
+.redone li p {
+  max-width: 34em;
+}
+
+.redone :is(del, ins) {
+  text-decoration-thickness: 1.5px;
+}
+
+.redone del {
+  color: var(--soft);
+  text-decoration-line: line-through;
+}
+
+.redone ins {
+  text-decoration: none;
+  box-shadow: inset 0 -0.1em 0 color-mix(in srgb, var(--ink) 62%, transparent);
+}
+
+@media (max-width: 55.99rem) {
+  .redone {
+    margin-top: 2rem;
+  }
+}

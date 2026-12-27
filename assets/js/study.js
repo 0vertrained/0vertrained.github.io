@@ -10,6 +10,8 @@ const parts = {
   "[data-morning]": () => import("./parts/morning.js").then((m) => m.initMorning),
   "[data-twice]": () => import("./parts/twice.js").then((m) => m.initTwice),
   "[data-floor]": () => import("./parts/floor.js").then((m) => m.initFloor),
+  "[data-star]": () => import("./parts/star.js").then((m) => m.initStar),
+  "[data-fade]": () => import("./parts/fade.js").then((m) => m.initFade),
 };
 
 for (const [selector, load] of Object.entries(parts)) {
