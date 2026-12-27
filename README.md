@@ -4,8 +4,8 @@ Rami Martinez's portfolio, served by GitHub Pages at https://0vertrained.github.
 in Santa Fe, with the work in brief along it, and a case study for each project.
 
 The pages are plain HTML, CSS and JavaScript modules, with no framework. They work without JavaScript; the
-scripts add the light and the parts that move. The case studies are put together by one small script with nothing to
-install, and committed, so GitHub Pages serves every page as it is.
+scripts add the light and the parts that move. All but the front page are put together by one small script with nothing
+to install, and committed, so GitHub Pages serves every page as it is.
 
 ## The pages
 
@@ -25,15 +25,13 @@ install, and committed, so GitHub Pages serves every page as it is.
   The hours belong to December 26, 2026, and are written on each section (`data-at`), with its word
   (`data-word`) and how far the view is turned (`data-pan`). The page has a stylesheet and a script to itself,
   `assets/css/day.css` and `assets/js/day.js`.
-- `work/ensemble/` is a case study on the same wall as the front page (below). The others, `work/caduceus/`,
-  `work/switchyard/`, `work/lattice/`, `work/overtrained/` and `work/experience/`, are still the earlier design,
-  written by hand on `assets/css/site.css` and `assets/js/main.js`, and are being moved over one by one. A number
-  shown on the front page and in a case study is changed in both.
-- `404.html` is what GitHub Pages serves for an address with nothing at it. Its links are written from the
-  root so they work at any depth.
-- `assets/img/share/` holds the picture each case study's link unfolds into when it is shared, and
-  `assets/img/og.jpg` the front page's. Serve the site, then `node tools/share/build.cjs` draws all six again,
-  the five from the site's own fonts and screenshots and the front page's from its opening.
+- `work/*/` are the case studies, one for each project and one for the two jobs, on the same wall (below). A number shown
+  on the front page and in a case study is changed in both.
+- `404.html` is what GitHub Pages serves for an address with nothing at it: the word LOST, in the light that Santa Fe
+  has at that minute, and every page there is. Its links are written from the root so they work at any depth.
+- `assets/img/share/` holds the picture each case study's link unfolds into when it is shared, and `assets/img/og.jpg`
+  the front page's. Serve the site, then `node tools/share/build.cjs` makes all seven again: each case study's is its own
+  first screen, with the finding large.
 - `sitemap.xml` lists the pages for search engines, so a new page goes in it.
 
 ## The case studies
@@ -46,15 +44,28 @@ was (`handOver` and `takeOver` in `assets/js/day.js`, and the script in each pag
 
 - **Sources.** `site/pages/*.html` holds what each page says, `site/facts.json` every number with what was
   measured, when, what it doesn't say and where to check, and `site/site.json` the hours, words and links the pages
-  share. `node site/build.mjs` writes the pages into `work/`.
+  share. `node site/build.mjs` writes the pages into `work/`, and `404.html`.
 - **A number says where it comes from.** In a page's source it is written `[[$0.49|ensemble.cost.team]]`. On the page
   it has a dotted line under it, and pressing it shows its source. `node site/build.mjs --check` fails when a number has
   none, when it differs from the facts file, or when a page is not what the build makes; the workflow
   `check-pages.yml` runs it on every push.
-- **What there is to operate.** `assets/js/study.js` loads a page's part from `assets/js/parts/`. Ensemble's
-  (`ways.js`) plays back the same 11 jobs done three ways, from the logs of its own benchmark runs, which
-  `tools/ensemble/ways.py` packs into `assets/data/ensemble-ways.json` after checking them against the totals the
-  benchmark reported.
+- **One order.** The finding is the headline, with one thing to operate beside it. Then the problem, three decisions with
+  what each cost, what went wrong, five measurements with a dot for every case, and what they don't prove.
+
+What there is to operate is loaded by `assets/js/study.js` from `assets/js/parts/`, with its styles in
+`assets/css/parts/`. Wherever it can be, it's the project's own code or its own data, and a tool shows that it is:
+
+| Page | What the reader does | What it runs on | How that is checked |
+| --- | --- | --- | --- |
+| Ensemble | Plays back the same 11 jobs done three ways (`ways.js`) | The logs of its own benchmark runs | `tools/ensemble/ways.py` packs them, and fails if they don't add up to the reported totals |
+| Caduceus | Tries to get a name past the wall of the clinic (`hatch.js`) | Its de-identifier, ported to JavaScript (`safe-harbor.js`) | `tools/caduceus/deid.py` runs the original and the port over the same texts |
+| Switchyard | Sets the least that has to pass and the most it may cost (`pegs.js`), and takes a provider down (`yard.js`) | Its results, and its circuit breaker, ported line for line | The numbers are in `site/facts.json` |
+| Experience | Opens an account, with and without two of the services (`tubes.js`) | The real shape of the services. The pace is made up, and the page says so | |
+| Lattice | Approves what two robots do next, and closes aisles (`floor.js`, `hall.js`) | Its route planner, compiled from its own Rust (`planner.js`, `assets/wasm/`), and two recorded runs | `tools/lattice/build.mjs --check` compiles it again, and `tools/lattice/same.mjs` asks it the 30 questions of its recorded evaluation |
+| 0VERTRAINED | Changes last night, and gets the call for the day (`morning.js`, `twice.js`) | The app's own engine, bundled from its source (`overtrained-engine.js`) | `tools/overtrained/build.mjs --check` bundles it again, `same.py` compares 40 mornings with the app itself, and `rule.mjs` tries its one rule on 4,319,568 |
+
+Every part has its last state in the page as text or a still, so a reader without scripts misses the playing and not the
+point. Under `prefers-reduced-motion` a part goes straight to the next thing to decide.
 
 ## The day
 
@@ -82,8 +93,8 @@ was (`handOver` and `takeOver` in `assets/js/day.js`, and the script in each pag
   being read stays where it was.
 - **Where the light can't run.** Without JavaScript, without WebGL 2, or where the picture would have to be drawn
   in software, each scene is a still at its own hour on a plain wall (`assets/img/day/`). Serve the site, then
-  `node tools/day/stills.cjs` makes them again; each section's `--flat` is the colour of the wall at the still's
-  lower edge. Under `prefers-reduced-motion` the live picture stays, but changes from scene to scene with a
+  `node tools/day/stills.cjs` makes them again, and `node tools/lattice/still.cjs` the ones of Lattice's hall. Each
+  section's `--flat` is the colour of the wall at the still's lower edge. Under `prefers-reduced-motion` the live picture stays, but changes from scene to scene with a
   fade, and the recordings wait to be played.
 - **Seeing another hour.** `?at=2026-12-26T16:24:00-07:00` opens the page at that instant, `&still` skips the
   opening move, and `&live` keeps the light running on a machine that would be shown the stills.
@@ -104,26 +115,17 @@ They run without sound while they are on screen, with a button to stop them. Eac
 - `assets/video/ensemble-run.mp4` is a recorded run of Ensemble, played back by its app (below).
 - `assets/video/caduceus-evidence.mp4` is a made-up case in the live demo, opening the evidence behind three of
   the insurer's criteria.
-- `assets/video/lattice-tour-dark.mp4` is the opening of `lattice/` in its dark theme.
+- `assets/video/lattice-mission.mp4` is the mission of Lattice's case study. `node tools/lattice/film.cjs` films it from the
+  page, one frame at a time.
 - `assets/img/overtrained/*-dark.webp` are three screens of the 0VERTRAINED demo in its dark theme.
 
-## The parts that move in the earlier case studies
+The case studies have four more: `ensemble-run.mp4` and `lattice-tour-dark.mp4` in `assets/video/`, which give way to the
+real thing when the reader takes the controls, the app's Recovery screen before and after, and the walkthrough of
+Caduceus in `assets/media/`, which its own repository records.
 
-- **The bar.** It stays at the top, names each project and says under the name what it is, on every page
-  alike. `assets/js/nav.js` brings the link to the page being read into view where the links scroll sideways on
-  a phone.
-- **What leaves the building.** `assets/js/leaves.js` animates the real output of Caduceus's de-identifier.
-- **One round, including the interruption.** `assets/js/lattice.js` replays the 271 measured Gazebo map poses
-  of one recorded inspection round (`assets/data/lattice-round.json`), including the core being stopped and the
-  reviewed recovery. It reads a checked-in file and never contacts a robot.
-- **Still frames.** A recording far down a page is marked `data-poster`, and `main.js` gives it its still
-  frame when the reader is about a screen away. Without scripts, a `<noscript>` rule in the page shows the
-  same picture behind the player.
-
-In the earlier case studies colour follows `prefers-color-scheme`; everywhere else it follows the light. Motion
-follows `prefers-reduced-motion` everywhere. These pages collect nothing about the reader and send nothing
-anywhere: no cookies, no analytics, nothing loaded from another site. The one thing they keep in the browser is
-whether the blob tracking is shown. (The Lattice tour and the Ensemble page described below are builds of those
+Colour follows the light, and motion follows `prefers-reduced-motion`. These pages collect nothing about the reader and
+send nothing anywhere: no cookies, no analytics, nothing loaded from another site. The one thing they keep in the browser
+is whether the blob tracking is shown. (The Lattice tour and the Ensemble page described below are builds of those
 projects, and keep their own settings there, such as the tour's theme.)
 
 ## The résumés
@@ -145,11 +147,11 @@ python3 -m http.server 8000
 
 ## Credits
 
-Set in Archivo and Source Serif 4, with Ensemble's display in VT323, all three under the SIL Open Font License
-(`assets/fonts/`). Star positions
-are from the Hipparcos catalogue by way of d3-celestial, BSD-3-Clause (`assets/js/LICENSE-d3-celestial.txt`).
+Set in Archivo, with Ensemble's display in VT323 and 0VERTRAINED's screens in its own Newsreader, IBM Plex Sans and IBM
+Plex Mono, all under the SIL Open Font License (`assets/fonts/`). Star positions are from the Hipparcos catalogue by way of d3-celestial, BSD-3-Clause (`assets/js/LICENSE-d3-celestial.txt`).
 The skyline comes from the USGS 3D Elevation Program, which is public domain. The land photographs were
-generated with Higgsfield from this page's own renders.
+generated with Higgsfield from this page's own renders. The tone curve in Lattice's hall is Krzysztof Narkowicz's fit of
+ACES.
 
 ## Lattice guided tour
 
@@ -168,10 +170,6 @@ LATTICE_HOSTED_ORIGIN=https://lattice-robotics.netlify.app node scripts/export-p
 The operator console isn't part of this copy. `LATTICE_HOSTED_ORIGIN` makes `lattice/operator.html`
 point to the hosted console, which sits behind a sign-in at https://lattice-robotics.netlify.app,
 with the core on Google Cloud Run.
-
-`assets/video/lattice-tour-opening.mp4` is a recording of the tour's opening from this copy, and
-the `console-*.webp` screens come from the console with sample data; their route plans are the
-planner's real output for the warehouse map.
 
 ## Ensemble recorded runs
 
@@ -198,10 +196,9 @@ order:
 node scripts/build-static.mjs "glm-5.3 on the sample project=/path/to/this/portfolio/ensemble/runs/rename-glm-5.3.jsonl" ... --out /path/to/this/portfolio/ensemble/index.html
 ```
 
-The recording at the head of the case study (`assets/video/ensemble-run.mp4`) is that page playing the
-first run at its own pace. The desktop stills in `assets/img/ensemble/` are the same page at chosen steps;
-the two phone stills are the app's scripted demo, which needs no model. The page was checked with axe-core
-against WCAG 2.2 AA on 40 screens: ten moments of the runs, in both colourings, at desktop and phone width.
+The recording in the case study and on the front page (`assets/video/ensemble-run.mp4`) is that page playing the first run
+at its own pace. The page was checked with axe-core against WCAG 2.2 AA on 40 screens: ten moments of the runs, in both
+colourings, at desktop and phone width.
 
 ## Ensemble benchmark results
 
@@ -221,22 +218,5 @@ node packages/cli/dist/main.js results --runs /path/to/live-runs/runs --out /pat
 ```
 
 The first copy was built that way on 24 November 2026, from the two runs of 10 and 11 November. The workflow
-has written it since. The Ensemble case study links to it from the note under its scorecard, which says what
-those runs measured, so a new run can mean a new line there.
-
-## Switchyard figures
-
-The three figures in the Switchyard case study, how its parts fit, what passed against what it cost, and the load
-on GKE, are drawn as SVG by `tools/charts/switchyard.html` from the numbers in `0vertrained/Switchyard`'s docs
-(commit `8d8afb2`): `docs/router.md` for the models, `docs/phase-6-results.md` for the load, and the README's
-architecture diagram. Each set of numbers in the page says where it comes from. Every figure is drawn twice, wide
-and narrow for a phone, in light and dark, and the case study picks one with `<picture>`. Serve the site, then
-
-```bash
-node tools/charts/build.mjs
-```
-
-saves all twelve to `assets/img/switchyard/` as WebP at twice their size. It needs only Chrome, which it runs
-headless (`CHROME_PATH` says where it is). The figures' colours are the site's own, and the ramp for 1, 2 and 4
-replicas was checked to read as one hue in order, its faintest step clearing 2:1 against the surface in both
-schemes.
+has written it since. The Ensemble case study links to it as the source of its totals (`site/facts.json`), so a new
+run can mean a new line there.

@@ -1,11 +1,11 @@
 name: Check the case studies
 
-# The case studies are written by site/build.mjs and committed. This fails when a page is not what the build makes,
-# or when a number on it doesn't say where it comes from.
+# The case studies and the missing page are written by site/build.mjs and committed. This fails when a page is not what
+# the build makes, when a number on it doesn't say where it comes from, or when Lattice's floor isn't the recorded one.
 on:
   push:
     branches: [main]
-    paths: [site/**, work/**, .github/workflows/check-pages.yml]
+    paths: [site/**, work/**, 404.html, assets/data/**, assets/js/parts/**, lattice/demo/**, tools/lattice/**, .github/workflows/check-pages.yml]
   pull_request:
 
 permissions:
@@ -18,3 +18,4 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: node site/build.mjs --check
+      - run: node tools/lattice/floor.mjs --check
