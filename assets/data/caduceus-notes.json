@@ -1,0 +1,20 @@
+[
+  {
+    "id": "knee",
+    "patient": {"names": ["Gilbert Romero"], "born": "1954-06-12", "address": ["418 Acequia Lane"], "city": "Santa Fe", "zip": "87505", "phones": ["(505) 555-0182"], "emails": [], "records": ["MV-204417"]},
+    "text": "Gilbert Romero, born June 12, 1954, MRN MV-204417, lives at 418 Acequia Lane in Santa Fe. Right knee osteoarthritis, grade 4 on the X-ray of August 20, 2026. Twelve weeks of physical therapy gave Mr. Romero no relief, and he can’t climb his own stairs. His phone is (505) 555-0182. Requesting a right total knee replacement.",
+    "unknown": {"name": "Maria", "line": "His daughter Maria drove him.", "who": "her", "offer": "Add his daughter’s name"}
+  },
+  {
+    "id": "back",
+    "patient": {"names": ["María Muñoz"], "born": "1953-11-14", "address": [], "city": "Española", "zip": "87532", "phones": ["505-555-0143"], "emails": ["maria.munoz@example.com"], "records": ["MV084522654"]},
+    "text": "María Muñoz, DOB 11/14/1953, member ID MV084522654, called on October 5. Low back pain down the left leg for nine weeks. Six weeks of home exercise have not helped Ms. Munoz. No fever and no weight loss. She can be reached at 505-555-0143 or maria.munoz@example.com. Requesting an MRI of the lumbar spine without contrast.",
+    "unknown": {"name": "Daniel", "line": "Her son Daniel lives with her.", "who": "him", "offer": "Add her son’s name"}
+  },
+  {
+    "id": "sleep",
+    "patient": {"names": ["Walter Lujan"], "born": "1933-02-08", "address": [], "city": "Pecos", "zip": "87552", "phones": [], "emails": [], "records": ["MV-118820"]},
+    "text": "Walter Lujan is 93 years old and lives in Pecos, NM 87552. His home sleep test on 18 Sept 2026 found 22 breathing events an hour, with oxygen as low as 86 percent. Mr. Lujan naps most afternoons and has high blood pressure. The report is at portal.example.org/lujan, MRN MV-118820. Requesting a CPAP device.",
+    "unknown": {"name": "Ofelia", "line": "His neighbor Ofelia looks in on him.", "who": "her", "offer": "Add his neighbor’s name"}
+  }
+]
