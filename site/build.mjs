@@ -10,13 +10,17 @@
 //   {{plain 2:10 am}}              a number that needs no source, let through the check
 //   {{dots 51}} {{dots 18 3}}      as many dots, the last three of them hollow
 //   {{facts a.b a.c}}              a table of these facts, out of facts.json
+//   {{note knee out}}              Caduceus's made-up referrals, before and after its de-identifier, run here
 //
 // Every number on a page is one of the first two, a date, or part of a name listed in NAMES. The check says which
 // isn't, so nothing is claimed here that doesn't say how it was measured.
 
+import { createHash } from "node:crypto";
 import { readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { POLICY, tell } from "../assets/js/parts/hatch.js";
+import { deidentify } from "../assets/js/parts/safe-harbor.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = join(here, "..");
@@ -70,6 +74,31 @@ function table(keys) {
   return `<table><thead><tr><th scope="col">Result</th><th scope="col">What was measured</th><th scope="col">When, and where to check</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
 }
 
+/* ---------- What Caduceus's de-identifier makes of a referral, for a page without scripts ---------- */
+
+const notes = JSON.parse(read("assets/data/caduceus-notes.json"));
+
+const tokens = ({ pieces }) => pieces.map(({ text: piece, mark }) => `<span${mark ? ' class="token"' : ""} data-plain>${text(piece)}</span>`).join("");
+
+const note = {
+  in({ made }) {
+    const marks = made.marks.toSorted((a, b) => a.from - b.from);
+    const at = (from, to) => text(made.source.slice(from, to).join(""));
+    const ends = [0, ...marks.map((mark) => mark.to)];
+    return [...marks, { from: made.source.length }].map((mark, i) => `<span data-plain>${at(ends[i], mark.from)}</span>${mark.to ? `<mark data-plain>${at(mark.from, mark.to)}</mark>` : ""}`).join("");
+  },
+  out: ({ made }) => tokens(made),
+  stamp: ({ made }) => `${POLICY}<br data-plain>${createHash("sha256").update(made.text).digest("hex").slice(0, 12)}…`,
+  said: (it) => tell(it.made, it),
+};
+
+/** One line the way people write it: what went out until the de-identifier was rewritten, and what does now. */
+function slip(id, line, identifier) {
+  const now = tokens(deidentify(line, notes.find((n) => n.id === id).patient));
+  const got = (html) => html.replace(text(identifier), `<b class="through" data-plain>${text(identifier)}</b><span data-plain></span>`);
+  return `<li><p class="slip"><span class="said">Before: </span><span data-plain>${got(text(line))}</span></p><p class="slip"><span class="said">Now: </span>${got(now)}</p></li>`;
+}
+
 function fill(body, page) {
   const used = new Set();
   const known = (key) => {
@@ -78,6 +107,11 @@ function fill(body, page) {
   };
   const filled = body
     .replace(/\{\{dots (\d+)(?: (\d+))?(?: across (\d+))?\}\}/g, (_, n, off, across) => dots(Number(n), Number(off ?? 0), across && Number(across)))
+    .replace(/\{\{note (\w+) (\w+)\}\}/g, (_, id, part) => {
+      const it = notes.find((n) => n.id === id);
+      return note[part]({ ...it, made: deidentify(it.text, it.patient) });
+    })
+    .replace(/\{\{slip ([^|}]+)\|([^|}]+)\|([^|}]+)\}\}/g, (_, id, line, identifier) => slip(id, line, identifier))
     .replace(/\{\{facts ([^}]+)\}\}/g, (_, keys) => table(keys.trim().split(/\s+/).filter(known)))
     .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (_, words, key) => {
       if (!known(key)) return words;

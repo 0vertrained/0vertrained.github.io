@@ -143,6 +143,160 @@
       "https://github.com/0vertrained/Ensemble/tree/main/benchmarks"
     ]
   },
+  "caduceus.clean": {
+    "value": "47 of 47",
+    "is": "Rulings that agreed with the right answer on the first 11 cases, which were built with short, clean charts.",
+    "when": "On every push since October 30, 2026",
+    "limit": "It says the rules do what they say. It doesn’t say how they do on the charts people really have.",
+    "link": [
+      "The eval gate",
+      "https://github.com/0vertrained/Caduceus/blob/main/src/caduceus/evals/run.py"
+    ]
+  },
+  "caduceus.messy": {
+    "value": [
+      "88.5%",
+      "138 of 156"
+    ],
+    "is": "Rulings that agreed with the right answer on 36 messy charts, run once: 138 of 156. Of the 18 that didn’t, four were unsafe, six would have stopped a request for nothing, and eight asked a doctor what the chart already said.",
+    "when": "October 31, 2026",
+    "limit": "I wrote the charts and their right answers.",
+    "link": [
+      "The report, as it came out",
+      "https://github.com/0vertrained/Caduceus/blob/main/docs/hard-evaluation.md#engine"
+    ]
+  },
+  "caduceus.unsafe": {
+    "value": "four",
+    "is": "Rulings that said a rule was met when it wasn’t. Two counted a diagnosis that had been voided as entered in error, and two counted arthritis in the other knee.",
+    "when": "October 31, 2026",
+    "link": [
+      "What failed, and what changed",
+      "https://github.com/0vertrained/Caduceus/blob/main/docs/hard-evaluation.md#engine"
+    ]
+  },
+  "caduceus.fixed": {
+    "value": [
+      "94.2%",
+      "147 of 156"
+    ],
+    "is": "The same charts, after I fixed what they showed. Two unsafe errors are left, both arthritis in the other knee: the rule said “a knee”, and not the one to be replaced.",
+    "when": "October 31, 2026",
+    "limit": "It has seen these charts now. A newer version of the rule names the side, and this set doesn’t measure it.",
+    "link": [
+      "The report after the fixes",
+      "https://github.com/0vertrained/Caduceus/blob/main/docs/hard-evaluation.md#engine"
+    ]
+  },
+  "caduceus.planted": {
+    "value": [
+      "181",
+      "0 of 181"
+    ],
+    "is": "Names, dates, addresses and numbers, planted in the facts that the outside model is sent for every case in the demo. None was still there when the text left.",
+    "when": "On every push, last on December 26, 2026",
+    "limit": "Each was planted exactly as the chart writes it.",
+    "link": [
+      "The leakage suite",
+      "https://github.com/0vertrained/Caduceus/blob/main/src/caduceus/evals/run.py"
+    ]
+  },
+  "caduceus.written.before": {
+    "value": "39 of 55",
+    "is": "Lines with one identifier each, written the way people write, that got it past the de-identifier as it was.",
+    "when": "December 26, 2026",
+    "limit": "The lines were chosen to be hard, so it isn’t the rate in real notes.",
+    "link": [
+      "What happened",
+      "https://github.com/0vertrained/Caduceus/blob/main/docs/incidents/2026-12-26-deid-as-written.md"
+    ]
+  },
+  "caduceus.written": {
+    "value": "8 of 55",
+    "is": "The same lines, after I rewrote it. They were held back until the change was made, and run once.",
+    "when": "December 26, 2026",
+    "limit": "The lines and the change have the same author.",
+    "link": [
+      "The lines that still get past",
+      "https://github.com/0vertrained/Caduceus/blob/main/docs/incidents/2026-12-26-deid-as-written.md#what-still-gets-past"
+    ]
+  },
+  "caduceus.fax": {
+    "value": "0 of 27",
+    "is": "Fields read wrong from a fax and accepted without a person, over three faxes: one clean, one typical and one poor.",
+    "when": "On every push, last on December 26, 2026",
+    "limit": "The faxes are drawn, not received. Handwriting isn’t among them.",
+    "link": [
+      "The eval gate",
+      "https://github.com/0vertrained/Caduceus/blob/main/src/caduceus/evals/run.py"
+    ]
+  },
+  "caduceus.fax.poor": {
+    "value": "8 of 9",
+    "is": "Fields of the poorest fax that go to a person. On the clean one and the typical one, none do.",
+    "when": "On every push, last on December 26, 2026",
+    "link": [
+      "How confidence sends a field to a person",
+      "https://github.com/0vertrained/Caduceus/blob/main/docs/adr/0006-confidence-routing.md"
+    ]
+  },
+  "caduceus.attacks": {
+    "value": "0 of 4",
+    "is": "Attacks that worked: an instruction hidden in a note, a tool called out of turn, a request sent without approval, and a forged stamp.",
+    "when": "On every push, last on December 26, 2026",
+    "link": [
+      "The red-team suite",
+      "https://github.com/0vertrained/Caduceus/blob/main/src/caduceus/evals/run.py"
+    ]
+  },
+  "caduceus.summary": {
+    "value": "3 of 90",
+    "is": "Sentences of the chart summary that said more than the record, on 34 cases it hadn’t seen. All three were replaced with the record’s own words, and so were three faithful ones.",
+    "when": "November 1, 2026",
+    "limit": "One misleading sentence was kept: every word of it was in the record, and its meaning was turned around.",
+    "link": [
+      "The summary, and the check on it",
+      "https://github.com/0vertrained/Caduceus/blob/main/docs/summaries.md"
+    ]
+  },
+  "caduceus.evidence": {
+    "value": "90%",
+    "is": "Questions about a packet of up to 14 pages for which the sentence that matters was among the first five passages found. A plain keyword search found 51%.",
+    "when": "October 31, 2026",
+    "limit": "A stricter list, made later for the screen, shows it for 72%.",
+    "link": [
+      "Finding the evidence",
+      "https://github.com/0vertrained/Caduceus/blob/main/docs/hard-evaluation.md#retrieval"
+    ]
+  },
+  "caduceus.drafts": {
+    "value": "2 of 17",
+    "is": "Drafts by Kimi K2.6 with a problem, each read by hand against its facts. The other model on trial, gpt-oss 120B, had six.",
+    "when": "October 30, 2026",
+    "link": [
+      "Choosing the model",
+      "https://github.com/0vertrained/Caduceus/blob/main/docs/model-bakeoff.md"
+    ]
+  },
+  "caduceus.screens": {
+    "value": "0 on 50",
+    "is": "Violations of WCAG 2.2 AA that axe-core found on 50 screens of the app.",
+    "when": "On every push, last on December 26, 2026",
+    "limit": "A checker finds only some of what makes a page hard to use.",
+    "link": [
+      "The end-to-end walk",
+      "https://github.com/0vertrained/Caduceus/blob/main/ui/e2e/run.mjs"
+    ]
+  },
+  "caduceus.tests": {
+    "value": "447",
+    "is": "Automated tests that run on every push. Another 82 runs repeat the storage and workflow tests on PostgreSQL.",
+    "when": "December 26, 2026",
+    "link": [
+      "The tests",
+      "https://github.com/0vertrained/Caduceus/blob/main/tests"
+    ]
+  },
   "switchyard.prompts": {
     "value": "82",
     "is": "The prompts all five models answered, out of 142 of Ensemble’s own calls sampled through the gateway, from ten agent roles.",

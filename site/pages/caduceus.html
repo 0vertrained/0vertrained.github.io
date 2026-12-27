@@ -1,0 +1,148 @@
+---
+{
+  "scene": "caduceus",
+  "stop": "caduceus",
+  "next": "switchyard",
+  "sky": "#7ea7d8",
+  "title": "Caduceus: an AI agent for insurance approvals, tested on messy charts, by Rami Martinez",
+  "description": "Caduceus reads a faxed referral, checks the chart against the insurer’s rules and drafts the approval request, with patient data kept inside the clinic. It was right on every clean case, on 88.5% of messy ones the first time, and on 94.2% after fixes.",
+  "share": "share/caduceus.jpg",
+  "shareTitle": "100% on clean cases. So I wrote messy ones.",
+  "shareLine": "Caduceus, by Rami Martinez: an AI agent for insurance approvals that keeps patient data inside the clinic, and the harder tests I gave it.",
+  "shareAlt": "Caduceus, an AI agent for insurance approvals that keeps patient data inside the clinic, by Rami Martinez",
+  "styles": ["hatch.css"]
+}
+---
+          <header class="lead">
+            <h1 id="title"><span class="said">Caduceus. </span>{{plain 100%}} on clean cases. So I wrote messy ones.</h1>
+            <div class="lead__words">
+              <p class="lede"><span translate="no">Caduceus</span> is an AI agent for insurance approvals. It reads a faxed referral, checks the chart against the insurer’s rules and drafts the request, and a person sends it. The first time it saw messy charts, [[88.5%|caduceus.messy]] of its rulings were right, and [[four|caduceus.unsafe]] were unsafe. After fixes it’s [[94.2%|caduceus.fixed]], on charts it has now seen. <strong>The first number is the honest one.</strong></p>
+              <div class="acts">
+                <a class="button button--main" href="https://caduceusdemo.netlify.app/">Try the live demo</a>
+                <a class="button" href="https://github.com/0vertrained/Caduceus">Read the code</a>
+              </div>
+            </div>
+            <figure class="lead__show hatch" data-hatch aria-labelledby="hatch-title">
+              <div class="hatch__head">
+                <p class="hatch__title" id="hatch-title"><span data-needs-js>Try to get a name past the wall</span><noscript>What goes out, and what stays</noscript></p>
+                <div class="hatch__pick" role="group" aria-label="Referral">
+                  <button type="button" data-note="knee" aria-pressed="true">Knee</button>
+                  <button type="button" data-note="back" aria-pressed="false">Spine</button>
+                  <button type="button" data-note="sleep" aria-pressed="false">Sleep</button>
+                </div>
+              </div>
+              <div class="hatch__strip">
+                <div class="hatch__in">
+                  <div class="sheet"><div class="sheet__paper">
+                    <p class="sheet__head">The referral<span data-needs-js>. Type in it</span></p>
+                    <div class="sheet__text" data-in>{{note knee in}}</div>
+                    <p class="sheet__foot" data-needs-js>What you type stays on this page.</p>
+                  </div></div>
+                </div>
+                <p class="hatch__wall"><span>The clinic’s network ends here</span></p>
+                <div class="hatch__out">
+                  <div class="sheet"><div class="sheet__paper">
+                    <p class="sheet__head">What the outside model gets</p>
+                    <p class="sheet__text" data-out>{{note knee out}}</p>
+                    <p class="stamp" data-stamp data-plain>{{note knee stamp}}</p>
+                  </div></div>
+                </div>
+              </div>
+              <div class="hatch__foot">
+                <p class="hatch__said" data-said aria-live="polite">{{note knee said}}</p>
+                <button type="button" data-add>Add his daughter’s name</button>
+              </div>
+            </figure>
+          </header>
+
+          <section class="part">
+            <div class="part__said">
+              <h2>Before a clinic can book the MRI, the insurer has to say yes.</h2>
+              <p>Someone reads the chart against the insurer’s rules, line by line, asks the doctor for whatever it doesn’t say, and faxes the request. Then everyone waits. I spent nearly five years at a hospital system, between the doctor’s referral and the patient’s appointment, and Caduceus is the tool I’d have wanted beside that desk. It does the reading and the drafting. People answer, check and send.</p>
+            </div>
+            <dl class="made">
+              <div><dt>Made by</dt><dd>Me, alone, since the end of October 2026</dd></div>
+              <div><dt>Made with</dt><dd>Python, FastAPI, PostgreSQL, React, TypeScript, Tesseract, and the health-record standards FHIR and SMART</dd></div>
+              <div><dt>Its models</dt><dd>Qwen2.5-1.5B inside the clinic, on a CPU. Kimi K2.6 outside, for text with nobody’s name in it</dd></div>
+              <div><dt>Where it is</dt><dd>A <a href="https://caduceusdemo.netlify.app/">live demo</a> for a made-up clinic with made-up patients. The <a href="https://github.com/0vertrained/Caduceus">code</a> is open source</dd></div>
+            </dl>
+          </section>
+
+          <section class="part" id="caduceus-walkthrough">
+            <h2>From the fax to the insurer’s answer, in two and a half minutes.</h2>
+            <figure class="part__show hung" data-lamp="0.05">
+              <div class="hung__frame">
+                <video controls muted playsinline preload="none" width="1280" height="800" poster="../../assets/img/caduceus/walkthrough.webp" aria-label="A walkthrough of Caduceus with captions on screen: a faxed referral is read, the chart is checked against the insurer’s rules, a doctor answers the one open question, a specialist approves the draft, and the insurer replies">
+                  <source src="../../assets/media/caduceus-walkthrough.mp4" type="video/mp4">
+                </video>
+              </div>
+              <figcaption class="hung__foot">The captions are on screen, and there’s no sound. The knee’s rules are Medicare’s own words; the two other insurers are made up.</figcaption>
+            </figure>
+          </section>
+
+          <section class="part">
+            <h2>Three decisions</h2>
+            <ul class="choices">
+              <li>
+                <h3>Rules decide. The models only write.</h3>
+                <p><b>Why</b> The same chart has to get the same answer twice, and every yes has to open the sentence behind it. So a policy is compiled into rules, and no model can call one of them met.</p>
+                <p><b>What it cost</b> Compiling is handwork. Three services are done, and each change to a rule waits for a reviewer.</p>
+              </li>
+              <li>
+                <h3>Only stamped text can leave.</h3>
+                <p><b>Why</b> The call to the outside model takes nothing else, and only the de-identifier can stamp, so nobody sends a chart out by mistake. When the small model inside is down, its work waits. It never goes to the one outside.</p>
+                <p><b>What it cost</b> Reading the whole chart is left to a very small model. In [[3 of 90|caduceus.summary]] sentences it said more than the record does. A check caught those, and missed one that misled.</p>
+              </li>
+              <li>
+                <h3>Unsure means a person.</h3>
+                <p><b>Why</b> A fax can be hard to read. A field the reader isn’t sure of goes to someone, beside the piece of the page it came from, and no wrong one has been let through.</p>
+                <p><b>What it cost</b> On the poorest of the test faxes that’s [[8 of 9|caduceus.fax.poor]] fields, which is close to typing it in.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="part">
+            <div class="part__told">
+              <h2>What went wrong: my test for leaks was a clean case too.</h2>
+              <p>I had planted [[181|caduceus.planted]] identifiers in what the outside model is sent, and none got out. Then I put the de-identifier on this page, where anyone can try to beat it, so I tried first. The test had written each one the way the chart does. People don’t.</p>
+              <p>Written the way people write, [[39 of 55|caduceus.written.before]] lines got one out. The check behind it let them pass too, because it followed the same rule. I rewrote both, to look in different ways, and now [[8 of 55|caduceus.written]] do: a name nobody told the chart, or a number that only the sentence gives away.</p>
+            </div>
+            <figure class="hung slips" aria-labelledby="slips-title">
+              <p class="slips__title" id="slips-title">What went out until I tried, and what does now</p>
+              <ul class="slips__list">
+                {{slip knee|DOB 6-12-54|6-12-54}}
+                {{slip back|Ms. Munoz, back pain|Munoz}}
+                {{slip knee|[Romero], right knee|Romero}}
+                {{slip knee|Cell 5055550182|5055550182}}
+                {{slip knee|His daughter Maria|Maria}}
+              </ul>
+            </figure>
+          </section>
+
+          <section class="part" id="caduceus-checked">
+            <h2>What I measured. Every dot is one case.</h2>
+            <ul class="counts">
+              <li><strong>[[138 of 156|caduceus.messy]]</strong><p>rulings right on messy charts, the first time it saw them.</p>{{dots 156 18 across 52}}</li>
+              <li><strong>[[147 of 156|caduceus.fixed]]</strong><p>right after fixes, on the same charts. The two unsafe errors left are in how a rule was written, which isn’t mine to change.</p>{{dots 156 9 across 52}}</li>
+              <li><strong>[[0 of 181|caduceus.planted]]</strong><p>identifiers that reached the outside model, written as the chart writes them.</p>{{dots 181 across 61}}</li>
+              <li><strong>[[8 of 55|caduceus.written]]</strong><p>lines that got one past, written as people write them.</p>{{dots 55 8 across 55}}</li>
+              <li><strong>[[0 of 27|caduceus.fax]]</strong><p>fields read wrong from a fax and let through without a person.</p>{{dots 27}}</li>
+            </ul>
+            <details class="all">
+              <summary>Every measurement, with its source</summary>
+              {{facts caduceus.clean caduceus.messy caduceus.fixed caduceus.planted caduceus.written.before caduceus.written caduceus.fax caduceus.fax.poor caduceus.attacks caduceus.summary caduceus.evidence caduceus.drafts caduceus.screens caduceus.tests}}
+            </details>
+          </section>
+
+          <section class="part">
+            <div class="halves">
+              <div>
+                <h2>What this doesn’t prove</h2>
+                <p>That it would hold on real patients. Every chart here is synthetic, and I wrote the messy ones, their right answers and the lines meant to beat it. A real clinic’s notes will find what I didn’t think of.</p>
+              </div>
+              <div>
+                <h2>What comes next</h2>
+                <p>The same measurements on real packets, under an agreement with a clinic. A new set of messy charts, since it has seen this one. And a model inside that reads for the names no chart knows.</p>
+              </div>
+            </div>
+          </section>
