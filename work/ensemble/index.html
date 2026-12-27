@@ -1,194 +1,359 @@
 <!doctype html>
-<html lang="en">
+<!-- Written by site/build.mjs from site/pages/ensemble.html. Change that one, and build again. -->
+<html lang="en" class="study study--night dark sky-dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ensemble: a software team of AI agents, by Rami Martinez</title>
-  <meta name="description" content="Ensemble takes a change you ask for and hands it to AI agents held to a process written in code. The team solved 11 of 11 real changes to public projects, scored by tests it never sees. One agent alone solved them too, for a quarter of the cost, so now one agent has each job first.">
-  <meta name="theme-color" content="#edefea" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d131a" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <title>Ensemble: a team of AI agents, and why one was enough, by Rami Martinez</title>
+  <meta name="description" content="Ensemble is a team of AI agents that writes software and can’t grade its own work. The team solved 11 of 11 real changes, and so did one agent for a quarter of the cost, so now every job goes to one agent first.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#141b33">
   <link rel="canonical" href="https://0vertrained.github.io/work/ensemble/">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://0vertrained.github.io/work/ensemble/">
-  <meta property="og:title" content="Ensemble: a team of AI agents that writes software and isn’t allowed to grade its own work">
-  <meta property="og:description" content="A case study by Rami Martinez: five recorded runs that replay in the browser, what the harness checks, and why one agent now has each job first.">
+  <meta property="og:title" content="I built a team of agents. One agent was enough.">
+  <meta property="og:description" content="Ensemble, by Rami Martinez: a team of AI agents that writes software and can’t grade its own work, against one agent on the same 11 real changes.">
   <meta property="og:image" content="https://0vertrained.github.io/assets/img/share/ensemble.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The Ensemble app playing back a run: the team’s room on a green segment display beside the run’s log.">
+  <meta property="og:image:alt" content="Ensemble, a team of AI agents that writes software and isn’t allowed to grade its own work, by Rami Martinez">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css">
-  <script>document.documentElement.classList.add("js")</script>
-  <script type="module" src="../../assets/js/main.js"></script>
+  <link rel="stylesheet" href="../../assets/css/day.css">
+  <link rel="stylesheet" href="../../assets/css/study.css">
+  <link rel="stylesheet" href="../../assets/css/parts/ways.css">
+  <link rel="modulepreload" href="../../assets/js/day.js">
+  <link rel="modulepreload" href="../../assets/js/scene.js">
+  <link rel="modulepreload" href="../../assets/js/plaster.js">
+  <link rel="modulepreload" href="../../assets/js/sky.js">
+  <link rel="modulepreload" href="../../assets/js/skyline.js">
+  <link rel="modulepreload" href="../../assets/js/skyline-data.js">
+  <link rel="modulepreload" href="../../assets/js/land.js">
+  <link rel="modulepreload" href="../../assets/js/palette.js">
+  <script>
+    // From one page of the site to the next, the old one stays in view until this one's light is drawn (day.js).
+    (function (html) {
+      var shown = "::view-transition-new(root)", drawn = false;
+      html.classList.add("js");
+      window.arrive = function () { drawn = true; };
+      addEventListener("pagereveal", function (event) {
+        if (event.viewTransition && !drawn) event.viewTransition.ready.then(function () {
+          var wait = html.animate({ opacity: [0, 0] }, { duration: 1600, pseudoElement: shown, fill: "forwards" });
+          window.arrive = function () {
+            window.arrive = function () {};
+            html.animate({ opacity: [0, 1] }, { duration: 340, easing: "ease-out", pseudoElement: shown, fill: "forwards" });
+            wait.cancel();
+          };
+          if (drawn) window.arrive();
+          wait.finished.then(window.arrive, function () {});
+        }, function () {});
+      });
+    })(document.documentElement);
+  </script>
+  <noscript><style>video[data-play], [data-needs-js] { display: none !important }</style></noscript>
+  <script type="module" src="../../assets/js/day.js"></script>
+  <script type="module" src="../../assets/js/study.js"></script>
 </head>
-<body class="page">
+<body>
   <a class="skip" href="#main">Skip to the case study</a>
 
-  <nav class="sitebar" data-sitebar aria-label="Rami Martinez’s work">
-    <ul class="sitebar__links">
-      <li><a class="sitebar__home" href="../../"><span>Rami<span class="sitebar__surname"> Martinez</span></span></a></li>
-      <li><a href="../ensemble/" aria-current="page"><span translate="no">Ensemble</span> <span class="sitebar__what">AI agent team</span></a></li>
-      <li><a href="../caduceus/"><span translate="no">Caduceus</span> <span class="sitebar__what">Insurance approvals</span></a></li>
-      <li><a href="../switchyard/"><span translate="no">Switchyard</span> <span class="sitebar__what">LLM gateway</span></a></li>
-      <li><a href="../lattice/"><span translate="no">Lattice</span> <span class="sitebar__what">Robot missions</span></a></li>
-      <li><a href="../overtrained/"><span translate="no">0VERTRAINED</span> <span class="sitebar__what">Training app</span></a></li>
-      <li><a href="../experience/">Experience</a></li>
-      <li><a href="../../#contact">Contact</a></li>
-    </ul>
-    <a class="sitebar__resume" href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
-  </nav>
-
-  <main id="main">
-    <article class="project" id="ensemble" aria-labelledby="ensemble-title">
-      <header class="project__head">
-        <h1 class="project__title" id="ensemble-title" translate="no">Ensemble</h1>
-        <p class="project__kind">A team of AI agents that writes software and isn’t allowed to grade its own work</p>
-      </header>
-
-      <figure class="walkthrough project__lead" id="ensemble-recording">
-        <video controls playsinline preload="none" poster="../../assets/img/ensemble/run.webp" width="1280" height="800" aria-label="Recording of the Ensemble app playing back one run, from the request to the release note">
-          <source src="../../assets/video/ensemble-run.mp4" type="video/mp4">
-          <a href="../../assets/video/ensemble-run.mp4">Download the recording</a>.
-        </video>
-        <figcaption>One real run, played back by the app from its own log: a request to add a rename command, from the requirements to the release note. The tests fail once on the way. 30 seconds, no sound.</figcaption>
-      </figure>
-
-      <div class="project__body">
-        <div class="project__main">
-          <div class="prose">
-            <p>Ensemble takes a request for a change to a codebase and brings back a tested, reviewed change, ready to open as a draft pull request. One agent has each job first. What is too much for it goes to a team: a product owner, an architect, a designer, a tech lead, two developers, a reviewer, a QA engineer, a security reviewer and a release engineer, each a model with one job. The agents don’t decide how the work goes. The process is a pipeline written in code, and they fill in its stages: every handoff is a typed document checked before anything builds on it, no change lands until it has passed review, the tests are run by the harness and never reported by a model, and the team writes nothing until a person approves its plan.</p>
-            <p>I wrote the orchestrator myself and used no agent framework, because the questions I care about are decided there: what an agent may do, who checks whose work, what happens when a model is confidently wrong, and what a run may spend. A run is an append-only log, and every screen is worked out from the events so far. That is why a finished run plays back like a recording, and why a run that was stopped, or was going when the app closed, picks up where its log ends.</p>
-            <p>It didn’t always start with one agent. In December I gave the team and a single agent the same 11 changes, taken from four public projects in Python, Go, JavaScript and Rust. The team solved all 11. So did the one agent, for $0.11 against the team’s $0.49, in a little over a third of the time. So I changed the product. Now one agent writes the change and its tests, the harness tries both on a copy of the project, and a reviewer reads them. The team takes over when the agent gives the job away, when the change passes 200 lines, or when it can’t get past the tests or the reviewer. On December 26 this way of working had the same 11 changes with a real model, and solved them all for $0.23, half of what the team had cost.</p>
-            <p>Since December its model calls have gone through <a href="../switchyard/">Switchyard</a>, a gateway I built with Ensemble as its first workload, which records what each role and run spends. Graded there on 142 of Ensemble’s own calls, the model it used by default passed 43–45% of its answers and Claude Haiku 5.5 91–94%, so Ensemble’s route now tries Haiku first.</p>
-          </div>
-          <ul class="actions">
-            <li><a class="button button--primary" href="../../ensemble/">Replay five recorded runs</a></li>
-            <li><a class="button" href="#ensemble-recording">Watch one run</a></li>
-            <li><a class="button" href="https://github.com/0vertrained/Ensemble">Read the code</a></li>
-          </ul>
-        </div>
-        <dl class="facts">
-          <div><dt>Built with</dt><dd>TypeScript, Node, React, Vite and Vitest, with no agent framework</dd></div>
-          <div><dt>Models</dt><dd>Claude Haiku 5.5 through Switchyard, or whatever Ollama serves; measured here with Haiku, <span translate="no">glm-5.3</span> and <span translate="no">gemma4:31b</span></dd></div>
-          <div><dt>Isolation</dt><dd>bubblewrap on Linux and the system sandbox on macOS, each put to the test on the machine before it is trusted</dd></div>
-          <div><dt>Runs on</dt><dd>One computer, or a small private server only its owner’s devices can reach</dd></div>
-          <div><dt>Status</dt><dd>In progress</dd></div>
-        </dl>
-      </div>
-
-      <section class="product" aria-labelledby="ensemble-title ensemble-runs-title">
-        <h2 class="section-title" id="ensemble-runs-title">Three of the recorded runs</h2>
-        <ul class="runs">
-          <li>
-            <h3>The tests were wrong</h3>
-            <p>A request to add a rename command to a small sample project, with <span translate="no">glm-5.3</span>. QA writes its tests from the acceptance criteria and never sees the code. Four of the 25 tests failed. The tech lead, who is shown the tests, the code and the output together, found the tests at fault: they matched an error message with a pattern that could not match. QA rewrote them, and all 25 passed.</p>
-            <p class="runs__measured">21 model calls, 304,806 tokens. Scored afterwards by 3 checks the team never saw; all passed.</p>
-            <a href="../../ensemble/#run-recorded-1">Replay the rename run</a>
-          </li>
-          <li>
-            <h3>The code was wrong</h3>
-            <p>The same team on a copy of <span translate="no">0VERTRAINED</span>, my own app, with <span translate="no">gemma4:31b</span>: let callers ask for running paces per kilometer. The harness ran the app’s own test suite, and one new test failed. This time the tech lead sent it to the developer: a function took the text “483” for a number, which the requirements ruled out. The fix was reviewed, and all 172 test files passed.</p>
-            <p class="runs__measured">18 model calls, 110,014 tokens. Nothing was pushed to the app’s repository.</p>
-            <a href="../../ensemble/#run-recorded-2">Replay the run on <span translate="no">0VERTRAINED</span></a>
-          </li>
-          <li>
-            <h3>It asked for help</h3>
-            <p>The first run on a project that already had code, with <span translate="no">gemma4:31b</span>. The tests failed three times, the rounds of fixes ran out, and the run stopped and said so. Every loop in the pipeline has a limit, and running out of one goes to a person instead of round again.</p>
-            <p class="runs__measured">23 model calls, 80,426 tokens. Why it failed is the lesson below.</p>
-            <a href="../../ensemble/#run-recorded-4">Replay the run that asked for help</a>
-          </li>
+  <header class="top" data-top>
+    <div class="top__in">
+      <a class="top__name" href="../../">Rami Martinez<span class="top__clock" data-clock aria-hidden="true"></span></a>
+      <nav class="path" data-path aria-label="The work">
+        <svg class="path__line" viewBox="0 0 720 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="" vector-effect="non-scaling-stroke"></polyline></svg>
+        <ul class="path__stops">
+          <li><a href="../../work/ensemble/" data-at="2026-12-26T02:10:00-07:00" aria-current="page"><b translate="no">Ensemble</b> <span>AI agent team</span></a></li>
+          <li><a href="../../work/caduceus/" data-at="2026-12-26T10:40:00-07:00"><b translate="no">Caduceus</b> <span>Insurance approvals</span></a></li>
+          <li><a href="../../work/switchyard/" data-at="2026-12-26T12:00:00-07:00"><b translate="no">Switchyard</b> <span>LLM gateway</span></a></li>
+          <li><a href="../../work/experience/" data-at="2026-12-26T16:18:00-07:00"><b>Experience</b> <span>Bank and hospital</span></a></li>
+          <li><a href="../../#more" data-at="2026-12-26T20:49:00-07:00"><b>More</b> <span>Training app, robots</span></a></li>
+          <li><a href="../../#about" data-at="2026-12-27T07:32:00-07:00"><b>About</b> <span>And how to reach me</span></a></li>
         </ul>
-        <p class="note">Each is a log from a GitHub runner, played back by the same app with no server behind it. No one was at the screen for these runs, so each plan was approved by a setting chosen when the run started rather than by a person. Download the logs: <a href="../../ensemble/runs/rename-glm-5.3.jsonl" download>the rename run</a>, <a href="../../ensemble/runs/km-paces-0vertrained-gemma4.jsonl" download>the run on <span translate="no">0VERTRAINED</span></a>, <a href="../../ensemble/runs/priorities-before-gemma4.jsonl" download>the run that asked for help</a>, <a href="../../ensemble/runs/priorities-after-gemma4.jsonl" download>the same request two hours later</a> and <a href="../../ensemble/runs/undo-glm-5.3.jsonl" download>a run where nothing went wrong</a>.</p>
-      </section>
+        <span class="path__sun" data-sun aria-hidden="true" hidden></span>
+      </nav>
+      <nav class="top__links" aria-label="Elsewhere">
+        <a href="https://github.com/0vertrained">GitHub</a>
+        <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+        <a href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      </nav>
+      <button class="top__menu" type="button" data-menu-open aria-haspopup="dialog">Menu</button>
+    </div>
+  </header>
 
-      <section class="product" aria-labelledby="ensemble-title ensemble-product">
-        <h2 class="section-title" id="ensemble-product">The product</h2>
-        <div class="screens" data-screens>
-          <ul class="screens__list" tabindex="0" aria-label="Ensemble screens. Scroll sideways for more.">
-            <li><figure><img src="../../assets/img/ensemble/plan-waits.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The app while a plan waits: the headline reads 1 needs you, the tech lead’s robot waves, and the plan’s two tasks are listed with the file each may change."><figcaption>The team writes nothing until a person approves its plan. The tech lead waves, and the headline says someone needs you.</figcaption></figure></li>
-            <li><figure><img src="../../assets/img/ensemble/test-verdict.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The tests section after a failed test run: under the heading The tech lead on failed test run 1, two failures are each marked The test is wrong, with the reason written out."><figcaption>After a failed test run, the tech lead judges each failure. Here the test is wrong, and it says why.</figcaption></figure></li>
-            <li><figure><img src="../../assets/img/ensemble/harness-did.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The list headed What the harness did: two replies sent back because they relied on files their authors had not read, then the five files the harness read for them."><figcaption>What the harness did itself is kept apart from what the agents wrote: here, two replies sent back for describing files their authors had not read.</figcaption></figure></li>
-            <li><figure><img src="../../assets/img/ensemble/asked-for-help.webp" width="1280" height="800" loading="lazy" decoding="async" alt="A run that ended early: the headline reads Escalated, and a banner says the team stopped and asked for help because tests were still failing after 2 fix rounds."><figcaption>A run that could not finish says so first, with the reason.</figcaption></figure></li>
-            <li><figure><img src="../../assets/img/ensemble/daylight.webp" width="1280" height="800" loading="lazy" decoding="async" alt="A finished run in the dark-on-light color scheme: Run done, 17 of 90 model calls and 191,183 of 2,000,000 tokens used, and each part of the run marked done."><figcaption>The same display, dark on light. One ink in either: things differ by being lit, half lit, unlit or inverted.</figcaption></figure></li>
-            <li><figure><img src="../../assets/img/ensemble/runs.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The list of recorded runs: four marked done and one marked Asked for help, each with its model, model calls and tokens."><figcaption>Every run is kept as its log, so any of them can be opened and played back.</figcaption></figure></li>
-          </ul>
-          <div class="screens__controls">
-            <button type="button" class="button button--icon" data-screens-prev aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7"/></svg></button>
-            <button type="button" class="button button--icon" data-screens-next aria-label="Next screen"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7"/></svg></button>
+  <dialog class="menu" data-menu aria-label="Menu">
+    <div class="menu__head">
+      <p>Rami Martinez</p>
+      <button class="top__menu" type="button" data-menu-close>Close</button>
+    </div>
+    <ul class="menu__stops">
+      <li><a href="../../work/ensemble/" aria-current="page"><time>2:10 am</time><span><b translate="no">Ensemble</b> A team of AI agents that writes software</span></a></li>
+      <li><a href="../../work/caduceus/"><time>10:40 am</time><span><b translate="no">Caduceus</b> An agent for insurance approvals</span></a></li>
+      <li><a href="../../work/switchyard/"><time>12:00 pm</time><span><b translate="no">Switchyard</b> An LLM gateway that tests which model to use</span></a></li>
+      <li><a href="../../work/experience/"><time>4:18 pm</time><span><b>Experience</b> A bank for four years, a hospital system for nearly five</span></a></li>
+      <li><a href="../../#more"><time>8:49 pm</time><span><b>More</b> A training app, and robots that keep to their mission</span></a></li>
+      <li><a href="../../#about"><time>7:32 am</time><span><b>About</b> Who I am, and how to reach me</span></a></li>
+    </ul>
+    <p class="menu__links">
+      <a href="../../">Front page</a>
+      <a href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+      <a href="https://github.com/0vertrained">GitHub</a>
+    </p>
+  </dialog>
+
+  <div class="day" data-day data-land="../../assets/img/land/">
+    <canvas class="stage" data-stage aria-hidden="true"></canvas>
+    <canvas class="front" data-front aria-hidden="true"></canvas>
+
+    <main class="page" id="main" data-page>
+      <article class="scene scene--study scene--night" data-scene data-word="ENSEMBLE" data-at="2026-12-26T02:10:00-07:00" data-pan="-0.4" style="--flat: #2e3751" aria-labelledby="title">
+        <picture class="still"><source media="(max-width: 47.99rem)" srcset="../../assets/img/day/ensemble-narrow.webp"><img src="../../assets/img/day/ensemble.webp" alt="" loading="lazy" decoding="async"></picture>
+        <div class="wall" id="ensemble">
+          <header class="lead">
+            <h1 id="title"><span class="said">Ensemble. </span>I built a team of agents. One agent was enough.</h1>
+            <div class="lead__words">
+              <p class="lede"><span translate="no">Ensemble</span> is a team of AI agents that writes software and can’t grade its own work. I gave the team and one agent the same <button class="fact" type="button" popovertarget="source-ensemble-jobs">11 real changes</button> from open-source projects, scored by tests neither one saw. Both solved <button class="fact" type="button" popovertarget="source-ensemble-solved">all 11</button>. The team cost <button class="fact" type="button" popovertarget="source-ensemble-cost-team">$0.49</button> and the one agent <button class="fact" type="button" popovertarget="source-ensemble-cost-alone">$0.11</button>. <strong>So I changed the product: every job goes to one agent first.</strong></p>
+              <div class="acts">
+                <a class="button button--main" href="#ensemble-recording">See the app</a>
+                <a class="button" href="https://github.com/0vertrained/Ensemble">Read the code</a>
+              </div>
+            </div>
+            <figure class="lead__show hung hung--lit" data-lamp="0.07">
+              <div class="hung__frame">
+                <table class="said">
+                  <caption>The same 11 jobs, done three ways</caption>
+                  <thead><tr><th scope="col">Who</th><th scope="col">Solved</th><th scope="col">Calls to a model</th><th scope="col">Cost</th><th scope="col">Time</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">The team of nine</th><td>11 of 11</td><td>186</td><td>$0.49</td><td>35 minutes</td></tr>
+                    <tr><th scope="row">One agent alone</th><td>11 of 11</td><td>46</td><td>$0.11</td><td>10 minutes</td></tr>
+                    <tr><th scope="row">One agent, then a reviewer</th><td>11 of 11</td><td>89</td><td>$0.23</td><td>21 minutes</td></tr>
+                  </tbody>
+                </table>
+                <div class="ways" data-ways="../../assets/data/ensemble-ways.json" role="group" aria-label="The three runs, played back">
+                  <div class="ways__board" data-board data-plain>
+                    <canvas class="ways__roll" data-roll data-lamp-of aria-hidden="true"></canvas>
+                    <div class="way" data-way="team" data-name="The team" aria-hidden="true">
+                      <div class="way__head"><p class="way__name">The team</p><p class="way__doing" data-doing>Nine agents</p><p class="way__cells" data-cells><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></p><p class="way__calls"><span data-calls data-plain>186</span> calls</p><p class="way__cost" data-cost data-plain>$0.49</p></div>
+                      <ul class="way__lanes">
+                        <li data-lane><i class="robot" style="--robot:0"></i>Owner</li>
+                        <li data-lane><i class="robot" style="--robot:1"></i>Architect</li>
+                        <li data-lane><i class="robot" style="--robot:6"></i>Lead</li>
+                        <li data-lane><i class="robot" style="--robot:3"></i>Dev A</li>
+                        <li data-lane><i class="robot" style="--robot:4"></i>Dev B</li>
+                        <li data-lane><i class="robot" style="--robot:7"></i>Reviewer</li>
+                        <li data-lane><i class="robot" style="--robot:5"></i>Tester</li>
+                        <li data-lane><i class="robot" style="--robot:8"></i>Security</li>
+                        <li data-lane><i class="robot" style="--robot:9"></i>Release</li>
+                      </ul>
+                    </div>
+                    <div class="way" data-way="alone" data-name="One agent" aria-hidden="true">
+                      <div class="way__head"><p class="way__name">One agent</p><p class="way__doing" data-doing>By itself</p><p class="way__cells" data-cells><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></p><p class="way__calls"><span data-calls data-plain>46</span> calls</p><p class="way__cost" data-cost data-plain>$0.11</p></div>
+                      <ul class="way__lanes">
+                        <li data-lane><i class="robot" style="--robot:3"></i>Agent</li>
+                      </ul>
+                    </div>
+                    <div class="way" data-way="now" data-name="One agent and a reviewer" aria-hidden="true">
+                      <div class="way__head"><p class="way__name">Now</p><p class="way__doing" data-doing>One agent, then a reviewer</p><p class="way__cells" data-cells><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></p><p class="way__calls"><span data-calls data-plain>89</span> calls</p><p class="way__cost" data-cost data-plain>$0.23</p></div>
+                      <ul class="way__lanes">
+                        <li data-lane><i class="robot" style="--robot:3"></i>Agent</li>
+                        <li data-lane><i class="robot" style="--robot:7"></i>Reviewer</li>
+                        <li data-lane><i class="robot" style="--robot:0"></i>Team</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="ways__deck">
+                    <button type="button" data-run>Play</button>
+                    <input type="range" min="0" max="2105" step="1" value="0" data-minute aria-label="Minute of the runs">
+                    <output data-said>0:00</output>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="hung__foot">Every mark is one call to the model, from the runs’ own logs. A minute passes in a second</figcaption>
+            </figure>
+          </header>
+
+          <section class="part">
+            <div class="part__said">
+              <h2>Ask an agent whether its code works, and it says yes.</h2>
+              <p>I wanted a team I could hand a change to and trust what came back. So I wrote the orchestrator myself, with no agent framework. It decides what an agent may do, who checks whose work, and what a run may spend. There are ten roles, from product owner to release engineer, each a model with one job. Then came the question a demo never asks: is the team any better than one good agent?</p>
+            </div>
+            <dl class="made">
+              <div><dt>Made by</dt><dd>Me, alone</dd></div>
+              <div><dt>Made with</dt><dd>TypeScript, Node, React and Vite, and no agent framework</dd></div>
+              <div><dt>Models</dt><dd>Claude Haiku 5.5, through <a href="../switchyard/">my own gateway</a></dd></div>
+              <div><dt>Where it is</dt><dd>In use and in progress, with its <a href="https://github.com/0vertrained/Ensemble">code on GitHub</a></dd></div>
+            </dl>
+          </section>
+
+          <section class="part" id="ensemble-recording">
+            <figure class="part__show hung hung--lit" data-lamp="0.075">
+              <div class="hung__frame">
+                <video controls muted loop playsinline preload="none" width="1280" height="800" data-play data-poster="../../assets/img/ensemble/run.webp" aria-label="The Ensemble app playing back one run, from the request to the release note">
+                  <source src="../../assets/video/ensemble-run.mp4" type="video/mp4">
+                </video>
+                <noscript><a href="../../assets/video/ensemble-run.mp4"><img src="../../assets/img/ensemble/run.webp" width="1280" height="800" loading="lazy" alt="Play the recording: the Ensemble app playing back one run, from the request to the release note"></a></noscript>
+              </div>
+              <figcaption class="hung__foot"><span>A run is a log, and every screen is worked out from it, so a finished run plays back and one that was cut off carries on. <span data-taken hidden>This is the app itself: <a href="../../ensemble/">open it in a page of its own</a>.</span></span> <span class="hung__acts"><button type="button" data-play-toggle hidden>Pause</button> <button class="button button--main" type="button" data-take="../../ensemble/#run-recorded-1" data-title="Ensemble, with five recorded runs to play back" hidden>Take the controls</button></span></figcaption>
+            </figure>
+          </section>
+
+          <section class="part">
+            <h2>Three decisions</h2>
+            <ul class="choices">
+              <li>
+                <h3>One agent first. The team is for what’s too much for one.</h3>
+                <p><b>Why</b> The architect’s calls alone cost <button class="fact" type="button" popovertarget="source-ensemble-cost-architect">$0.16</button>. The one agent did every job for <button class="fact" type="button" popovertarget="source-ensemble-cost-alone">$0.11</button>. With a reviewer behind it, it does them for <button class="fact" type="button" popovertarget="source-ensemble-cost-now">$0.23</button>.</p>
+                <p><b>What it cost</b> On a small job the agent writes its own tests, with no independent tester. And the line where a job is too big, <button class="fact" type="button" popovertarget="source-ensemble-limit">200 changed lines</button>, is a guess.</p>
+              </li>
+              <li>
+                <h3>The process is code. The agents only fill it in.</h3>
+                <p><b>Why</b> They hand each other typed documents, not chat. Each is checked before anything builds on it, and a bad one goes back with the exact errors. Every loop has a limit, and running out of one goes to a person.</p>
+                <p><b>What it cost</b> It’s rigid. The whole team went to work on changes as small as <button class="fact" type="button" popovertarget="source-ensemble-two-lines">two lines</button>.</p>
+              </li>
+              <li>
+                <h3>Tests are run, never reported.</h3>
+                <p><b>Why</b> The harness runs the project’s own tests in a sandbox with no network and reads the exit code itself, before a reviewer sees the change. No agent’s word counts.</p>
+                <p><b>What it cost</b> Every change needs another copy of the project and another run of its tests. On a machine with no sandbox, the agents may run no commands of their own.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="part">
+            <div class="part__told">
+              <h2>What went wrong: nobody used the tools.</h2>
+              <p>The first time I pointed the team at a project that already had code, I had just given the agents tools to look around in it. The model used none of them. The architect described two functions the project didn’t have, the developers built on that, the tests failed three times, and the run asked for help.</p>
+              <p>Asking more firmly in the prompt would have been a hope. So the harness checks instead: a design that names a file its author hasn’t read goes back with that file attached. Less than two hours later the same model had the same request. It read five files, and <button class="fact" type="button" popovertarget="source-ensemble-read-first">all 16 tests</button> passed.</p>
+              <div class="acts">
+                <a class="button" href="../../ensemble/#run-recorded-4">Replay the failure</a>
+                <a class="button" href="../../ensemble/#run-recorded-3">Replay it after the change</a>
+              </div>
+            </div>
+            <figure class="hung hung--lit" data-lamp="0.05">
+              <div class="hung__frame"><img src="../../assets/img/ensemble/asked-for-help.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The app on the run that failed. Its headline says the run needs help, and gives the reason: the tests still failed after the last round of fixes."></div>
+              <figcaption class="hung__foot">A run that can’t finish says so first, and why</figcaption>
+            </figure>
+          </section>
+
+          <section class="part" id="ensemble-checked">
+            <h2>What I measured. Every dot is one case.</h2>
+            <ul class="counts">
+              <li><strong><button class="fact" type="button" popovertarget="source-ensemble-solved">11 of 11</button></strong><p>real changes solved, whichever way they were done. Eleven is not many, so this says what each way costs and not which is better.</p><svg class="dots" viewBox="0 0 110 10" width="110" height="10" aria-hidden="true" focusable="false"><path d="M5 5h100.5"/></svg></li>
+              <li><strong><button class="fact" type="button" popovertarget="source-ensemble-false-success">0 of 51</button></strong><p>runs that the team called a success and a hidden check then failed.</p><svg class="dots" viewBox="0 0 260 20" width="260" height="20" aria-hidden="true" focusable="false"><path d="M5 5h250.5M5 15h240.5"/></svg></li>
+              <li><strong><button class="fact" type="button" popovertarget="source-ensemble-reviewer-caught">30 of 30</button></strong><p>planted defects that the reviewer caught and named.</p><svg class="dots" viewBox="0 0 300 10" width="300" height="10" aria-hidden="true" focusable="false"><path d="M5 5h290.5"/></svg></li>
+              <li><strong><button class="fact" type="button" popovertarget="source-ensemble-reviewer-wrong">3 of 18</button></strong><p>correct changes that it sent back all the same.</p><svg class="dots" viewBox="0 0 180 10" width="180" height="10" aria-hidden="true" focusable="false"><path d="M5 5h140.5"/><path class="dots__off" d="M155 5h20.5"/><path class="dots__hole" d="M155 5h20.5"/></svg></li>
+              <li><strong><button class="fact" type="button" popovertarget="source-ensemble-resumed">702 of 702</button></strong><p>runs that were cut off after one of their events, carried on from the log, and ended as if they never had been.</p><svg class="dots" viewBox="0 0 390 180" width="390" height="180" aria-hidden="true" focusable="false"><path d="M5 5h380.5M5 15h380.5M5 25h380.5M5 35h380.5M5 45h380.5M5 55h380.5M5 65h380.5M5 75h380.5M5 85h380.5M5 95h380.5M5 105h380.5M5 115h380.5M5 125h380.5M5 135h380.5M5 145h380.5M5 155h380.5M5 165h380.5M5 175h380.5"/></svg></li>
+            </ul>
+            <details class="all">
+              <summary>Every measurement, with its source</summary>
+              <table><thead><tr><th scope="col">Result</th><th scope="col">What was measured</th><th scope="col">When, and where to check</th></tr></thead><tbody><tr><td>11 of 11</td><td>Jobs solved each of the three ways: by the team, by one agent alone, and by one agent with a reviewer. A job is solved when every hidden check passes, 23 checks in all.</td><td>December 25 and 26, 2026<br><a href="../../ensemble/results/">Every benchmark so far</a></td></tr><tr><td>$0.49</td><td>What the team of nine spent on the 11 jobs: 186 calls to Claude Haiku 5.5 and 3,198,583 tokens, at list price.</td><td>December 25, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt">The report</a></td></tr><tr><td>$0.11</td><td>What one agent alone spent on the same 11 jobs: 46 calls to the same model and 581,107 tokens, at list price.</td><td>December 25, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt">The report</a></td></tr><tr><td>$0.23</td><td>What the 11 jobs cost with one agent first and a reviewer after it: 89 calls and 1,280,765 tokens. Ten were done by one agent. The eleventh went to the team over a mistake in the harness, since fixed.</td><td>December 26, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261226-214638-benchmark8/summary.txt">The report</a></td></tr><tr><td>0 of 51</td><td>Runs the team called a success that a hidden check then failed, in every benchmark so far.</td><td>November 10 to December 26, 2026<br><a href="../../ensemble/results/">Every benchmark so far</a></td></tr><tr><td>30 of 30</td><td>Five changes with a planted defect, each shown to the reviewer six times over two checks. It sent back every one and named the defect.</td><td>November 10, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261110-202110-reviewer-check2/.ensemble/reviewer-check.json">The second check</a></td></tr><tr><td>3 of 18</td><td>Correct changes the reviewer sent back: 0 of 9 in the first check and 3 of 9 in the second. All three were one change, whose request left a limit of zero open.</td><td>November 10, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261110-202110-reviewer-check2/.ensemble/reviewer-check.json">The second check</a></td></tr><tr><td>702 of 702</td><td>Ten scripted runs, each cut off after every one of its events and continued from its log. Each ended with the same files as the run that was never cut, and did nothing twice.</td><td>Counted again on December 26, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/main/packages/core/test/resume.test.ts">The tests</a></td></tr><tr><td>35 of 35</td><td>Things tried from inside the macOS sandbox, such as reading a saved key, reaching the network or driving another app. What should be refused was, and what should work did.</td><td>November 11, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261111-061240-macos3/report.txt">The report</a></td></tr></tbody></table>
+            </details>
+          </section>
+
+          <section class="part">
+            <div class="halves">
+              <div>
+                <h2>What this doesn’t prove</h2>
+                <p>That a team is never worth it. These changes are small and described in full, each was done once each way, and the model may have seen some of them in training. Nothing here says how the two compare on bigger or vaguer work, or against an agent people already use.</p>
+              </div>
+              <div>
+                <h2>What comes next</h2>
+                <p>Harder jobs, each done several times over, and two agents other people built, Aider and Hermes Agent, on the same ones. The benchmark has <button class="fact" type="button" popovertarget="source-ensemble-ready">37 jobs</button> ready for it.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <section class="scene scene--next" data-scene data-word="CADUCEUS" data-at="2026-12-26T10:40:00-07:00" data-pan="0" style="--flat: #adb3bb" data-down aria-labelledby="next-title">
+        <div class="scene__gap"><picture class="still"><source media="(max-width: 47.99rem)" srcset="../../assets/img/day/caduceus-narrow.webp"><img src="../../assets/img/day/caduceus.webp" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="wall" id="next">
+          <div class="next">
+            <h2 id="next-title"><span class="said">Next: Caduceus. </span><a href="../../work/caduceus/"><span data-plain>100%</span> on clean cases. So I wrote messy ones.</a></h2>
+            <div>
+              <p class="lede">An agent that reads a referral, checks the chart against the insurer’s rules and drafts the approval request, with patient data kept inside.</p>
+              <div class="acts">
+                <a class="button button--main" href="../../work/caduceus/">Read the case study</a>
+                <a class="button" href="../../#work">All the work</a>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="pocket">
-          <ul class="pocket__phones" aria-label="Ensemble on a phone">
-            <li><img src="../../assets/img/ensemble/monitor.webp" width="786" height="1704" loading="lazy" decoding="async" alt="The phone monitor while a plan waits: 1 needs you, the ten seats of the team with the tech lead waving, and two keys, Approve and Send back."></li>
-            <li><img src="../../assets/img/ensemble/overclock.webp" width="786" height="1704" loading="lazy" decoding="async" alt="Overclock on the phone: the team’s room with the lights out, a wire running from one developer to the model, that developer’s own log lines, and three keys, Pause, Boost and Nudge."></li>
-          </ul>
-          <dl class="features pocket__notes">
-            <div><dt>The monitor</dt><dd>The team’s room by itself on one fixed screen, made for a phone left on a stand. One line says whether anyone needs you, and while a plan waits the two keys answer it.</dd></div>
-            <div><dt>Overclock</dt><dd>The controls of a person running the team: hold one agent before its next call, move it to a heavier model, or leave it a note it reads from then on. Every command is written to the run’s log and shows in the replay.</dd></div>
-          </dl>
-        </div>
-        <p class="note">The desktop screens are from the recorded runs. The two phone screens are from the app’s scripted demo, which needs no model.</p>
       </section>
 
-      <dl class="features" aria-label="How a run is held to its process">
-        <div><dt>Typed handoffs</dt><dd>Agents exchange documents, not chat. Each is checked against a schema and the rules of its stage, and a rejected one goes back to its author with the exact errors, a limited number of times.</dd></div>
-        <div><dt>Plans checked in code</dt><dd>A dependency cycle, an acceptance criterion no task covers, or two parallel tasks that own the same file rejects the plan before a person is asked about it.</dd></div>
-        <div><dt>Independent tests</dt><dd>QA writes tests from the acceptance criteria with the implementation kept out of its context. When they fail, the tech lead, who sees both sides, decides whether the code or the test is wrong. A small job gives this up, and its pull request says so.</dd></div>
-        <div><dt>Least privilege</dt><dd>Each role’s capabilities are checked in code. A developer writes only the files its task owns, QA only under the test folder, and nobody touches CI workflows or files that usually hold credentials. Only a developer can run a command, and only at a desk of its own: a copy of the project that is thrown away afterward.</dd></div>
-        <div><dt>Shut in</dt><dd>Where the machine has a sandbox, installing the project, the tests a model wrote and a developer’s own commands all run inside it: no network except to install, no view of the home folder or the saved key, and a cap on processes. Without one, a developer is offered no commands at all.</dd></div>
-        <div><dt>Bounded</dt><dd>Every loop has a limit and every run a ceiling on model calls and tokens, checked before each call. A day has a ceiling too, in dollars and in tokens.</dd></div>
-      </dl>
+    <div class="source" popover id="source-ensemble-jobs">
+      <p>Merged changes to click, cobra, commander.js and ron, taken from just before each was made. Every request says what a user would see, and hidden checks score the result.</p>
+      <p><b>What it doesn’t say</b> Each is one change to a few files. The model may have seen some of them in training.</p>
+      <p class="source__foot"><span>December 25 and 26, 2026</span> <a href="https://github.com/0vertrained/Ensemble/tree/main/benchmarks">The jobs and their checks</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-solved">
+      <p>Jobs solved each of the three ways: by the team, by one agent alone, and by one agent with a reviewer. A job is solved when every hidden check passes, 23 checks in all.</p>
+      <p><b>What it doesn’t say</b> Each job was done once each way.</p>
+      <p class="source__foot"><span>December 25 and 26, 2026</span> <a href="../../ensemble/results/">Every benchmark so far</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-cost-team">
+      <p>What the team of nine spent on the 11 jobs: 186 calls to Claude Haiku 5.5 and 3,198,583 tokens, at list price.</p>
+      <p class="source__foot"><span>December 25, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt">The report</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-cost-alone">
+      <p>What one agent alone spent on the same 11 jobs: 46 calls to the same model and 581,107 tokens, at list price.</p>
+      <p class="source__foot"><span>December 25, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt">The report</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-cost-architect">
+      <p>The architect’s share of what the team spent: 50 calls and $0.155, by Switchyard’s ledger, split by role.</p>
+      <p class="source__foot"><span>December 25, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/switchyard.json">The ledger</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-cost-now">
+      <p>What the 11 jobs cost with one agent first and a reviewer after it: 89 calls and 1,280,765 tokens. Ten were done by one agent. The eleventh went to the team over a mistake in the harness, since fixed.</p>
+      <p class="source__foot"><span>December 26, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261226-214638-benchmark8/summary.txt">The report</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-limit">
+      <p>A change longer than this, its tests not counted, goes to the team whatever the agent says.</p>
+      <p><b>What it doesn’t say</b> It is a guess. None of the 40 changes made to these jobs on December 25 came to 100 lines.</p>
+      <p class="source__foot"><a href="https://github.com/0vertrained/Ensemble#how-it-works">How the hand-over works</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-two-lines">
+      <p>The smallest changes the whole team worked on. The harness sent every job to the whole team then: it sized a job by how many criteria it had, which says more about who wrote them.</p>
+      <p class="source__foot"><span>December 25, 2026</span> <a href="https://github.com/0vertrained/Ensemble#known-limits">What it says now</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-read-first">
+      <p>The same request to the same model, gemma4:31b, less than two hours after the run that failed. The harness sent back two replies, five files were read, and the tests passed.</p>
+      <p class="source__foot"><span>November 10, 2026</span> <a href="../../ensemble/#run-recorded-3">Replay the run</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-false-success">
+      <p>Runs the team called a success that a hidden check then failed, in every benchmark so far.</p>
+      <p><b>What it doesn’t say</b> The hidden checks can miss a fault too.</p>
+      <p class="source__foot"><span>November 10 to December 26, 2026</span> <a href="../../ensemble/results/">Every benchmark so far</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-reviewer-caught">
+      <p>Five changes with a planted defect, each shown to the reviewer six times over two checks. It sent back every one and named the defect.</p>
+      <p><b>What it doesn’t say</b> Small changes, with gemma4:31b as the reviewer.</p>
+      <p class="source__foot"><span>November 10, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261110-202110-reviewer-check2/.ensemble/reviewer-check.json">The second check</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-reviewer-wrong">
+      <p>Correct changes the reviewer sent back: 0 of 9 in the first check and 3 of 9 in the second. All three were one change, whose request left a limit of zero open.</p>
+      <p><b>What it doesn’t say</b> The request has been tightened since, and not measured again.</p>
+      <p class="source__foot"><span>November 10, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261110-202110-reviewer-check2/.ensemble/reviewer-check.json">The second check</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-resumed">
+      <p>Ten scripted runs, each cut off after every one of its events and continued from its log. Each ended with the same files as the run that was never cut, and did nothing twice.</p>
+      <p><b>What it doesn’t say</b> The model’s replies are scripted.</p>
+      <p class="source__foot"><span>Counted again on December 26, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/main/packages/core/test/resume.test.ts">The tests</a></p>
+    </div>
+    <div class="source" popover id="source-ensemble-ready">
+      <p>The benchmark’s jobs: 27 real changes to ten public projects, and ten written for it.</p>
+      <p class="source__foot"><span>December 2026</span> <a href="https://github.com/0vertrained/Ensemble/tree/main/benchmarks">The jobs</a></p>
+    </div>
+    </main>
 
-      <section class="evidence" aria-labelledby="ensemble-title ensemble-checked">
-        <h2 class="section-title" id="ensemble-checked">How it’s checked</h2>
-        <table class="scorecard">
-          <thead>
-            <tr><th scope="col">What was measured</th><th scope="col">Result</th></tr>
-          </thead>
-          <tbody>
-            <tr><th scope="row">Real changes to four public projects the team solved with Claude Haiku 5.5, each scored by checks it never sees</th><td>11 of 11, on 23 of 23 checks, for $0.49</td></tr>
-            <tr><th scope="row">The same 11 changes given to one agent alone</th><td>11 of 11, on 23 of 23 checks, for $0.11</td></tr>
-            <tr><th scope="row">The same 11 the way it works now, with one agent first and a reviewer after it</th><td>11 of 11, on 23 of 23 checks, for $0.23</td></tr>
-            <tr><th scope="row">The benchmark’s seven original tasks, with Haiku, <span translate="no">glm-5.3</span> and <span translate="no">gemma4:31b</span></th><td>7, 7 and 4 of 7</td></tr>
-            <tr><th scope="row">Runs the team called a success that then failed a hidden check, in every benchmark so far</th><td>0 of 51</td></tr>
-            <tr><th scope="row">Planted defects the reviewer caught and named, in two measurements</th><td>30 of 30</td></tr>
-            <tr><th scope="row">Correct changes the reviewer wrongly sent back, in the same two</th><td>0 of 9, then 3 of 9</td></tr>
-            <tr><th scope="row">Scripted runs cut off after each of their events, then continued from the log, that ended as the uncut run did</th><td>702 of 702</td></tr>
-            <tr><th scope="row">Attempts to read, write or reach out from inside the macOS sandbox that went the way they should</th><td>35 of 35</td></tr>
-            <tr><th scope="row">Requests that found the right wiki page, searching by words and by meaning, against words alone</th><td>7 of 8, against 5 of 8</td></tr>
-            <tr><th scope="row">Accessibility of the replay, axe-core against WCAG 2.2 AA, both color schemes, phone and desktop</th><td>0 violations on 40 screens</td></tr>
-            <tr><th scope="row">Automated tests</th><td>1,319</td></tr>
-          </tbody>
-        </table>
-        <p class="note">The 11 real changes are small and fully described, each side did each one once, on December 25, 2026, and the model may have met some of them in its training. So they don’t say how a team and one agent compare on larger or vaguer work, or what the team’s review is worth to whoever takes the change over. They do say that a change this size doesn’t need a whole team. The team did all 11 again later that day, with a shorter path for small jobs, and solved them again. On December 26 one agent had each of them first. It did ten, and lost the eleventh to the team over a mistake in the harness, not in its work; that has been fixed since.</p>
-        <p class="note">An earlier try, with <span translate="no">glm-5.3</span>, ran into the model account’s usage limit within three tasks, so its 1 of 11 says nothing either way. The benchmark has 37 tasks, 27 of them real changes to ten public projects, and it can also set the team against Aider, which it has not yet done with a real model. <a href="../../ensemble/results/">Every run so far</a> has a page of its own. The three changes the reviewer wrongly sent back were one case, three times: its criterion left a limit of zero open, and it has been tightened since and not measured again. Beside the pipeline there is an aide to talk an idea through, a wiki it keeps and the team is handed pages from, and skills it writes down for itself; those, and opening the draft pull request, have been tried with scripted replies and stand-ins, not yet with a live model or GitHub itself.</p>
-      </section>
-
-      <section class="lesson" aria-labelledby="ensemble-lesson">
-        <h2 class="section-title" id="ensemble-lesson">The tools nobody used</h2>
-        <div class="prose">
-          <p>The first time I pointed the team at a project that already had code, I had just given the agents tools to look at it: list the files, read one, search. The model used none of them. The architect described two functions the code didn’t have, the developers built on that, the tests failed three times, and the run asked for help. Its log holds 23 model calls and not one look at the code.</p>
-          <p>Asking more firmly in the prompt would have been a hope. So the harness checks instead: a design that names existing files its author hasn’t read is sent back with those files attached, and QA is shown the existing tests before its own are accepted. Less than two hours later the same request went to the same model. The harness sent back two replies, five files were read, and all 16 tests passed. Both runs are in the replay: <a href="../../ensemble/#run-recorded-4">the one that asked for help</a> and <a href="../../ensemble/#run-recorded-3">the one after the change</a>.</p>
-        </div>
-      </section>
-    </article>
-
-    <nav class="onward" aria-label="More work">
-      <a class="onward__next" href="../caduceus/">
-        <span class="onward__label">Next</span>
-        <span class="onward__name" translate="no">Caduceus</span>
-        <span class="onward__what">An AI agent for insurance approvals that keeps patient data inside the clinic</span>
-      </a>
-      <a class="onward__all" href="../../#work">All five pieces of work</a>
-    </nav>
-  </main>
-
-  <footer class="colophon">
-    <p>© 2026 Rami Martinez. Set in Archivo and Source Serif&nbsp;4. Nothing about your visit is tracked.</p>
-  </footer>
+    <footer class="colophon page" style="--flat: #adb3bb">
+      <div class="colophon__in">
+        <p>Press a number with a dotted line under it to see how it was measured. <span class="live">The light is Santa Fe’s at the hour over the page, on December 26, 2026, worked out in your browser.</span><span class="stills">The pictures are stills of December 26, 2026 in Santa Fe. In a browser that can draw it, the light is live.</span> <a href="../../#about">Who I am, and how to reach me</a>.</p>
+        <p>© 2026 Rami Martinez. Nothing about your visit is tracked.</p>
+        <button type="button" data-track-toggle hidden>Show what a computer picks out of the view</button>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>

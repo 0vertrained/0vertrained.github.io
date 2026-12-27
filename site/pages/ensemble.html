@@ -1,0 +1,167 @@
+---
+{
+  "scene": "ensemble",
+  "stop": "ensemble",
+  "next": "caduceus",
+  "sky": "#141b33",
+  "title": "Ensemble: a team of AI agents, and why one was enough, by Rami Martinez",
+  "description": "Ensemble is a team of AI agents that writes software and can’t grade its own work. The team solved 11 of 11 real changes, and so did one agent for a quarter of the cost, so now every job goes to one agent first.",
+  "share": "share/ensemble.jpg",
+  "shareTitle": "I built a team of agents. One agent was enough.",
+  "shareLine": "Ensemble, by Rami Martinez: a team of AI agents that writes software and can’t grade its own work, against one agent on the same 11 real changes.",
+  "shareAlt": "Ensemble, a team of AI agents that writes software and isn’t allowed to grade its own work, by Rami Martinez",
+  "styles": ["ways.css"]
+}
+---
+          <header class="lead">
+            <h1 id="title"><span class="said">Ensemble. </span>I built a team of agents. One agent was enough.</h1>
+            <div class="lead__words">
+              <p class="lede"><span translate="no">Ensemble</span> is a team of AI agents that writes software and can’t grade its own work. I gave the team and one agent the same [[11 real changes|ensemble.jobs]] from open-source projects, scored by tests neither one saw. Both solved [[all 11|ensemble.solved]]. The team cost [[$0.49|ensemble.cost.team]] and the one agent [[$0.11|ensemble.cost.alone]]. <strong>So I changed the product: every job goes to one agent first.</strong></p>
+              <div class="acts">
+                <a class="button button--main" href="#ensemble-recording">See the app</a>
+                <a class="button" href="https://github.com/0vertrained/Ensemble">Read the code</a>
+              </div>
+            </div>
+            <figure class="lead__show hung hung--lit" data-lamp="0.07">
+              <div class="hung__frame">
+                <table class="said">
+                  <caption>The same 11 jobs, done three ways</caption>
+                  <thead><tr><th scope="col">Who</th><th scope="col">Solved</th><th scope="col">Calls to a model</th><th scope="col">Cost</th><th scope="col">Time</th></tr></thead>
+                  <tbody>
+                    <tr><th scope="row">The team of nine</th><td>11 of 11</td><td>186</td><td>$0.49</td><td>35 minutes</td></tr>
+                    <tr><th scope="row">One agent alone</th><td>11 of 11</td><td>46</td><td>$0.11</td><td>10 minutes</td></tr>
+                    <tr><th scope="row">One agent, then a reviewer</th><td>11 of 11</td><td>89</td><td>$0.23</td><td>21 minutes</td></tr>
+                  </tbody>
+                </table>
+                <div class="ways" data-ways="../../assets/data/ensemble-ways.json" role="group" aria-label="The three runs, played back">
+                  <div class="ways__board" data-board data-plain>
+                    <canvas class="ways__roll" data-roll data-lamp-of aria-hidden="true"></canvas>
+                    <div class="way" data-way="team" data-name="The team" aria-hidden="true">
+                      <div class="way__head"><p class="way__name">The team</p><p class="way__doing" data-doing>Nine agents</p><p class="way__cells" data-cells><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></p><p class="way__calls"><span data-calls data-plain>186</span> calls</p><p class="way__cost" data-cost data-plain>$0.49</p></div>
+                      <ul class="way__lanes">
+                        <li data-lane><i class="robot" style="--robot:0"></i>Owner</li>
+                        <li data-lane><i class="robot" style="--robot:1"></i>Architect</li>
+                        <li data-lane><i class="robot" style="--robot:6"></i>Lead</li>
+                        <li data-lane><i class="robot" style="--robot:3"></i>Dev A</li>
+                        <li data-lane><i class="robot" style="--robot:4"></i>Dev B</li>
+                        <li data-lane><i class="robot" style="--robot:7"></i>Reviewer</li>
+                        <li data-lane><i class="robot" style="--robot:5"></i>Tester</li>
+                        <li data-lane><i class="robot" style="--robot:8"></i>Security</li>
+                        <li data-lane><i class="robot" style="--robot:9"></i>Release</li>
+                      </ul>
+                    </div>
+                    <div class="way" data-way="alone" data-name="One agent" aria-hidden="true">
+                      <div class="way__head"><p class="way__name">One agent</p><p class="way__doing" data-doing>By itself</p><p class="way__cells" data-cells><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></p><p class="way__calls"><span data-calls data-plain>46</span> calls</p><p class="way__cost" data-cost data-plain>$0.11</p></div>
+                      <ul class="way__lanes">
+                        <li data-lane><i class="robot" style="--robot:3"></i>Agent</li>
+                      </ul>
+                    </div>
+                    <div class="way" data-way="now" data-name="One agent and a reviewer" aria-hidden="true">
+                      <div class="way__head"><p class="way__name">Now</p><p class="way__doing" data-doing>One agent, then a reviewer</p><p class="way__cells" data-cells><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></p><p class="way__calls"><span data-calls data-plain>89</span> calls</p><p class="way__cost" data-cost data-plain>$0.23</p></div>
+                      <ul class="way__lanes">
+                        <li data-lane><i class="robot" style="--robot:3"></i>Agent</li>
+                        <li data-lane><i class="robot" style="--robot:7"></i>Reviewer</li>
+                        <li data-lane><i class="robot" style="--robot:0"></i>Team</li>
+                      </ul>
+                    </div>
+                  </div>
+                  <div class="ways__deck">
+                    <button type="button" data-run>Play</button>
+                    <input type="range" min="0" max="2105" step="1" value="0" data-minute aria-label="Minute of the runs">
+                    <output data-said>0:00</output>
+                  </div>
+                </div>
+              </div>
+              <figcaption class="hung__foot">Every mark is one call to the model, from the runs’ own logs. A minute passes in a second</figcaption>
+            </figure>
+          </header>
+
+          <section class="part">
+            <div class="part__said">
+              <h2>Ask an agent whether its code works, and it says yes.</h2>
+              <p>I wanted a team I could hand a change to and trust what came back. So I wrote the orchestrator myself, with no agent framework. It decides what an agent may do, who checks whose work, and what a run may spend. There are ten roles, from product owner to release engineer, each a model with one job. Then came the question a demo never asks: is the team any better than one good agent?</p>
+            </div>
+            <dl class="made">
+              <div><dt>Made by</dt><dd>Me, alone</dd></div>
+              <div><dt>Made with</dt><dd>TypeScript, Node, React and Vite, and no agent framework</dd></div>
+              <div><dt>Models</dt><dd>Claude Haiku 5.5, through <a href="../switchyard/">my own gateway</a></dd></div>
+              <div><dt>Where it is</dt><dd>In use and in progress, with its <a href="https://github.com/0vertrained/Ensemble">code on GitHub</a></dd></div>
+            </dl>
+          </section>
+
+          <section class="part" id="ensemble-recording">
+            <figure class="part__show hung hung--lit" data-lamp="0.075">
+              <div class="hung__frame">
+                <video controls muted loop playsinline preload="none" width="1280" height="800" data-play data-poster="../../assets/img/ensemble/run.webp" aria-label="The Ensemble app playing back one run, from the request to the release note">
+                  <source src="../../assets/video/ensemble-run.mp4" type="video/mp4">
+                </video>
+                <noscript><a href="../../assets/video/ensemble-run.mp4"><img src="../../assets/img/ensemble/run.webp" width="1280" height="800" loading="lazy" alt="Play the recording: the Ensemble app playing back one run, from the request to the release note"></a></noscript>
+              </div>
+              <figcaption class="hung__foot"><span>A run is a log, and every screen is worked out from it, so a finished run plays back and one that was cut off carries on. <span data-taken hidden>This is the app itself: <a href="../../ensemble/">open it in a page of its own</a>.</span></span> <span class="hung__acts"><button type="button" data-play-toggle hidden>Pause</button> <button class="button button--main" type="button" data-take="../../ensemble/#run-recorded-1" data-title="Ensemble, with five recorded runs to play back" hidden>Take the controls</button></span></figcaption>
+            </figure>
+          </section>
+
+          <section class="part">
+            <h2>Three decisions</h2>
+            <ul class="choices">
+              <li>
+                <h3>One agent first. The team is for what’s too much for one.</h3>
+                <p><b>Why</b> The architect’s calls alone cost [[$0.16|ensemble.cost.architect]]. The one agent did every job for [[$0.11|ensemble.cost.alone]]. With a reviewer behind it, it does them for [[$0.23|ensemble.cost.now]].</p>
+                <p><b>What it cost</b> On a small job the agent writes its own tests, with no independent tester. And the line where a job is too big, [[200 changed lines|ensemble.limit]], is a guess.</p>
+              </li>
+              <li>
+                <h3>The process is code. The agents only fill it in.</h3>
+                <p><b>Why</b> They hand each other typed documents, not chat. Each is checked before anything builds on it, and a bad one goes back with the exact errors. Every loop has a limit, and running out of one goes to a person.</p>
+                <p><b>What it cost</b> It’s rigid. The whole team went to work on changes as small as [[two lines|ensemble.two-lines]].</p>
+              </li>
+              <li>
+                <h3>Tests are run, never reported.</h3>
+                <p><b>Why</b> The harness runs the project’s own tests in a sandbox with no network and reads the exit code itself, before a reviewer sees the change. No agent’s word counts.</p>
+                <p><b>What it cost</b> Every change needs another copy of the project and another run of its tests. On a machine with no sandbox, the agents may run no commands of their own.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="part">
+            <div class="part__told">
+              <h2>What went wrong: nobody used the tools.</h2>
+              <p>The first time I pointed the team at a project that already had code, I had just given the agents tools to look around in it. The model used none of them. The architect described two functions the project didn’t have, the developers built on that, the tests failed three times, and the run asked for help.</p>
+              <p>Asking more firmly in the prompt would have been a hope. So the harness checks instead: a design that names a file its author hasn’t read goes back with that file attached. Less than two hours later the same model had the same request. It read five files, and [[all 16 tests|ensemble.read-first]] passed.</p>
+              <div class="acts">
+                <a class="button" href="../../ensemble/#run-recorded-4">Replay the failure</a>
+                <a class="button" href="../../ensemble/#run-recorded-3">Replay it after the change</a>
+              </div>
+            </div>
+            <figure class="hung hung--lit" data-lamp="0.05">
+              <div class="hung__frame"><img src="../../assets/img/ensemble/asked-for-help.webp" width="1280" height="800" loading="lazy" decoding="async" alt="The app on the run that failed. Its headline says the run needs help, and gives the reason: the tests still failed after the last round of fixes."></div>
+              <figcaption class="hung__foot">A run that can’t finish says so first, and why</figcaption>
+            </figure>
+          </section>
+
+          <section class="part" id="ensemble-checked">
+            <h2>What I measured. Every dot is one case.</h2>
+            <ul class="counts">
+              <li><strong>[[11 of 11|ensemble.solved]]</strong><p>real changes solved, whichever way they were done. Eleven is not many, so this says what each way costs and not which is better.</p>{{dots 11}}</li>
+              <li><strong>[[0 of 51|ensemble.false-success]]</strong><p>runs that the team called a success and a hidden check then failed.</p>{{dots 51 across 26}}</li>
+              <li><strong>[[30 of 30|ensemble.reviewer.caught]]</strong><p>planted defects that the reviewer caught and named.</p>{{dots 30}}</li>
+              <li><strong>[[3 of 18|ensemble.reviewer.wrong]]</strong><p>correct changes that it sent back all the same.</p>{{dots 18 3}}</li>
+              <li><strong>[[702 of 702|ensemble.resumed]]</strong><p>runs that were cut off after one of their events, carried on from the log, and ended as if they never had been.</p>{{dots 702 across 39}}</li>
+            </ul>
+            <details class="all">
+              <summary>Every measurement, with its source</summary>
+              {{facts ensemble.solved ensemble.cost.team ensemble.cost.alone ensemble.cost.now ensemble.false-success ensemble.reviewer.caught ensemble.reviewer.wrong ensemble.resumed ensemble.sandbox}}
+            </details>
+          </section>
+
+          <section class="part">
+            <div class="halves">
+              <div>
+                <h2>What this doesn’t prove</h2>
+                <p>That a team is never worth it. These changes are small and described in full, each was done once each way, and the model may have seen some of them in training. Nothing here says how the two compare on bigger or vaguer work, or against an agent people already use.</p>
+              </div>
+              <div>
+                <h2>What comes next</h2>
+                <p>Harder jobs, each done several times over, and two agents other people built, Aider and Hermes Agent, on the same ones. The benchmark has [[37 jobs|ensemble.ready]] ready for it.</p>
+              </div>
+            </div>
+          </section>
