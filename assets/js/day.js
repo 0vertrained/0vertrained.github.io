@@ -22,6 +22,7 @@ const PEAK = 5.25; // how high the range stands, in degrees
 const REACH = 39.9; // degrees across the photographs of the land
 const HOUR = 3600000;
 const EVEN = 0.179; // the luminance that black and white text stand out from equally
+const EVEN_SKY = 0.11; // and the same over the sky, where a light halo does more for black than a dark one for white
 const root = document.documentElement;
 const study = root.classList.contains("study"); // a case study, and not the front page
 const query = new URLSearchParams(location.search);
@@ -698,8 +699,8 @@ async function start() {
   };
 
   /** Near-black or near-white text, and all the way to black or white where what is behind it is in between. */
-  function inkFor(light) {
-    const dark = light < EVEN;
+  function inkFor(light, even = EVEN) {
+    const dark = light < even;
     const contrast = dark ? (0.86 + 0.05) / (light + 0.05) : (light + 0.05) / (0.0101 + 0.05);
     const pure = clamp((6.5 - contrast) / 1.5, 0, 1);
     const ink = (dark ? [238, 241, 236] : [20, 26, 33]).map((v) => Math.round(lerp(v, dark ? 255 : 0, pure)));
@@ -709,7 +710,7 @@ async function start() {
   function dress({ lit, date, place }, { wall, wallLight, skyLight }, moving) {
     const dark = wallLight < EVEN;
     root.classList.toggle("dark", dark);
-    root.classList.toggle("sky-dark", skyLight < EVEN);
+    root.classList.toggle("sky-dark", skyLight < EVEN_SKY);
     if (wearers[0] !== scenes[place.i].section) dressOnly([scenes[place.i].section, place.i < last ? scenes[place.i + 1].section : foot]);
     const plaster = `rgb(${wall.map((v) => Math.round(v * 255)).join(" ")})`;
     const onWall = inkFor(wallLight);
@@ -720,7 +721,10 @@ async function start() {
       wear("--ink", onWall.ink, elements);
       wear("--soft-share", strength, elements);
     }
-    wear("--sky-ink", inkFor(skyLight).ink, [bar]);
+    // Around sunrise and sunset the sky is neither light nor dark, and the links over it get more of a halo.
+    const onSky = inkFor(skyLight, EVEN_SKY);
+    wear("--sky-ink", onSky.ink, [bar]);
+    wear("--halo", lerp(0.5, 0.95, clamp((8 - onSky.contrast) / 2.5, 0, 1)).toFixed(2), [bar]);
 
     // Shadows fall away from the sun or the moon while it is in front of the wall, and straight down, softly, from
     // the sky when it isn't.

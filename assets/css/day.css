@@ -369,7 +369,7 @@ a:hover {
   padding-top: env(safe-area-inset-top);
   color: var(--sky-ink);
   pointer-events: none;
-  text-shadow: 0 0 0.25rem rgb(var(--sky-halo) / 0.5), 0 0 1rem rgb(var(--sky-halo) / 0.5);
+  text-shadow: 0 0 0.25rem rgb(var(--sky-halo) / var(--halo, 0.5)), 0 0 1rem rgb(var(--sky-halo) / var(--halo, 0.5));
 }
 
 .top__in {
