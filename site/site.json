@@ -1,0 +1,26 @@
+{
+  "url": "https://0vertrained.github.io/",
+  "stops": [
+    { "id": "ensemble", "name": "Ensemble", "what": "AI agent team", "at": "2026-12-26T02:10:00-07:00", "time": "2:10 am", "menu": "A team of AI agents that writes software" },
+    { "id": "caduceus", "name": "Caduceus", "what": "Insurance approvals", "at": "2026-12-26T10:40:00-07:00", "time": "10:40 am", "menu": "An agent for insurance approvals" },
+    { "id": "switchyard", "name": "Switchyard", "what": "LLM gateway", "at": "2026-12-26T12:00:00-07:00", "time": "12:00 pm", "menu": "An LLM gateway that tests which model to use" },
+    { "id": "experience", "name": "Experience", "what": "Bank and hospital", "at": "2026-12-26T16:18:00-07:00", "time": "4:18 pm", "menu": "A bank for four years, a hospital system for nearly five" },
+    { "id": "more", "name": "More", "what": "Training app, robots", "at": "2026-12-26T20:49:00-07:00", "time": "8:49 pm", "menu": "A training app, and robots that keep to their mission" },
+    { "id": "about", "name": "About", "what": "And how to reach me", "at": "2026-12-27T07:32:00-07:00", "time": "7:32 am", "menu": "Who I am, and how to reach me" }
+  ],
+  "scenes": {
+    "ensemble": { "word": "ENSEMBLE", "at": "2026-12-26T02:10:00-07:00", "pan": -0.4, "flat": "#2e3751", "night": true, "still": "ensemble" },
+    "caduceus": { "word": "CADUCEUS", "at": "2026-12-26T10:40:00-07:00", "pan": 0, "flat": "#adb3bb", "still": "caduceus" },
+    "switchyard": { "word": "SWITCHYARD", "at": "2026-12-26T12:00:00-07:00", "pan": 0.2, "flat": "#d4d5d6", "still": "switchyard" },
+    "experience": { "word": "EXPERIENCE", "at": "2026-12-26T16:18:00-07:00", "pan": -0.2, "flat": "#e9e2d9", "still": "experience" }
+  },
+  "next": {
+    "caduceus": {
+      "name": "Caduceus",
+      "finding": "{{plain 100%}} on clean cases. So I wrote messy ones.",
+      "line": "An agent that reads a referral, checks the chart against the insurer’s rules and drafts the approval request, with patient data kept inside.",
+      "link": "work/caduceus/",
+      "act": "Read the case study"
+    }
+  }
+}

@@ -1,0 +1,653 @@
+/* A case study: its scene on the front page, opened up. It begins where that scene rests, with the word standing on
+   the wall. Reading brings the wall up to the links, and from there on the page is the wall; the way out lowers it
+   again under the next project's word. day.css has the light, the bar and everything the front page shares. */
+
+.study {
+  --parapet: clamp(9.5rem, 32svh, 24rem);
+  --dock: var(--bar);
+  --foot: 11.5rem; /* how tall the foot of the page is */
+}
+
+@media (max-width: 47.99rem) {
+  .study {
+    --parapet: clamp(8.25rem, 23.5svh, 13rem);
+    --foot: 14.5rem;
+  }
+}
+
+.scene--study {
+  padding-top: calc(var(--parapet) + var(--below));
+}
+
+.scene--study .still {
+  height: calc(var(--parapet) + 3rem);
+}
+
+/* The next project's words stand where its own page has them, under a wall that has gone down again. */
+.scene--next .scene__gap {
+  height: calc(var(--gap) + var(--parapet) - var(--dock) + 32svh);
+}
+
+/* It and the foot of the page fill the last window between them, so the page ends where the next one begins. */
+.scene--next .wall {
+  min-height: calc(100svh - var(--parapet) - var(--below) - var(--foot));
+}
+
+.study .colophon {
+  min-height: var(--foot);
+  margin-top: 0;
+}
+
+/* ---------- The first screen ---------- */
+
+.lead {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 3.5rem;
+  align-items: start;
+}
+
+.lead__show {
+  grid-area: 1 / 2 / 3 / 3;
+  min-width: 0;
+}
+
+/* ---------- The parts, on twelve columns ---------- */
+
+.part {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 0 1.75rem;
+  align-items: start;
+  margin-top: clamp(6rem, 17svh, 10rem);
+}
+
+.part > * {
+  grid-column: 1 / -1;
+}
+
+.part h2 {
+  font-size: 2.375rem;
+  line-height: 1.08;
+}
+
+.part p {
+  max-width: 62ch;
+}
+
+.part > h2 {
+  grid-column: span 9;
+  margin-bottom: 1.75rem;
+}
+
+/* The problem, as large as the first words on a museum's wall. */
+.part__said {
+  grid-column: 1 / span 8;
+}
+
+.part__said p {
+  max-width: 33em;
+  margin-top: 1.25rem;
+  font-size: 1.5rem;
+  line-height: 1.42;
+  font-weight: 440;
+}
+
+.made {
+  grid-column: 10 / -1;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+
+.made div {
+  padding: 0.6875rem 0 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.made dt {
+  font-weight: 650;
+}
+
+.made dd {
+  color: var(--soft);
+}
+
+/* Something large hung on the wall, with what to say about it underneath. */
+.part__show {
+  justify-self: center;
+  width: min(100%, (100svh - 14rem) * 1.6);
+}
+
+.part__show .hung__frame > :is(video, iframe, img) {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+}
+
+.hung__acts {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: 1rem;
+}
+
+.hung__foot .button {
+  min-height: 3rem;
+  margin: 0;
+  padding: 0 1.25rem;
+  background: var(--ink);
+  color: color-mix(in srgb, var(--wall) 40%, var(--paper));
+  font-size: 1rem;
+  text-decoration: none;
+}
+
+.hung__foot .button[hidden] {
+  display: none;
+}
+
+.hung__foot:has(.button) {
+  align-items: flex-start;
+  margin-top: 1rem;
+}
+
+.taken {
+  height: auto;
+  border: 0;
+  border-radius: 3px;
+  background: #020402;
+}
+
+/* ---------- Decisions ---------- */
+
+.choices {
+  display: grid;
+  border-bottom: 1px solid var(--line);
+}
+
+.choices li {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 3fr);
+  gap: 0 3.5rem;
+  padding: 2rem 0 2.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.choices h3 {
+  max-width: 15em;
+}
+
+.choices p {
+  color: var(--soft);
+  font-size: 1.0625rem;
+  line-height: 1.5;
+}
+
+.choices p b {
+  display: block;
+  margin-bottom: 0.25rem;
+  color: var(--ink);
+  font-weight: 650;
+}
+
+/* ---------- What went wrong ---------- */
+
+.part__told {
+  grid-column: 1 / span 6;
+}
+
+.part__told p {
+  margin-top: 1.125rem;
+  color: var(--soft);
+}
+
+.part__told + .hung {
+  grid-column: 8 / -1;
+}
+
+/* ---------- Measurements: every dot is one case ---------- */
+
+.counts {
+  display: grid;
+  border-bottom: 1px solid var(--line);
+}
+
+.counts li {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 4fr);
+  gap: 0 3.5rem;
+  align-items: center;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.counts strong {
+  font: 700 2.5rem/1 var(--sans);
+  font-stretch: 96%;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.012em;
+  white-space: nowrap;
+}
+
+.dots {
+  max-width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.dots path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-dasharray: 0.01 9.99;
+}
+
+.dots .dots__off {
+  stroke-width: 6.6;
+}
+
+.dots .dots__hole {
+  stroke: var(--wall);
+  stroke-width: 4;
+}
+
+.all {
+  margin-top: 1.25rem;
+}
+
+.all summary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  font-weight: 620;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.all summary:hover {
+  text-decoration-thickness: 2px;
+}
+
+.all table {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.all :is(th, td) {
+  padding: 0.75rem 1.5rem 0.75rem 0;
+  border-top: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.all td {
+  color: var(--soft);
+}
+
+.all td:first-child {
+  color: var(--ink);
+  font-weight: 650;
+  white-space: nowrap;
+}
+
+.all td:last-child {
+  min-width: 13rem;
+}
+
+/* ---------- What it doesn't prove, and what comes next ---------- */
+
+.halves {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2.5rem 5rem;
+}
+
+.halves p {
+  max-width: 34em;
+  margin-top: 0.875rem;
+  color: var(--soft);
+}
+
+/* ---------- The next project ---------- */
+
+.next {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0 3.5rem;
+  align-items: start;
+}
+
+.next h2 a {
+  text-decoration: none;
+}
+
+.next h2 a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 3px;
+}
+
+.next .lede {
+  margin-top: 0.25rem;
+}
+
+/* ---------- A number, and its source ---------- */
+
+.fact {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-stretch: inherit;
+  letter-spacing: inherit;
+  text-align: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: color-mix(in srgb, currentColor 62%, transparent);
+  text-decoration-thickness: 0.09em;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.fact:hover,
+.fact[aria-expanded="true"] {
+  text-decoration-style: solid;
+  text-decoration-color: currentColor;
+}
+
+.counts strong .fact {
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+
+.source {
+  width: min(25rem, 100vw - 2rem);
+  margin: 0;
+  padding: 1.125rem 1.25rem 1rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--plate);
+  color: var(--plate-ink);
+  font: 450 1rem/1.48 var(--sans);
+  box-shadow: 0 0.125rem 0.375rem rgb(14 18 28 / 0.32), 0 1rem 2.5rem rgb(14 18 28 / 0.34);
+}
+
+.source p + p {
+  margin-top: 0.625rem;
+}
+
+.source p + p:not(.source__foot) {
+  color: var(--plate-soft);
+}
+
+.source b {
+  color: var(--plate-ink);
+  font-weight: 650;
+}
+
+.source__foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.25rem;
+  font-size: 0.9375rem;
+}
+
+.source__foot span {
+  color: var(--plate-soft);
+}
+
+.source__foot a {
+  font-weight: 620;
+}
+
+.source :focus-visible {
+  outline-color: var(--plate-ink);
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 69rem) {
+  .lead {
+    gap: 0 2.5rem;
+  }
+
+  .part h2 {
+    font-size: 2rem;
+  }
+
+  .part__said {
+    grid-column: 1 / span 8;
+  }
+
+  .part__said p {
+    font-size: 1.3125rem;
+  }
+
+  .made {
+    grid-column: 9 / -1;
+  }
+
+  .part__told + .hung {
+    grid-column: 7 / -1;
+  }
+
+  .choices li,
+  .counts li {
+    gap: 0 2.25rem;
+  }
+
+  .halves {
+    gap: 2.5rem 3rem;
+  }
+}
+
+@media (max-width: 55.99rem) {
+  .lead,
+  .next {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  /* The finding, then the thing to try, then the words about it. */
+  .lead__show {
+    grid-area: auto;
+  }
+
+  .lead__words {
+    order: 1;
+  }
+
+  .lead__words .lede {
+    margin-top: 0;
+  }
+
+  .part {
+    display: block;
+  }
+
+  .made {
+    margin-top: 2.25rem;
+  }
+
+  .part__told + .hung,
+  .part > .hung {
+    margin-top: 2rem;
+  }
+
+  .part__show {
+    width: auto;
+  }
+
+  .choices li {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1rem 2.25rem;
+  }
+
+  .choices h3 {
+    grid-column: 1 / -1;
+  }
+
+  .counts li {
+    grid-template-columns: minmax(0, 11.5rem) minmax(0, 1fr);
+    gap: 0.75rem 1.5rem;
+  }
+
+  .counts .dots {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 47.99rem) {
+  .part {
+    margin-top: 5.5rem;
+  }
+
+  .study .colophon button {
+    display: none;
+  }
+
+  .part h2 {
+    font-size: 1.8125rem;
+  }
+
+  .part > h2 {
+    margin-bottom: 1.25rem;
+  }
+
+  .part__said p {
+    font-size: 1.25rem;
+  }
+
+  .hung__foot:has(.button) {
+    display: block;
+  }
+
+  .hung__acts {
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+    margin-top: 0.875rem;
+  }
+
+  .hung__acts [data-play-toggle] {
+    margin-right: 0;
+  }
+
+  .part__show .hung__frame > iframe {
+    aspect-ratio: auto;
+    height: min(38rem, 100svh - 9rem);
+  }
+
+  .choices li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.875rem;
+    padding: 1.5rem 0 1.625rem;
+  }
+
+  .choices p {
+    font-size: 1.03125rem;
+  }
+
+  .counts li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.625rem;
+    padding: 1.25rem 0 1.375rem;
+  }
+
+  .counts strong {
+    font-size: 2.125rem;
+  }
+
+  .halves {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .all table,
+  .all :is(thead, tbody, tr, td) {
+    display: block;
+  }
+
+  .all thead {
+    display: none;
+  }
+
+  .all tr {
+    padding: 0.875rem 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .all td {
+    padding: 0 0 0.25rem;
+    border: 0;
+  }
+
+  .all td:first-child {
+    font-size: 1.125rem;
+  }
+
+  /* On a phone a source comes up from the foot of the window. */
+  .source {
+    position: fixed;
+    inset: auto 0 0;
+    width: 100%;
+    max-width: none;
+    padding: 1.375rem max(var(--gutter), env(safe-area-inset-left)) max(1.25rem, env(safe-area-inset-bottom));
+    border-radius: 0.75rem 0.75rem 0 0;
+  }
+
+  .source::backdrop {
+    background: rgb(10 14 26 / 0.4);
+  }
+}
+
+/* ---------- Without the light ---------- */
+
+:root:is(.flat, :not(.js)).study .scene--next .scene__gap {
+  height: calc(var(--parapet) + var(--below));
+}
+
+:root:is(.flat, :not(.js)).study .scene--next .still {
+  height: calc(var(--parapet) + 3rem);
+}
+
+/* The links stand over a picture that may be of the night, and the foot of the page belongs to the next project. */
+:root:is(.flat, :not(.js)).study--night {
+  --sky-ink: #eef1ec;
+  --sky-halo: 10 14 26;
+}
+
+:root:is(.flat, :not(.js)).study .scene {
+  --ink: #141a21;
+  --paper: #ffffff;
+}
+
+:root:is(.flat, :not(.js)).study :is(.scene--night, .colophon--night) {
+  --ink: #eef1ec;
+  --paper: #0a0e1a;
+}
+
+:root:is(.flat, :not(.js)).study .colophon {
+  background: var(--flat);
+  color: var(--ink);
+}
+
+:root:is(.flat, :not(.js)).study .colophon:not(.colophon--night) {
+  --ink: #141a21;
+}
+
+html:not(.js) .fact {
+  text-decoration: none;
+}
+
+@media print {
+  .source,
+  .scene--next {
+    display: none;
+  }
+}

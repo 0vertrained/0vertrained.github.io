@@ -1,0 +1,98 @@
+{
+  "ensemble.jobs": {
+    "value": ["11 real changes", "11 jobs"],
+    "is": "Merged changes to click, cobra, commander.js and ron, taken from just before each was made. Every request says what a user would see, and hidden checks score the result.",
+    "when": "December 25 and 26, 2026",
+    "limit": "Each is one change to a few files. The model may have seen some of them in training.",
+    "link": ["The jobs and their checks", "https://github.com/0vertrained/Ensemble/tree/main/benchmarks"]
+  },
+  "ensemble.solved": {
+    "value": ["11 of 11", "all 11"],
+    "is": "Jobs solved each of the three ways: by the team, by one agent alone, and by one agent with a reviewer. A job is solved when every hidden check passes, 23 checks in all.",
+    "when": "December 25 and 26, 2026",
+    "limit": "Each job was done once each way.",
+    "link": ["Every benchmark so far", "https://0vertrained.github.io/ensemble/results/"]
+  },
+  "ensemble.cost.team": {
+    "value": "$0.49",
+    "is": "What the team of nine spent on the 11 jobs: 186 calls to Claude Haiku 5.5 and 3,198,583 tokens, at list price.",
+    "when": "December 25, 2026",
+    "link": ["The report", "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt"]
+  },
+  "ensemble.cost.alone": {
+    "value": "$0.11",
+    "is": "What one agent alone spent on the same 11 jobs: 46 calls to the same model and 581,107 tokens, at list price.",
+    "when": "December 25, 2026",
+    "link": ["The report", "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt"]
+  },
+  "ensemble.cost.now": {
+    "value": "$0.23",
+    "is": "What the 11 jobs cost with one agent first and a reviewer after it: 89 calls and 1,280,765 tokens. Ten were done by one agent. The eleventh went to the team over a mistake in the harness, since fixed.",
+    "when": "December 26, 2026",
+    "link": ["The report", "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261226-214638-benchmark8/summary.txt"]
+  },
+  "ensemble.cost.architect": {
+    "value": "$0.16",
+    "is": "The architect’s share of what the team spent: 50 calls and $0.155, by Switchyard’s ledger, split by role.",
+    "when": "December 25, 2026",
+    "link": ["The ledger", "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/switchyard.json"]
+  },
+  "ensemble.limit": {
+    "value": "200 changed lines",
+    "is": "A change longer than this, its tests not counted, goes to the team whatever the agent says.",
+    "limit": "It is a guess. None of the 40 changes made to these jobs on December 25 came to 100 lines.",
+    "link": ["How the hand-over works", "https://github.com/0vertrained/Ensemble#how-it-works"]
+  },
+  "ensemble.two-lines": {
+    "value": "two lines",
+    "is": "The smallest changes the whole team worked on. The harness sent every job to the whole team then: it sized a job by how many criteria it had, which says more about who wrote them.",
+    "when": "December 25, 2026",
+    "link": ["What it says now", "https://github.com/0vertrained/Ensemble#known-limits"]
+  },
+  "ensemble.read-first": {
+    "value": "all 16 tests",
+    "is": "The same request to the same model, gemma4:31b, less than two hours after the run that failed. The harness sent back two replies, five files were read, and the tests passed.",
+    "when": "November 10, 2026",
+    "link": ["Replay the run", "https://0vertrained.github.io/ensemble/#run-recorded-3"]
+  },
+  "ensemble.false-success": {
+    "value": "0 of 51",
+    "is": "Runs the team called a success that a hidden check then failed, in every benchmark so far.",
+    "when": "November 10 to December 26, 2026",
+    "limit": "The hidden checks can miss a fault too.",
+    "link": ["Every benchmark so far", "https://0vertrained.github.io/ensemble/results/"]
+  },
+  "ensemble.reviewer.caught": {
+    "value": "30 of 30",
+    "is": "Five changes with a planted defect, each shown to the reviewer six times over two checks. It sent back every one and named the defect.",
+    "when": "November 10, 2026",
+    "limit": "Small changes, with gemma4:31b as the reviewer.",
+    "link": ["The second check", "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261110-202110-reviewer-check2/.ensemble/reviewer-check.json"]
+  },
+  "ensemble.reviewer.wrong": {
+    "value": "3 of 18",
+    "is": "Correct changes the reviewer sent back: 0 of 9 in the first check and 3 of 9 in the second. All three were one change, whose request left a limit of zero open.",
+    "when": "November 10, 2026",
+    "limit": "The request has been tightened since, and not measured again.",
+    "link": ["The second check", "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261110-202110-reviewer-check2/.ensemble/reviewer-check.json"]
+  },
+  "ensemble.resumed": {
+    "value": "702 of 702",
+    "is": "Ten scripted runs, each cut off after every one of its events and continued from its log. Each ended with the same files as the run that was never cut, and did nothing twice.",
+    "when": "Counted again on December 26, 2026",
+    "limit": "The model’s replies are scripted.",
+    "link": ["The tests", "https://github.com/0vertrained/Ensemble/blob/main/packages/core/test/resume.test.ts"]
+  },
+  "ensemble.sandbox": {
+    "value": "35 of 35",
+    "is": "Things tried from inside the macOS sandbox, such as reading a saved key, reaching the network or driving another app. What should be refused was, and what should work did.",
+    "when": "November 11, 2026",
+    "link": ["The report", "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261111-061240-macos3/report.txt"]
+  },
+  "ensemble.ready": {
+    "value": "37 jobs",
+    "is": "The benchmark’s jobs: 27 real changes to ten public projects, and ten written for it.",
+    "when": "December 2026",
+    "link": ["The jobs", "https://github.com/0vertrained/Ensemble/tree/main/benchmarks"]
+  }
+}

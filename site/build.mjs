@@ -1,0 +1,297 @@
+// Writes the case studies: site/pages/*.html in, work/*/index.html out. Nothing to install, and nothing runs on the
+// server; the pages it writes are committed, and GitHub Pages serves them as they are.
+//
+//   node site/build.mjs           writes the pages
+//   node site/build.mjs --check   writes nothing, and fails if a page is out of date or a number has no source
+//
+// A page is HTML with a few marks in it:
+//
+//   [[$0.49|ensemble.cost.team]]   a number, and the fact in facts.json it is. On the page it opens its source.
+//   {{plain 2:10 am}}              a number that needs no source, let through the check
+//   {{dots 51}} {{dots 18 3}}      as many dots, the last three of them hollow
+//   {{facts a.b a.c}}              a table of these facts, out of facts.json
+//
+// Every number on a page is one of the first two, a date, or part of a name listed in NAMES. The check says which
+// isn't, so nothing is claimed here that doesn't say how it was measured.
+
+import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = join(here, "..");
+const read = (path) => readFileSync(join(root, path), "utf8");
+const site = JSON.parse(read("site/site.json"));
+const facts = JSON.parse(read("site/facts.json"));
+const checking = process.argv.includes("--check");
+const complaints = [];
+const complain = (page, what) => complaints.push(`${page}: ${what}`);
+
+const up = "../../"; // every page here is two folders down
+const text = (s) => s.replace(/&(?!\w+;)/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+/* ---------- Numbers and their sources ---------- */
+
+const idOf = (key) => `source-${key.replaceAll(".", "-")}`;
+const ownLink = (href) => (href.startsWith(site.url) ? up + href.slice(site.url.length) : href);
+
+/** What opens when a number is pressed: what was measured, when, what it doesn't say, and where to check. */
+function source(key) {
+  const { is, when, limit, link } = facts[key];
+  return `<div class="source" popover id="${idOf(key)}">
+      <p>${is}</p>${limit ? `\n      <p><b>What it doesn’t say</b> ${limit}</p>` : ""}
+      <p class="source__foot">${when ? `<span>${when}</span> ` : ""}<a href="${ownLink(link[1])}">${link[0]}</a></p>
+    </div>`;
+}
+
+const plain = (value) => (Array.isArray(value) ? value[0] : value);
+
+/** A row of dots, or as many rows as they need. The last `off` are hollow. */
+function dots(total, off = 0, across = Math.min(total, 39)) {
+  const pitch = 10;
+  const rows = [];
+  for (let from = 0; from < total; from += across) rows.push([from, Math.min(across, total - from)]);
+  const line = (row, from, count) => `M${from * pitch + 5} ${row * pitch + 5}h${(count - 1) * pitch + 0.5}`;
+  const lines = (first, end) =>
+    rows.flatMap(([from, count], row) => {
+      const [a, b] = [Math.max(first, from), Math.min(end, from + count)];
+      return a < b ? [line(row, a - from, b - a)] : [];
+    }).join("");
+  const [width, height] = [across * pitch, rows.length * pitch];
+  const hollow = off ? `<path class="dots__off" d="${lines(total - off, total)}"/><path class="dots__hole" d="${lines(total - off, total)}"/>` : "";
+  return `<svg class="dots" viewBox="0 0 ${width} ${height}" width="${width}" height="${height}" aria-hidden="true" focusable="false"><path d="${lines(0, total - off)}"/>${hollow}</svg>`;
+}
+
+function table(keys) {
+  const rows = keys.map((key) => {
+    const { value, is, when, link } = facts[key];
+    return `<tr><td>${plain(value)}</td><td>${is}</td><td>${when ? `${when}<br>` : ""}<a href="${ownLink(link[1])}">${link[0]}</a></td></tr>`;
+  });
+  return `<table><thead><tr><th scope="col">Result</th><th scope="col">What was measured</th><th scope="col">When, and where to check</th></tr></thead><tbody>${rows.join("")}</tbody></table>`;
+}
+
+function fill(body, page) {
+  const used = new Set();
+  const known = (key) => {
+    if (!facts[key]) complain(page, `there is no fact called ${key}`);
+    return Boolean(facts[key]);
+  };
+  const filled = body
+    .replace(/\{\{dots (\d+)(?: (\d+))?(?: across (\d+))?\}\}/g, (_, n, off, across) => dots(Number(n), Number(off ?? 0), across && Number(across)))
+    .replace(/\{\{facts ([^}]+)\}\}/g, (_, keys) => table(keys.trim().split(/\s+/).filter(known)))
+    .replace(/\[\[([^|\]]+)\|([^\]]+)\]\]/g, (_, words, key) => {
+      if (!known(key)) return words;
+      if (![facts[key].value].flat().includes(words)) complain(page, `“${words}” is not how facts.json gives ${key}: ${[facts[key].value].flat().join(", or ")}`);
+      used.add(key);
+      return `<button class="fact" type="button" popovertarget="${idOf(key)}">${words}</button>`;
+    });
+  return { filled, sources: [...used].map(source).join("\n    ") };
+}
+
+/* ---------- Numbers without one ---------- */
+
+const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December";
+const NAMES = [
+  new RegExp(`(?:${MONTHS}) \\d{1,2}(?: (?:and|to|or) (?:(?:${MONTHS}) )?\\d{1,2})?(?:, 20\\d\\d)?`, "g"),
+  new RegExp(`(?:${MONTHS}) 20\\d\\d`, "g"),
+  /0VERTRAINED|0vertrained|VT323|Haiku \d\.\d|gemma4:31b|Gemma 4 31B|glm-5\.\d|GLM 5\.4|Kimi K2\.[67](?: Code)?|DeepSeek V4\.1 Flash|Qwen2\.5-1\.5B|p95|WCAG 2\.2|© 2026/g,
+  /\d{1,2}:\d\d(?: [ap]m)?/g,
+];
+
+function strayNumbers(html) {
+  let words = html
+    .replace(/<(script|style|svg|title|head|table)\b[\s\S]*?<\/\1>/g, " ")
+    .replace(/<button class="fact"[\s\S]*?<\/button>/g, " ")
+    .replace(/<div class="source" popover[\s\S]*?<\/div>/g, " ")
+    .replace(/<!--[\s\S]*?-->/g, " ")
+    .replace(/<[^>]*data-plain[^>]*>[^<]*/g, " ")
+    .replace(/<[^>]+>/g, " ");
+  for (const name of NAMES) words = words.replace(name, " ");
+  return [...words.matchAll(/\S*\s?\S*\d[\d.,%:]*\s?\S*/g)].map((m) => m[0].trim());
+}
+
+/* ---------- A page ---------- */
+
+// The same few lines stand in the head of the front page.
+const arrive = `
+    // From one page of the site to the next, the old one stays in view until this one's light is drawn (day.js).
+    (function (html) {
+      var shown = "::view-transition-new(root)", drawn = false;
+      html.classList.add("js");
+      window.arrive = function () { drawn = true; };
+      addEventListener("pagereveal", function (event) {
+        if (event.viewTransition && !drawn) event.viewTransition.ready.then(function () {
+          var wait = html.animate({ opacity: [0, 0] }, { duration: 1600, pseudoElement: shown, fill: "forwards" });
+          window.arrive = function () {
+            window.arrive = function () {};
+            html.animate({ opacity: [0, 1] }, { duration: 340, easing: "ease-out", pseudoElement: shown, fill: "forwards" });
+            wait.cancel();
+          };
+          if (drawn) window.arrive();
+          wait.finished.then(window.arrive, function () {});
+        }, function () {});
+      });
+    })(document.documentElement);
+  `;
+
+const still = (name) =>
+  `<picture class="still"><source media="(max-width: 47.99rem)" srcset="${up}assets/img/day/${name}-narrow.webp"><img src="${up}assets/img/day/${name}.webp" alt="" loading="lazy" decoding="async"></picture>`;
+
+const scene = (key, s) =>
+  `data-scene data-word="${s.word}" data-at="${s.at}" data-pan="${s.pan}" style="--flat: ${s.flat}"`;
+
+const hrefOf = (stop) => (["more", "about"].includes(stop.id) ? `${up}#${stop.id}` : `${up}work/${stop.id}/`);
+
+function layout(meta, body, sources) {
+  const mine = site.scenes[meta.scene];
+  const next = site.next[meta.next];
+  const nextScene = site.scenes[meta.next];
+  const address = `${site.url}work/${meta.slug}/`;
+  const image = `${site.url}assets/img/${meta.share}`;
+  const mark = (stop) => (stop.id === meta.stop ? ` aria-current="${meta.slug === stop.id ? "page" : "true"}"` : "");
+  const translate = (name) => (/^(Ensemble|Caduceus|Switchyard|Lattice|0VERTRAINED|Astrolabe)$/.test(name) ? ' translate="no"' : "");
+  return `<!doctype html>
+<!-- Written by site/build.mjs from site/pages/${meta.slug}.html. Change that one, and build again. -->
+<html lang="en" class="study${mine.night ? " study--night dark sky-dark" : ""}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>${text(meta.title)}</title>
+  <meta name="description" content="${text(meta.description)}">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="${meta.sky}">
+  <link rel="canonical" href="${address}">
+  <link rel="icon" href="${up}assets/img/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="${address}">
+  <meta property="og:title" content="${text(meta.shareTitle ?? meta.title)}">
+  <meta property="og:description" content="${text(meta.shareLine ?? meta.description)}">
+  <meta property="og:image" content="${image}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${text(meta.shareAlt)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="${up}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="${up}assets/css/day.css">
+  <link rel="stylesheet" href="${up}assets/css/study.css">${(meta.styles ?? []).map((s) => `\n  <link rel="stylesheet" href="${up}assets/css/parts/${s}">`).join("")}
+  <link rel="modulepreload" href="${up}assets/js/day.js">
+  <link rel="modulepreload" href="${up}assets/js/scene.js">
+  <link rel="modulepreload" href="${up}assets/js/plaster.js">
+  <link rel="modulepreload" href="${up}assets/js/sky.js">
+  <link rel="modulepreload" href="${up}assets/js/skyline.js">
+  <link rel="modulepreload" href="${up}assets/js/skyline-data.js">
+  <link rel="modulepreload" href="${up}assets/js/land.js">
+  <link rel="modulepreload" href="${up}assets/js/palette.js">
+  <script>${arrive}</script>
+  <noscript><style>video[data-play], [data-needs-js] { display: none !important }</style></noscript>
+  <script type="module" src="${up}assets/js/day.js"></script>
+  <script type="module" src="${up}assets/js/study.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the case study</a>
+
+  <header class="top" data-top>
+    <div class="top__in">
+      <a class="top__name" href="${up}">Rami Martinez<span class="top__clock" data-clock aria-hidden="true"></span></a>
+      <nav class="path" data-path aria-label="The work">
+        <svg class="path__line" viewBox="0 0 720 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="" vector-effect="non-scaling-stroke"></polyline></svg>
+        <ul class="path__stops">
+${site.stops.map((s) => `          <li><a href="${hrefOf(s)}" data-at="${s.at}"${mark(s)}><b${translate(s.name)}>${s.name}</b> <span>${s.what}</span></a></li>`).join("\n")}
+        </ul>
+        <span class="path__sun" data-sun aria-hidden="true" hidden></span>
+      </nav>
+      <nav class="top__links" aria-label="Elsewhere">
+        <a href="https://github.com/0vertrained">GitHub</a>
+        <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+        <a href="${up}assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      </nav>
+      <button class="top__menu" type="button" data-menu-open aria-haspopup="dialog">Menu</button>
+    </div>
+  </header>
+
+  <dialog class="menu" data-menu aria-label="Menu">
+    <div class="menu__head">
+      <p>Rami Martinez</p>
+      <button class="top__menu" type="button" data-menu-close>Close</button>
+    </div>
+    <ul class="menu__stops">
+${site.stops.map((s) => `      <li><a href="${hrefOf(s)}"${mark(s)}><time>${s.time}</time><span><b${translate(s.name)}>${s.name}</b> ${s.menu}</span></a></li>`).join("\n")}
+    </ul>
+    <p class="menu__links">
+      <a href="${up}">Front page</a>
+      <a href="${up}assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+      <a href="https://github.com/0vertrained">GitHub</a>
+    </p>
+  </dialog>
+
+  <div class="day" data-day data-land="${up}assets/img/land/">
+    <canvas class="stage" data-stage aria-hidden="true"></canvas>
+    <canvas class="front" data-front aria-hidden="true"></canvas>
+
+    <main class="page" id="main" data-page>
+      <article class="scene scene--study${mine.night ? " scene--night" : ""}" ${scene(meta.scene, mine)} aria-labelledby="title">
+        ${still(mine.still)}
+        <div class="wall" id="${meta.scene}">
+${body.trimEnd()}
+        </div>
+      </article>
+
+      <section class="scene scene--next${nextScene.night ? " scene--night" : ""}" ${scene(meta.next, nextScene)} data-down aria-labelledby="next-title">
+        <div class="scene__gap">${still(nextScene.still)}</div>
+        <div class="wall" id="next">
+          <div class="next">
+            <h2 id="next-title"><span class="said">Next: ${next.name}. </span><a href="${up}${next.link}">${next.finding}</a></h2>
+            <div>
+              <p class="lede">${next.line}</p>
+              <div class="acts">
+                <a class="button button--main" href="${up}${next.link}">${next.act}</a>
+                <a class="button" href="${up}#work">All the work</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    ${sources}
+    </main>
+
+    <footer class="colophon${nextScene.night ? " colophon--night" : ""} page" style="--flat: ${nextScene.flat}">
+      <div class="colophon__in">
+        <p>Press a number with a dotted line under it to see how it was measured. <span class="live">The light is Santa Fe’s at the hour over the page, on December 26, 2026, worked out in your browser.</span><span class="stills">The pictures are stills of December 26, 2026 in Santa Fe. In a browser that can draw it, the light is live.</span> <a href="${up}#about">Who I am, and how to reach me</a>.</p>
+        <p>© 2026 Rami Martinez. Nothing about your visit is tracked.</p>
+        <button type="button" data-track-toggle hidden>Show what a computer picks out of the view</button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
+`;
+}
+
+/* ---------- All of them ---------- */
+
+const usedFacts = new Set();
+for (const file of readdirSync(join(here, "pages")).sort()) {
+  const [, head, body] = read(`site/pages/${file}`).match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/);
+  const meta = JSON.parse(head);
+  meta.slug ??= file.replace(".html", "");
+  for (const [, key] of body.matchAll(/\|([\w.-]+)\]\]/g)) usedFacts.add(key);
+  for (const [, keys] of body.matchAll(/\{\{facts ([^}]+)\}\}/g)) for (const key of keys.trim().split(/\s+/)) usedFacts.add(key);
+  const { filled, sources } = fill(body, meta.slug);
+  const html = layout(meta, filled, sources).replace(/\{\{plain ([^}]+)\}\}/g, (_, words) => `<span data-plain>${words}</span>`);
+  for (const stray of new Set(strayNumbers(html.slice(html.indexOf("<main"))))) complain(meta.slug, `“${stray}” has no source`);
+  const page = `work/${meta.slug}/index.html`;
+  if (checking) {
+    if (read(page) !== html) complain(meta.slug, `${page} is not what site/ makes; run node site/build.mjs`);
+  } else {
+    writeFileSync(join(root, page), html);
+    console.log(`${page}  ${(html.length / 1024).toFixed(0)} KB`);
+  }
+}
+
+for (const key of Object.keys(facts)) if (!usedFacts.has(key)) complain("facts.json", `${key} is on no page`);
+if (complaints.length) {
+  console.error(complaints.join("\n"));
+  process.exitCode = 1;
+}
