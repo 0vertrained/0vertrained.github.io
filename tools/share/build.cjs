@@ -1,24 +1,25 @@
-// Makes the picture a link to each page unfolds into, 1200 × 630. A case study's (assets/img/share/<project>.jpg)
-// is drawn by card.html with the site's own fonts and screenshots. The front page's (assets/img/og.jpg) is its
-// opening on a winter evening, drawn by tools/day/view.html, over the words a small picture can carry. The site
-// must be served; SITE_URL overrides the default. Usage: node build.cjs [out-dir]
+// Makes the picture a link to each page unfolds into, 1200 × 630. A case study's (assets/img/share/<project>.jpg) is its
+// own first screen, with the finding large and the words about it left out. The front page's (assets/img/og.jpg) is
+// its opening on a winter evening, drawn by tools/day/view.html, over the words a small picture can carry. The site
+// must be served; SITE_URL overrides the default. Usage: node build.cjs [out-dir] [project ...]
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
 
 const SITE = process.env.SITE_URL || 'http://127.0.0.1:8030/';
 const out = process.argv[2] || path.join(__dirname, '../../assets/img/share');
+const only = process.argv.slice(3);
 const front = process.argv[2] ? path.join(out, 'og.jpg') : path.join(__dirname, '../../assets/img/og.jpg');
 
-// The name and the line under it are the ones each case study opens with. A screenshot is drawn 900 px wide and
-// runs off the card; width draws it smaller where more of it should show.
-const CARDS = [
-  { project: 'caduceus', title: 'Caduceus', kind: 'An AI agent for insurance approvals that keeps patient data inside the clinic', shots: ['assets/img/caduceus/fax-check.webp'] },
-  { project: 'ensemble', title: 'Ensemble', kind: 'A team of AI agents that writes software and isn’t allowed to grade its own work', shots: ['assets/img/ensemble/run.webp'] },
-  { project: 'switchyard', title: 'Switchyard', kind: 'An LLM gateway that records what every call costs and tests which model the work needs', shots: ['assets/img/switchyard/models.webp'], width: 800 },
-  { project: 'overtrained', title: '0VERTRAINED', kind: 'A training app for people who lift and race, designed and built alone', shots: ['assets/img/overtrained/today.webp', 'assets/img/overtrained/recovery.webp', 'assets/img/overtrained/session.webp'] },
-  { project: 'lattice', title: 'Lattice', kind: 'Software that keeps a robot’s mission going when the route is blocked or the robot changes', shots: ['assets/img/lattice/tour-opening-poster.webp'], width: 770 },
-];
+const PROJECTS = fs.readdirSync(path.join(__dirname, '../../site/pages')).map((file) => path.basename(file, '.html'));
+const CARD = `
+  .top, .lead__words { display: none !important; }
+  .lead { grid-template-columns: 500px minmax(0, 1fr) !important; gap: 0 56px !important; }
+  .lead h1 { max-width: none; margin: 0; font-size: 66px !important; line-height: 1.02 !important; }
+  .lead__show { grid-area: 1 / 2 / 3 / 3 !important; }
+  .lead:has(.tubes) { grid-template-columns: 410px minmax(0, 1fr) !important; gap: 0 40px !important; }
+  .by { position: absolute; left: 48px; top: 560px; margin: 0; color: var(--ink); font: 620 30px/1.2 var(--sans); }
+`;
 
 // The range and the wall in the last of the sun, half an hour before it sets.
 const EVENING = '2026-12-26T16:24:00-07:00';
@@ -50,23 +51,26 @@ async function drawFront(page) {
   const args = ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
   const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH, args });
   try {
-    const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1 });
+    // Without motion every part is at once where it has something to show.
+    const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, deviceScaleFactor: 1, reducedMotion: 'reduce' });
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
     page.on('response', (r) => { if (r.status() >= 400) errors.push(`${r.status()} ${r.url()}`); });
-    for (const card of CARDS) {
-      const query = new URLSearchParams({ title: card.title, kind: card.kind, shots: card.shots.join(',') });
-      if (card.width) query.set('width', card.width);
-      await page.goto(`${SITE}tools/share/card.html?${query}`, { waitUntil: 'load' });
-      await page.evaluate(async () => {
-        await document.fonts.ready;
-        await Promise.all([...document.images].map((image) => image.decode()));
+    for (const project of PROJECTS) {
+      if (only.length && !only.includes(project)) continue;
+      await page.goto(`${SITE}work/${project}/?live&still`);
+      await page.addStyleTag({ content: CARD });
+      await page.evaluate(() => {
+        document.body.insertAdjacentHTML('beforeend', '<p class="by">Rami Martinez</p>');
+        dispatchEvent(new Event('resize'));
       });
-      const file = path.join(out, `${card.project}.jpg`);
-      await page.screenshot({ path: file, type: 'jpeg', quality: 86 });
+      await page.waitForSelector('html.drawn', { timeout: 60000 });
+      await page.waitForTimeout(5000); // until the part is laid out, and the wall drawn in full
+      const file = path.join(out, `${project}.jpg`);
+      await page.screenshot({ path: file, type: 'jpeg', quality: 88 });
       console.log(file, `${Math.round(fs.statSync(file).size / 1024)} KB`);
     }
-    await drawFront(page);
+    if (!only.length || only.includes('front')) await drawFront(page);
     if (errors.length) throw new Error(errors.join('\n'));
   } finally {
     await browser.close();
