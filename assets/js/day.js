@@ -1029,10 +1029,15 @@ function wireRecordings() {
       wanted = !wanted;
       settle();
     });
+    // One that doesn't go round stays on its last picture until it's asked for again.
+    video.addEventListener("ended", () => {
+      wanted = false;
+      settle();
+    });
     // The still is asked for about a screen before the recording is reached.
     new IntersectionObserver(([entry], watch) => {
       if (!entry.isIntersecting) return;
-      video.poster = video.dataset.poster;
+      video.poster = (matchMedia("(max-width: 47.99rem)").matches && video.dataset.posterNarrow) || video.dataset.poster;
       watch.disconnect();
     }, { rootMargin: "120% 0px" }).observe(video);
     new IntersectionObserver(([entry]) => {
