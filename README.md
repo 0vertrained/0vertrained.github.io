@@ -19,6 +19,7 @@ to install, and committed, so GitHub Pages serves every page as it is.
   | Caduceus | CADUCEUS | 10:40 am |
   | Switchyard | SWITCHYARD | noon |
   | Experience | EXPERIENCE | 4:18 pm |
+  | The posts | WRITING | 4:49 pm, as the sun goes down |
   | Astrolabe, Lattice and 0VERTRAINED | MORE | 8:49 pm, as the moon comes over the range |
   | About and contact | MARTINEZ | 7:32 the next morning |
 
@@ -27,11 +28,12 @@ to install, and committed, so GitHub Pages serves every page as it is.
   `assets/css/day.css` and `assets/js/day.js`.
 - `work/*/` are the case studies, one for each project and one for the two jobs, on the same wall (below). A number shown
   on the front page and in a case study is changed in both.
+- `writing/*/` are the posts (below), and `writing/feed.xml` tells feed readers about them.
 - `404.html` is what GitHub Pages serves for an address with nothing at it: the word LOST, in the light that Santa Fe
   has at that minute, and every page there is. Its links are written from the root so they work at any depth.
 - `assets/img/share/` holds the picture each case study's link unfolds into when it is shared, and `assets/img/og.jpg`
   the front page's. Serve the site, then `node tools/share/build.cjs` makes them all again: each case study's is its own
-  first screen, with the finding large.
+  first screen, with the finding large, and each post's is its title.
 - `sitemap.xml` lists the pages for search engines, so a new page goes in it.
 
 ## The case studies
@@ -67,6 +69,15 @@ What there is to operate is loaded by `assets/js/study.js` from `assets/js/parts
 
 Every part has its last state in the page as text or a still, so a reader without scripts misses the playing and not the
 point. Under `prefers-reduced-motion` a part goes straight to the next thing to decide.
+
+## The posts
+
+Three posts, and one sunset: 4:36, 4:46 and 4:50 pm, each read in its own light, with the next one rising at its end. The
+text is in Source Serif, with every section's heading hanging beside it. `site/writing/*.html` holds the words, and
+`node site/build.mjs` makes the pages from them under the same rule as the case studies: a number opens its source, or the
+check fails. What a post draws is made in `site/figures.mjs`, as plain HTML and SVG. The data behind the first one's
+figures is packed by `tools/ensemble/post.py` from the runs' own logs and ledgers, and fails if it doesn't add up to the
+totals they reported. The two screens in the third are from Caduceus's live demo (`assets/img/writing/`).
 
 ## The day
 
@@ -150,7 +161,7 @@ python3 -m http.server 8000
 
 ## Credits
 
-Set in Archivo, with Ensemble's display in VT323, 0VERTRAINED's screens in its own Newsreader, IBM Plex Sans and IBM
+Set in Archivo, with the posts in Source Serif 4, Ensemble's display in VT323, 0VERTRAINED's screens in its own Newsreader, IBM Plex Sans and IBM
 Plex Mono, and Astrolabe's in its own Commissioner, STIX Two Text and Mynerve, all under the SIL Open Font License
 (`assets/fonts/`). Astrolabe's timing is FSRS-7, by Open Spaced Repetition, with its licenses beside it
 (`assets/js/parts/LICENSE-fsrs.txt`). Star positions are from the Hipparcos catalogue by way of d3-celestial,
