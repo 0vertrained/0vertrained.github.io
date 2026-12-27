@@ -6,6 +6,7 @@ const parts = {
   "[data-pegs]": () => import("./parts/pegs.js").then((m) => m.initPegs),
   "[data-yard]": () => import("./parts/yard.js").then((m) => m.initYard),
   "[data-hatch]": () => import("./parts/hatch.js").then((m) => m.initHatch),
+  "[data-tubes]": () => import("./parts/tubes.js").then((m) => m.initTubes),
 };
 
 for (const [selector, load] of Object.entries(parts)) {
