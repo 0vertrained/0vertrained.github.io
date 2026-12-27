@@ -5,6 +5,7 @@ const parts = {
   "[data-ways]": () => import("./parts/ways.js").then((m) => m.initWays),
   "[data-pegs]": () => import("./parts/pegs.js").then((m) => m.initPegs),
   "[data-yard]": () => import("./parts/yard.js").then((m) => m.initYard),
+  "[data-hatch]": () => import("./parts/hatch.js").then((m) => m.initHatch),
 };
 
 for (const [selector, load] of Object.entries(parts)) {
