@@ -81,8 +81,8 @@
     "is": "A change longer than this, its tests not counted, goes to the team whatever the agent says.",
     "limit": "It is a guess. No change to one of the benchmark’s jobs has come to 100 lines so far.",
     "link": [
-      "How the hand-over works",
-      "https://github.com/0vertrained/Ensemble#how-it-works"
+      "How it works, rule by rule",
+      "https://github.com/0vertrained/Ensemble/blob/main/docs/how-it-works.md"
     ]
   },
   "ensemble.two-lines": {
@@ -90,8 +90,8 @@
     "is": "The smallest changes the whole team worked on. The harness sent every job to the whole team then: it sized a job by how many criteria it had, which says more about who wrote them.",
     "when": "December 25, 2026",
     "link": [
-      "What it says now",
-      "https://github.com/0vertrained/Ensemble#known-limits"
+      "What each run showed",
+      "https://github.com/0vertrained/Ensemble/blob/main/docs/results.md"
     ]
   },
   "ensemble.read-first": {
@@ -143,8 +143,8 @@
     "when": "December 27, 2026",
     "limit": "What a reviewer says isn’t checked, and it can be wrong. In one job of that run it was.",
     "link": [
-      "Known limits",
-      "https://github.com/0vertrained/Ensemble#known-limits"
+      "What each run showed",
+      "https://github.com/0vertrained/Ensemble/blob/main/docs/results.md"
     ]
   },
   "ensemble.false-success": {
@@ -178,13 +178,13 @@
     ]
   },
   "ensemble.resumed": {
-    "value": "702 of 702",
-    "is": "Ten scripted runs, each cut off after every one of its events and continued from its log. Each ended with the same files as the run that was never cut, and did nothing twice.",
-    "when": "Counted again on December 26, 2026",
+    "value": "743 of 743",
+    "is": "Eleven scripted runs, each cut off after every one of its events and continued from its log. Each ended with the same files as the run that was never cut, and did nothing twice.",
+    "when": "Counted again on December 27, 2026",
     "limit": "The model’s replies are scripted.",
     "link": [
       "The tests",
-      "https://github.com/0vertrained/Ensemble/blob/main/packages/core/test/resume.test.ts"
+      "https://github.com/0vertrained/Ensemble/tree/main/packages/core/test"
     ]
   },
   "ensemble.sandbox": {
