@@ -8,7 +8,7 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#141b33">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
-  <meta name="description" content="Ensemble is a team of AI agents that writes software and can’t grade its own work. The team solved 11 of 11 real changes, and so did one agent for a quarter of the cost, so now every job goes to one agent first.">
+  <meta name="description" content="Ensemble is a team of AI agents that writes software and can’t grade its own work. The team solved 11 of 11 real changes, and so did one agent for a quarter of the cost. Now every job goes to one agent first, and it has solved 27 of 27.">
   <link rel="canonical" href="https://0vertrained.github.io/work/ensemble/">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://0vertrained.github.io/work/ensemble/">
@@ -114,7 +114,7 @@
           <header class="lead">
             <h1 id="title"><span class="said">Ensemble. </span>I built a team of agents. One agent was enough.</h1>
             <div class="lead__words">
-              <p class="lede"><span translate="no">Ensemble</span> is a team of AI agents that writes software and can’t grade its own work. I gave the team and one agent the same <button class="fact" type="button" popovertarget="source-ensemble-jobs">11</button> real changes from open-source projects, scored by tests neither one saw. Both solved <span class="held"><button class="fact" type="button" popovertarget="source-ensemble-solved">all 11</button>.</span> The team cost <button class="fact" type="button" popovertarget="source-ensemble-cost-team">$0.49</button> and the one agent <span class="held"><button class="fact" type="button" popovertarget="source-ensemble-cost-alone">$0.11</button>.</span> <strong>So I changed the product: every job goes to one agent first.</strong></p>
+              <p class="lede"><span translate="no">Ensemble</span> is a team of AI agents that writes software and can’t grade its own work. I gave the team and one agent the same <button class="fact" type="button" popovertarget="source-ensemble-jobs">11</button> real changes from open-source projects, scored by tests neither one saw. Both solved <span class="held"><button class="fact" type="button" popovertarget="source-ensemble-solved">all 11</button>.</span> The team cost <button class="fact" type="button" popovertarget="source-ensemble-cost-team">$0.49</button> and the one agent <span class="held"><button class="fact" type="button" popovertarget="source-ensemble-cost-alone">$0.11</button>.</span> <strong>So I changed the product: every job goes to one agent first.</strong> Since then it has solved <button class="fact" type="button" popovertarget="source-ensemble-public">all 27</button> of the benchmark’s real changes, and needed the team for one.</p>
               <div class="acts">
                 <a class="button button--main" href="#ensemble-recording">See the app</a>
                 <a class="button" href="https://github.com/0vertrained/Ensemble">Read the code</a>
@@ -239,15 +239,15 @@
           <section class="part" id="ensemble-checked">
             <h2>What I measured. Every dot is one case.</h2>
             <ul class="counts">
-              <li><strong><button class="fact" type="button" popovertarget="source-ensemble-solved">11 of 11</button></strong><p>real changes solved, whichever way they were done. Eleven is not many, so this says what each way costs and not which is better.</p><svg class="dots" viewBox="0 0 110 10" width="110" height="10" aria-hidden="true" focusable="false"><path d="M5 5h100.5"/></svg></li>
-              <li><strong><button class="fact" type="button" popovertarget="source-ensemble-false-success">0 of 51</button></strong><p>runs that the team called a success and a hidden check then failed.</p><svg class="dots" viewBox="0 0 260 20" width="260" height="20" aria-hidden="true" focusable="false"><path d="M5 5h250.5M5 15h240.5"/></svg></li>
+              <li><strong><button class="fact" type="button" popovertarget="source-ensemble-public">27 of 27</button></strong><p>real changes solved in one run, for <span class="held"><button class="fact" type="button" popovertarget="source-ensemble-public-cost">$0.62</button>:</span> all but one by one agent and a reviewer, and that one by the team. It had given up on two of them earlier that day, so I fixed what had gone wrong.</p><svg class="dots" viewBox="0 0 270 10" width="270" height="10" aria-hidden="true" focusable="false"><path d="M5 5h260.5"/></svg></li>
+              <li><strong><button class="fact" type="button" popovertarget="source-ensemble-false-success">0 of 94</button></strong><p>runs that it called a success and a hidden check then failed.</p><svg class="dots" viewBox="0 0 470 20" width="470" height="20" aria-hidden="true" focusable="false"><path d="M5 5h460.5M5 15h460.5"/></svg></li>
               <li><strong><button class="fact" type="button" popovertarget="source-ensemble-reviewer-caught">30 of 30</button></strong><p>planted defects that the reviewer caught and named.</p><svg class="dots" viewBox="0 0 300 10" width="300" height="10" aria-hidden="true" focusable="false"><path d="M5 5h290.5"/></svg></li>
               <li><strong><button class="fact" type="button" popovertarget="source-ensemble-reviewer-wrong">3 of 18</button></strong><p>correct changes that it sent back all the same.</p><svg class="dots" viewBox="0 0 180 10" width="180" height="10" aria-hidden="true" focusable="false"><path d="M5 5h140.5"/><path class="dots__off" d="M155 5h20.5"/><path class="dots__hole" d="M155 5h20.5"/></svg></li>
               <li><strong><button class="fact" type="button" popovertarget="source-ensemble-resumed">702 of 702</button></strong><p>runs that were cut off after one of their events, carried on from the log, and ended as if they never had been.</p><svg class="dots" viewBox="0 0 390 180" width="390" height="180" aria-hidden="true" focusable="false"><path d="M5 5h380.5M5 15h380.5M5 25h380.5M5 35h380.5M5 45h380.5M5 55h380.5M5 65h380.5M5 75h380.5M5 85h380.5M5 95h380.5M5 105h380.5M5 115h380.5M5 125h380.5M5 135h380.5M5 145h380.5M5 155h380.5M5 165h380.5M5 175h380.5"/></svg></li>
             </ul>
             <details class="all">
               <summary>Every measurement, with its source</summary>
-              <table><thead><tr><th scope="col">Result</th><th scope="col">What was measured</th><th scope="col">When, and where to check</th></tr></thead><tbody><tr><td>11 of 11</td><td>Jobs solved each of the three ways: by the team, by one agent alone, and by one agent with a reviewer. A job is solved when every hidden check passes, 23 checks in all.</td><td>December 25 and 26, 2026<br><a href="../../ensemble/results/">Every benchmark so far</a></td></tr><tr><td>$0.49</td><td>What the team of nine spent on the 11 jobs: 186 calls to Claude Haiku 5.5 and 3,198,583 tokens, at list price.</td><td>December 25, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt">The report</a></td></tr><tr><td>$0.11</td><td>What one agent alone spent on the same 11 jobs: 46 calls to the same model and 581,107 tokens, at list price.</td><td>December 25, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt">The report</a></td></tr><tr><td>$0.23</td><td>What the 11 jobs cost with one agent first and a reviewer after it: 89 calls and 1,280,765 tokens. Ten were done by one agent. The eleventh went to the team over a mistake in the harness, since fixed.</td><td>December 26, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261226-214638-benchmark8/summary.txt">The report</a></td></tr><tr><td>0 of 51</td><td>Runs the team called a success that a hidden check then failed, in every benchmark so far.</td><td>November 10 to December 26, 2026<br><a href="../../ensemble/results/">Every benchmark so far</a></td></tr><tr><td>30 of 30</td><td>Five changes with a planted defect, each shown to the reviewer six times over two checks. It sent back every one and named the defect.</td><td>November 10, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261110-202110-reviewer-check2/.ensemble/reviewer-check.json">The second check</a></td></tr><tr><td>3 of 18</td><td>Correct changes the reviewer sent back: 0 of 9 in the first check and 3 of 9 in the second. All three were one change, whose request left a limit of zero open.</td><td>November 10, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261110-202110-reviewer-check2/.ensemble/reviewer-check.json">The second check</a></td></tr><tr><td>702 of 702</td><td>Ten scripted runs, each cut off after every one of its events and continued from its log. Each ended with the same files as the run that was never cut, and did nothing twice.</td><td>Counted again on December 26, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/main/packages/core/test/resume.test.ts">The tests</a></td></tr><tr><td>35 of 35</td><td>Things tried from inside the macOS sandbox, such as reading a saved key, reaching the network or driving another app. What should be refused was, and what should work did.</td><td>November 11, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261111-061240-macos3/report.txt">The report</a></td></tr></tbody></table>
+              <table><thead><tr><th scope="col">Result</th><th scope="col">What was measured</th><th scope="col">When, and where to check</th></tr></thead><tbody><tr><td>11 of 11</td><td>Jobs solved each of the three ways: by the team, by one agent alone, and by one agent with a reviewer. A job is solved when every hidden check passes, 23 checks in all.</td><td>December 25 and 26, 2026<br><a href="../../ensemble/results/">Every benchmark so far</a></td></tr><tr><td>$0.49</td><td>What the team of nine spent on the 11 jobs: 186 calls to Claude Haiku 5.5 and 3,198,583 tokens, at list price.</td><td>December 25, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt">The report</a></td></tr><tr><td>$0.11</td><td>What one agent alone spent on the same 11 jobs: 46 calls to the same model and 581,107 tokens, at list price.</td><td>December 25, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt">The report</a></td></tr><tr><td>$0.23</td><td>What the 11 jobs cost with one agent first and a reviewer after it: 89 calls and 1,280,765 tokens. Ten were done by one agent. The eleventh went to the team over a mistake in the harness, since fixed.</td><td>December 26, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261226-214638-benchmark8/summary.txt">The report</a></td></tr><tr><td>27 of 27</td><td>Every real change in the benchmark, from ten public projects, done in one run: 26 by one agent and a reviewer, one by the team. All 55 hidden checks passed.</td><td>December 27, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261227-052519-benchmark11/summary.txt">The report</a></td></tr><tr><td>$0.62</td><td>What the 27 jobs cost: 240 calls to Claude Haiku 5.5 and 3,629,065 tokens, at list price. The one that went to the team took a third of it.</td><td>December 27, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261227-052519-benchmark11/switchyard.json">The ledger</a></td></tr><tr><td>0 of 94</td><td>Runs it called a success that a hidden check then failed, in every benchmark so far.</td><td>November 10 to December 27, 2026<br><a href="../../ensemble/results/">Every benchmark so far</a></td></tr><tr><td>30 of 30</td><td>Five changes with a planted defect, each shown to the reviewer six times over two checks. It sent back every one and named the defect.</td><td>November 10, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261110-202110-reviewer-check2/.ensemble/reviewer-check.json">The second check</a></td></tr><tr><td>3 of 18</td><td>Correct changes the reviewer sent back: 0 of 9 in the first check and 3 of 9 in the second. All three were one change, whose request left a limit of zero open.</td><td>November 10, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261110-202110-reviewer-check2/.ensemble/reviewer-check.json">The second check</a></td></tr><tr><td>702 of 702</td><td>Ten scripted runs, each cut off after every one of its events and continued from its log. Each ended with the same files as the run that was never cut, and did nothing twice.</td><td>Counted again on December 26, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/main/packages/core/test/resume.test.ts">The tests</a></td></tr><tr><td>35 of 35</td><td>Things tried from inside the macOS sandbox, such as reading a saved key, reaching the network or driving another app. What should be refused was, and what should work did.</td><td>November 11, 2026<br><a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261111-061240-macos3/report.txt">The report</a></td></tr></tbody></table>
             </details>
           </section>
 
@@ -255,11 +255,11 @@
             <div class="halves">
               <div>
                 <h2>What this doesn’t prove</h2>
-                <p>That a team is never worth it. These changes are small and described in full, each was done once each way, and the model may have seen some of them in training. Nothing here says how the two compare on bigger or vaguer work, or against an agent people already use.</p>
+                <p>That a team is never worth it. These changes are small and described in full, each was done once each way, and the model may have seen some of them in training. I also mended the harness on the same jobs it’s scored on. Nothing here says how the two compare on bigger or vaguer work, or against an agent people already use.</p>
               </div>
               <div>
                 <h2>What comes next</h2>
-                <p>Harder jobs, each done several times over, and two agents other people built, Aider and Hermes Agent, on the same ones. The benchmark has <button class="fact" type="button" popovertarget="source-ensemble-ready">37</button> jobs ready for it.</p>
+                <p>Harder jobs. It has solved every one of the <button class="fact" type="button" popovertarget="source-ensemble-ready">34</button> it was given with this model, so all they can still show is what a change costs. Then each job several times over, and two agents other people built, Aider and Hermes Agent, on the same ones.</p>
               </div>
             </div>
           </section>
@@ -300,6 +300,11 @@
       <p>What one agent alone spent on the same 11 jobs: 46 calls to the same model and 581,107 tokens, at list price.</p>
       <p class="source__foot"><span>December 25, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt">The report</a></p>
     </div>
+    <div class="source" popover id="source-ensemble-public">
+      <p>Every real change in the benchmark, from ten public projects, done in one run: 26 by one agent and a reviewer, one by the team. All 55 hidden checks passed.</p>
+      <p><b>What it doesn’t say</b> Each job was done once. Earlier that day two of them had failed, and what they showed was fixed in the harness before this run.</p>
+      <p class="source__foot"><span>December 27, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261227-052519-benchmark11/summary.txt">The report</a></p>
+    </div>
     <div class="source" popover id="source-ensemble-cost-architect">
       <p>The architect’s share of what the team spent: 50 calls and $0.155, by Switchyard’s ledger, split by role.</p>
       <p class="source__foot"><span>December 25, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/switchyard.json">The ledger</a></p>
@@ -310,7 +315,7 @@
     </div>
     <div class="source" popover id="source-ensemble-limit">
       <p>A change longer than this, its tests not counted, goes to the team whatever the agent says.</p>
-      <p><b>What it doesn’t say</b> It is a guess. None of the 40 changes made to these jobs on December 25 came to 100 lines.</p>
+      <p><b>What it doesn’t say</b> It is a guess. No change to one of the benchmark’s jobs has come to 100 lines so far.</p>
       <p class="source__foot"><a href="https://github.com/0vertrained/Ensemble#how-it-works">How the hand-over works</a></p>
     </div>
     <div class="source" popover id="source-ensemble-two-lines">
@@ -321,10 +326,14 @@
       <p>The same request to the same model, gemma4:31b, less than two hours after the run that failed. The harness sent back two replies, five files were read, and the tests passed.</p>
       <p class="source__foot"><span>November 10, 2026</span> <a href="../../ensemble/#run-recorded-3">Replay the run</a></p>
     </div>
+    <div class="source" popover id="source-ensemble-public-cost">
+      <p>What the 27 jobs cost: 240 calls to Claude Haiku 5.5 and 3,629,065 tokens, at list price. The one that went to the team took a third of it.</p>
+      <p class="source__foot"><span>December 27, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261227-052519-benchmark11/switchyard.json">The ledger</a></p>
+    </div>
     <div class="source" popover id="source-ensemble-false-success">
-      <p>Runs the team called a success that a hidden check then failed, in every benchmark so far.</p>
+      <p>Runs it called a success that a hidden check then failed, in every benchmark so far.</p>
       <p><b>What it doesn’t say</b> The hidden checks can miss a fault too.</p>
-      <p class="source__foot"><span>November 10 to December 26, 2026</span> <a href="../../ensemble/results/">Every benchmark so far</a></p>
+      <p class="source__foot"><span>November 10 to December 27, 2026</span> <a href="../../ensemble/results/">Every benchmark so far</a></p>
     </div>
     <div class="source" popover id="source-ensemble-reviewer-caught">
       <p>Five changes with a planted defect, each shown to the reviewer six times over two checks. It sent back every one and named the defect.</p>
@@ -342,8 +351,8 @@
       <p class="source__foot"><span>Counted again on December 26, 2026</span> <a href="https://github.com/0vertrained/Ensemble/blob/main/packages/core/test/resume.test.ts">The tests</a></p>
     </div>
     <div class="source" popover id="source-ensemble-ready">
-      <p>The benchmark’s jobs: 27 real changes to ten public projects, and ten written for it.</p>
-      <p class="source__foot"><span>December 2026</span> <a href="https://github.com/0vertrained/Ensemble/tree/main/benchmarks">The jobs</a></p>
+      <p>The benchmark’s jobs done with Claude Haiku 5.5, each solved in its last run: 27 real changes to ten public projects, and seven written for it. Three more are waiting.</p>
+      <p class="source__foot"><span>December 25 to 27, 2026</span> <a href="../../ensemble/results/">Every benchmark so far</a></p>
     </div>
     </main>
 

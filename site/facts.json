@@ -61,7 +61,7 @@
   "ensemble.limit": {
     "value": "200",
     "is": "A change longer than this, its tests not counted, goes to the team whatever the agent says.",
-    "limit": "It is a guess. None of the 40 changes made to these jobs on December 25 came to 100 lines.",
+    "limit": "It is a guess. No change to one of the benchmark’s jobs has come to 100 lines so far.",
     "link": [
       "How the hand-over works",
       "https://github.com/0vertrained/Ensemble#how-it-works"
@@ -85,10 +85,32 @@
       "https://0vertrained.github.io/ensemble/#run-recorded-3"
     ]
   },
+  "ensemble.public": {
+    "value": [
+      "27 of 27",
+      "all 27"
+    ],
+    "is": "Every real change in the benchmark, from ten public projects, done in one run: 26 by one agent and a reviewer, one by the team. All 55 hidden checks passed.",
+    "when": "December 27, 2026",
+    "limit": "Each job was done once. Earlier that day two of them had failed, and what they showed was fixed in the harness before this run.",
+    "link": [
+      "The report",
+      "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261227-052519-benchmark11/summary.txt"
+    ]
+  },
+  "ensemble.public.cost": {
+    "value": "$0.62",
+    "is": "What the 27 jobs cost: 240 calls to Claude Haiku 5.5 and 3,629,065 tokens, at list price. The one that went to the team took a third of it.",
+    "when": "December 27, 2026",
+    "link": [
+      "The ledger",
+      "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261227-052519-benchmark11/switchyard.json"
+    ]
+  },
   "ensemble.false-success": {
-    "value": "0 of 51",
-    "is": "Runs the team called a success that a hidden check then failed, in every benchmark so far.",
-    "when": "November 10 to December 26, 2026",
+    "value": "0 of 94",
+    "is": "Runs it called a success that a hidden check then failed, in every benchmark so far.",
+    "when": "November 10 to December 27, 2026",
     "limit": "The hidden checks can miss a fault too.",
     "link": [
       "Every benchmark so far",
@@ -135,12 +157,12 @@
     ]
   },
   "ensemble.ready": {
-    "value": "37",
-    "is": "The benchmark’s jobs: 27 real changes to ten public projects, and ten written for it.",
-    "when": "December 2026",
+    "value": "34",
+    "is": "The benchmark’s jobs done with Claude Haiku 5.5, each solved in its last run: 27 real changes to ten public projects, and seven written for it. Three more are waiting.",
+    "when": "December 25 to 27, 2026",
     "link": [
-      "The jobs",
-      "https://github.com/0vertrained/Ensemble/tree/main/benchmarks"
+      "Every benchmark so far",
+      "https://0vertrained.github.io/ensemble/results/"
     ]
   },
   "caduceus.clean": {
