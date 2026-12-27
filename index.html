@@ -43,9 +43,26 @@
   <script>
     // The page opens in the colours of the hour in Santa Fe; day.js takes over from there.
     (function (html) {
-      html.classList.add("js");
       var hour = Number(new Intl.DateTimeFormat("en-GB", { timeZone: "America/Denver", hour: "2-digit" }).format(new Date()));
       if (hour < 7 || hour > 17) html.classList.add("dark", "sky-dark");
+    })(document.documentElement);
+    // From one page of the site to the next, the old one stays in view until this one's light is drawn (day.js).
+    (function (html) {
+      var shown = "::view-transition-new(root)", drawn = false;
+      html.classList.add("js");
+      window.arrive = function () { drawn = true; };
+      addEventListener("pagereveal", function (event) {
+        if (event.viewTransition && !drawn) event.viewTransition.ready.then(function () {
+          var wait = html.animate({ opacity: [0, 0] }, { duration: 1600, pseudoElement: shown, fill: "forwards" });
+          window.arrive = function () {
+            window.arrive = function () {};
+            html.animate({ opacity: [0, 1] }, { duration: 340, easing: "ease-out", pseudoElement: shown, fill: "forwards" });
+            wait.cancel();
+          };
+          if (drawn) window.arrive();
+          wait.finished.then(window.arrive, function () {});
+        }, function () {});
+      });
     })(document.documentElement);
   </script>
   <noscript><style>video[data-play] { display: none }</style></noscript>
@@ -60,12 +77,12 @@
       <nav class="path" data-path aria-label="On this page">
         <svg class="path__line" viewBox="0 0 720 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="" vector-effect="non-scaling-stroke"></polyline></svg>
         <ul class="path__stops">
-          <li><a href="#ensemble"><b translate="no">Ensemble</b> <span>AI agent team</span></a></li>
-          <li><a href="#caduceus"><b translate="no">Caduceus</b> <span>Insurance approvals</span></a></li>
-          <li><a href="#switchyard"><b translate="no">Switchyard</b> <span>LLM gateway</span></a></li>
-          <li><a href="#experience"><b>Experience</b> <span>Bank and hospital</span></a></li>
-          <li><a href="#more"><b>More</b> <span>Training app, robots</span></a></li>
-          <li><a href="#about"><b>About</b> <span>And how to reach me</span></a></li>
+          <li><a href="#ensemble" data-at="2026-12-26T02:10:00-07:00"><b translate="no">Ensemble</b> <span>AI agent team</span></a></li>
+          <li><a href="#caduceus" data-at="2026-12-26T10:40:00-07:00"><b translate="no">Caduceus</b> <span>Insurance approvals</span></a></li>
+          <li><a href="#switchyard" data-at="2026-12-26T12:00:00-07:00"><b translate="no">Switchyard</b> <span>LLM gateway</span></a></li>
+          <li><a href="#experience" data-at="2026-12-26T16:18:00-07:00"><b>Experience</b> <span>Bank and hospital</span></a></li>
+          <li><a href="#more" data-at="2026-12-26T20:49:00-07:00"><b>More</b> <span>Training app, robots</span></a></li>
+          <li><a href="#about" data-at="2026-12-27T07:32:00-07:00"><b>About</b> <span>And how to reach me</span></a></li>
         </ul>
         <span class="path__sun" data-sun aria-hidden="true" hidden></span>
       </nav>

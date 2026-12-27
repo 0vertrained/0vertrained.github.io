@@ -191,6 +191,30 @@ a:hover {
   transform: none;
 }
 
+/* ---------- From one page of the site to the next ---------- */
+
+/* The old page stays in view until the new one's light is drawn, and gives way to it (the script in the page's head). */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  opacity: 0;
+}
+
+.carried .stage,
+.carried .front {
+  transition: none;
+}
+
 /* ---------- The picture, and the page over it ---------- */
 
 .day {

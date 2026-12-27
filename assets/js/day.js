@@ -6,6 +6,10 @@
 // Between scenes the wall also goes down a little, as far as it stands in the opening, so there is sky to look at
 // while the hours pass, and comes up again under the next word.
 //
+// A case study is the same day at one of its hours: it opens as its scene on the front page rests, the wall comes up
+// to the links as the reading begins, and the way out runs the hours to the next project, whose scene rests with the
+// wall down, as that project's own page opens.
+//
 // scene.js draws the picture. This decides what is in it: where the page stands, what time that makes it, which
 // letters are up, which screens are near enough to light the wall. The page itself is plain HTML over a canvas
 // that sticks near the top of the window (day.css); where the picture can't be drawn, stills take its place.
@@ -19,6 +23,7 @@ const REACH = 39.9; // degrees across the photographs of the land
 const HOUR = 3600000;
 const EVEN = 0.179; // the luminance that black and white text stand out from equally
 const root = document.documentElement;
+const study = root.classList.contains("study"); // a case study, and not the front page
 const query = new URLSearchParams(location.search);
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -77,12 +82,22 @@ function wireLinks() {
   document.querySelector("[data-menu-open]").addEventListener("click", () => menu.showModal());
   document.querySelector("[data-menu-close]").addEventListener("click", () => menu.close());
   document.addEventListener("click", (event) => {
-    const a = event.target.closest?.('a[href^="#"]');
-    if (!a || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey) return;
-    if (menu.open) menu.close();
-    if (go?.(a.hash.slice(1))) event.preventDefault();
+    const a = event.target.closest?.("a[href]");
+    if (!a || event.defaultPrevented || event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (a.getAttribute("href").startsWith("#")) {
+      if (menu.open) menu.close();
+      if (go?.(a.hash.slice(1))) event.preventDefault();
+    } else if (go && !calm.matches && a.origin === location.origin && /^\/(work\/[a-z]+\/)?$/.test(a.pathname)) {
+      // To another page of the day: the words go at once, and the light stays until that page takes it over.
+      menu.close();
+      setAway(true);
+      setTimeout(() => setAway(false), 4000);
+    }
   });
+  addEventListener("pageshow", () => setAway(false));
 }
+
+const setAway = (away) => document.querySelector("[data-page]").classList.toggle("page--away", away);
 
 async function start() {
   let raf = 0;
@@ -102,12 +117,14 @@ async function start() {
     wall: section.querySelector(".wall"),
     id: i ? section.querySelector(".wall").id : section.id,
     word: section.dataset.word,
-    date: i ? new Date(section.dataset.at) : null, // the opening's hour is whatever it is
+    date: section.dataset.at ? new Date(section.dataset.at) : null, // none: it is the hour it really is
     pan: Number(section.dataset.pan),
+    down: section.hasAttribute("data-down"), // rests with the wall down, as a page opens
     from: 0, // scrolled this far, the scene has arrived
     to: 0, // and this far, it is leaving
   }));
   const last = scenes.length - 1;
+  const dateOf = (i) => scenes[i].date ?? now();
 
   // What the light dresses, and how each looked before, to go back to if the picture has to be given up.
   const bar = document.querySelector("[data-top]");
@@ -134,7 +151,8 @@ async function start() {
     const dock = parseFloat(style.height);
     const rest = parseFloat(style.borderTopWidth);
     const tall = parseFloat(style.borderLeftWidth);
-    return { width: root.clientWidth, view: innerHeight, tall, parapet, dock, rest, rise: parapet - dock };
+    // A word stands in the sky over the wall where the wall rests: docked on the front page, down on a case study.
+    return { width: root.clientWidth, view: innerHeight, tall, parapet, dock, rest, rise: parapet - dock, stand: study ? parapet : dock };
   }
 
   /** Where each scene arrives and leaves, down the page. */
@@ -143,11 +161,11 @@ async function start() {
     const top = day.getBoundingClientRect().top;
     scenes.forEach((s, i) => {
       const box = s.wall.getBoundingClientRect();
-      const rest = box.top - top - size.rest;
+      const rest = box.top - top - size.rest - (s.down ? size.rise : 0);
       const bottom = box.bottom - top;
       s.rest = i ? rest : 0;
       s.from = i ? rest - size.view * 0.09 : 0;
-      s.to = Math.max(s.rest + size.view * 0.05, bottom - size.view * (i ? 0.74 : 0.58));
+      s.to = Math.max(s.rest + size.view * 0.05, bottom - size.view * (study ? 0.5 : i ? 0.74 : 0.58));
     });
     for (let i = 0; i < last; i++) scenes[i].to = Math.min(scenes[i].to, scenes[i + 1].from - size.view * 0.3);
     scenes[last].to = Infinity;
@@ -165,25 +183,25 @@ async function start() {
 
   function fit() {
     size = measure();
-    const { width, tall, rise, dock } = size;
+    const { width, tall, rise, stand } = size;
     const height = Math.round(tall + rise);
     const small = matchMedia("(pointer: coarse)").matches;
     const ratio = Math.min(devicePixelRatio || 1, 2, Math.sqrt((small ? 3.2e6 : 5.2e6) / (width * height)));
     const links = bar.getBoundingClientRect().height;
     // The range should stand clear between the links and the wall, and the view should not run off the photographs.
     const narrowest = clamp(20 + ((width - 390) * 14) / 1050, 20, 34);
-    const scale = Math.max(width / REACH, Math.min((dock - links) / PEAK, width / narrowest));
+    const scale = Math.max(width / REACH, Math.min((stand - links) / PEAK, width / narrowest));
     size.scale = scale;
     size.ratio = ratio;
     size.height = height;
     size.swing = (REACH + 0.1 - width / scale) / 2; // how far the view can turn to either side
     // Where a wide, low window would have the range up among the links, its foot goes down behind the wall.
-    size.sink = Math.max(0, PEAK * scale - (dock - links));
+    size.sink = Math.max(0, PEAK * scale - (stand - links));
     // The opening shows more of the land, down to the town, if there is the height for it.
     size.lift = Math.min(size.rise * 0.52, scale * 3.1, size.parapet - links - PEAK * scale);
     size.caps = {
       open: Math.min(width * (width < 768 ? 0.2 : 0.118), (size.parapet - links - 12) / ABOVE),
-      rest: Math.min(Math.max(33, width * 0.057), ((dock - links) * 0.5) / ABOVE),
+      rest: Math.min(Math.max(33, width * 0.057), ((stand - links) * 0.5) / ABOVE),
     };
     scene.resize({
       width: Math.round(width * ratio),
@@ -202,8 +220,8 @@ async function start() {
   }
 
   const castAs = (i) => ({
-    cap: (i ? size.caps.rest : size.caps.open) * size.ratio,
-    maxWidth: size.width * (size.width < 768 ? 0.86 : i ? 0.75 : 0.62) * size.ratio,
+    cap: (i || study ? size.caps.rest : size.caps.open) * size.ratio,
+    maxWidth: size.width * (size.width < 768 ? 0.86 : i || study ? 0.75 : 0.62) * size.ratio,
   });
 
   /** Has the words cast one after another, each when the page has a moment, beginning after scene `i`. */
@@ -263,8 +281,8 @@ async function start() {
     liveAt = live.getTime();
     // From the hour it is now to the first scene's night: tonight's, or last night's, and in the dark of it over
     // to the night the page's day begins.
-    courses[0] = course(liveAt, nightNear(live, scenes[1].date));
-    for (let i = 1; i < last && !courses[i]; i++) courses[i] = course(scenes[i].date.getTime(), scenes[i + 1].date.getTime());
+    if (!scenes[0].date) courses[0] = course(liveAt, nightNear(live, scenes[1].date));
+    for (let i = 0; i < last; i++) courses[i] ??= course(scenes[i].date.getTime(), scenes[i + 1].date.getTime());
   }
 
   /**
@@ -273,7 +291,7 @@ async function start() {
    */
   function lightAtPlace({ i, u }) {
     if (!u) {
-      const date = i ? scenes[i].date : now();
+      const date = dateOf(i);
       const lit = lightingAt(date);
       return { date, lit, land: landFor(lit, true) };
     }
@@ -281,7 +299,7 @@ async function start() {
     let lit = lightingAt(date);
     let land = landFor(lit);
     if (u < 0.2) land = blend(landFor(lit, true), land, smooth(0, 0.2, u));
-    if (!i && u > 0.6) {
+    if (!scenes[i].date && u > 0.6) {
       const t = smooth(0.6, 1, u);
       const next = lightingAt(scenes[1].date);
       lit = mixLighting(lit, next, t);
@@ -307,6 +325,9 @@ async function start() {
     if (!u) return { index: i, up: 1 };
     return u < 0.5 ? { index: i, up: 1 - smooth(0.02, 0.47, u) } : { index: i + 1, up: smooth(0.53, 0.98, u) };
   }
+
+  /** On a case study the word has no room once the wall has come up to the links, and goes down as it does. */
+  const roomFor = (index, y) => (study && !index ? 1 - smooth(0.1, 0.92, size.rise ? y / size.rise : 1) : 1);
 
   /* ----- The land's photographs ----- */
 
@@ -349,7 +370,7 @@ async function start() {
 
   /** The photograph a scene rests on, at full size. */
   function photographScene(i) {
-    const { sun } = lightingAt(i ? scenes[i].date : now());
+    const { sun } = lightingAt(dateOf(i));
     return Promise.all(photographsFor(sun, { still: true }).map(([name]) => photograph(name, true)));
   }
 
@@ -367,7 +388,7 @@ async function start() {
   const lamps = [...page.querySelectorAll("[data-lamp]")].map((figure) => ({
     figure,
     frame: figure.querySelector(".hung__frame"),
-    media: figure.querySelector("video, img"),
+    media: figure.querySelector("[data-lamp-of], video, img"),
     strength: Number(figure.dataset.lamp),
     tint: null,
     level: 1,
@@ -380,7 +401,7 @@ async function start() {
   /** The colour a screen throws, from what is on it. */
   function look(lamp) {
     const { media } = lamp;
-    const here = media.tagName === "VIDEO" ? media.readyState >= 2 : media.complete && media.naturalWidth;
+    const here = media.tagName === "VIDEO" ? media.readyState >= 2 : media.tagName === "CANVAS" ? media.width : media.complete && media.naturalWidth;
     if (!here) return false;
     sampler.drawImage(media, 0, 0, 16, 10);
     const { data } = sampler.getImageData(0, 0, 16, 10);
@@ -454,7 +475,7 @@ async function start() {
       const lit = lightingAt(date);
       light = { date, lit, land: landFor(lit) };
     } else light = { date: e < 0.5 ? cut.from.date : to.date, lit: mixLighting(cut.from.lit, to.lit, e), land: blend(cut.from.land, to.land, e) };
-    let word = { index: to.index, up: to.up };
+    let word = { index: to.index, up: calm.matches ? to.up : lerp(cut.from.up, to.up, smooth(0.45, 1, t)) };
     if (cut.from.index !== to.index) {
       if (calm.matches) word = e < 0.5 ? { index: cut.from.index, up: cut.from.up } : word;
       else word = t < 0.45 ? { index: cut.from.index, up: cut.from.up * (1 - smooth(0, 0.42, t)) } : { index: to.index, up: to.up * smooth(0.48, 1, t) };
@@ -546,14 +567,17 @@ async function start() {
   }
 
   function render(picture, y, moving) {
-    const { lit, land, place, index, up, pan } = picture;
+    const { lit, land, place, index, pan } = picture;
+    const up = picture.up * roomFor(index, y);
     const { ratio, height, parapet, rise, lift, sink, swing } = size;
     // How far the wall stands below its place in a scene: in the opening the page itself brings it up, and between
-    // scenes it goes down and comes back.
-    const lowered = Math.max(rise - y, cut || calm.matches ? 0 : rise * Math.sin(Math.PI * place.u) ** 2);
+    // scenes it goes down and comes back, or stays there where the next one rests with it down.
+    const between = cut || calm.matches ? Number(scenes[place.i].down) : scenes[Math.min(place.i + 1, last)].down && place.u ? smooth(0, 1, place.u) : place.u ? Math.sin(Math.PI * place.u) ** 2 : Number(scenes[place.i].down);
+    const lowered = Math.max(rise - y, rise * between);
     const down = lowered - Math.max(rise - y, 0);
-    // In the stage's own pixels, where the parapet never moves. The land moves about half as far as the wall.
-    const horizon = lerp(parapet + 3 + sink, parapet - lift, rise ? lowered / rise : 0);
+    // In the stage's own pixels, where the parapet never moves. The land moves about half as far as the wall; on a
+    // case study it stays where it is, and the wall comes up in front of it.
+    const horizon = study ? parapet + 3 + sink + rise - lowered : lerp(parapet + 3 + sink, parapet - lift, rise ? lowered / rise : 0);
     const stageTop = lowered - rise;
     lastHorizon = horizon;
     const { wall, wallLight, skyLight } = surfaces(lit);
@@ -712,7 +736,7 @@ async function start() {
 
     const text = `Santa Fe, ${timeOf(date)}`;
     if (clockText.textContent !== text) clockText.textContent = text;
-    markPath(place, lit);
+    markPath(place, lit, date);
   }
 
   // What borders on the page: a phone's bars take the sky's colour, and so does what shows when the page is pulled
@@ -734,42 +758,68 @@ async function start() {
   const path = document.querySelector("[data-path]");
   const sun = path.querySelector("[data-sun]");
   const stops = [...path.querySelectorAll(".path__stops a")];
+  const hours = stops.map((a) => new Date(a.dataset.at)); // the hour of each, the same on every page
   const linksHere = [...document.querySelectorAll(".path__stops a, .menu__stops a")];
-  const across = (i) => (i ? (i - 0.5) / last : 0);
+  const across = (stop) => (stop ? (stop - 0.5) / stops.length : 0);
   const pathSize = { width: 0, height: 0 };
   const heightOf = (elevation) => 18 - (elevation > 0 ? elevation * 0.4 : elevation * 0.075); // of 60
+
+  // From the hour it is now to the first stop, and on from each to the next.
+  let route = null;
+  let routedAt = 0;
+  function setRoute() {
+    const live = now();
+    if (route && Math.abs(live - routedAt) < 60000) return;
+    routedAt = live.getTime();
+    route = [course(routedAt, nightNear(live, hours[0])), ...(route?.slice(1) ?? hours.slice(1).map((hour, k) => course(hours[k].getTime(), hour.getTime())))];
+  }
 
   function drawPath() {
     pathSize.width = path.offsetWidth;
     pathSize.height = path.offsetHeight;
     if (!pathSize.width) return;
-    setCourses();
+    setRoute();
     const points = [];
     const mark = (x, date) => points.push(`${(x * 720).toFixed(1)},${heightOf(lightingAt(date).sun.elevation).toFixed(1)}`);
-    for (let i = 0; i < last; i++) {
-      for (let u = 0; u < 1; u += 0.04) mark(lerp(across(i), across(i + 1), u), courses[i](u));
-    }
-    const end = scenes[last].date.getTime();
-    for (let u = 0; u <= 1; u += 0.1) mark(lerp(across(last), 1, u), new Date(end + u * 0.9 * HOUR));
+    route.forEach((leg, k) => {
+      for (let u = 0; u < 1; u += 0.04) mark(lerp(across(k), across(k + 1), u), leg(u));
+    });
+    const end = hours.at(-1).getTime();
+    for (let u = 0; u <= 1; u += 0.1) mark(lerp(across(stops.length), 1, u), new Date(end + u * 0.9 * HOUR));
     path.querySelector("polyline").setAttribute("points", points.join(" "));
-    stops.forEach((a, k) => a.style.setProperty("--y", ((heightOf(lightingAt(scenes[k + 1].date).sun.elevation) / 60) * 100).toFixed(1)));
+    stops.forEach((a, k) => a.style.setProperty("--y", ((heightOf(lightingAt(hours[k]).sun.elevation) / 60) * 100).toFixed(1)));
     sun.hidden = false;
   }
 
-  function markPath({ i, u }, lit) {
-    const here = scenes[u < 0.5 ? i : i + 1].id;
-    for (const a of linksHere) {
-      const on = a.hash === `#${here}`;
-      if (on !== a.hasAttribute("aria-current")) on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+  /** Where an hour of the page's day is along the path. */
+  function whereOn(date) {
+    let k = 0;
+    while (k < hours.length - 2 && date >= hours[k + 1]) k++;
+    let [from, to] = [0, 1];
+    for (let n = 0; n < 12; n++) {
+      const middle = (from + to) / 2;
+      if (route[k + 1](middle) < date) from = middle;
+      else to = middle;
+    }
+    return lerp(across(k + 1), across(k + 2), (from + to) / 2);
+  }
+
+  function markPath({ i, u }, lit, date) {
+    if (!study) {
+      const here = scenes[u < 0.5 ? i : i + 1].id;
+      for (const a of linksHere) {
+        const on = a.hash === `#${here}`;
+        if (on !== a.hasAttribute("aria-current")) on ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current");
+      }
     }
     if (sun.hidden || !pathSize.width) return;
-    const x = u ? lerp(across(i), across(i + 1), u) : across(i);
+    const x = study ? whereOn(date) : u ? lerp(across(i), across(i + 1), u) : across(i);
     sun.style.transform = `translate(${(x * pathSize.width).toFixed(1)}px, ${((heightOf(lit.sun.elevation) / 60) * pathSize.height).toFixed(1)}px)`;
     sun.dataset.down = String(lit.sun.elevation < -0.8);
   }
 
-  // The sun can be taken along its path, and takes the page with it.
-  sun.addEventListener("pointerdown", (event) => {
+  // The sun can be taken along its path, and takes the page with it. On a case study it only shows the hour.
+  if (!study) sun.addEventListener("pointerdown", (event) => {
     dragging = true;
     sun.setPointerCapture(event.pointerId);
   });
@@ -810,6 +860,29 @@ async function start() {
     return true;
   };
 
+  /* ----- From one page of the site to the next ----- */
+
+  /** Leaves word of the light for the page that comes after this one. */
+  function handOver() {
+    if (!current) return;
+    try {
+      sessionStorage.setItem("light", JSON.stringify({ left: Date.now(), date: current.date.getTime(), pan: current.pan, word: current.up > 0.9 ? scenes[current.index].word : "" }));
+    } catch {
+      // The next page opens by itself, then.
+    }
+  }
+
+  /** The light of the page before, if this one follows straight from it. */
+  function takeOver() {
+    try {
+      const left = JSON.parse(sessionStorage.getItem("light"));
+      sessionStorage.removeItem("light");
+      return left && Date.now() - left.left < 8000 ? left : null;
+    } catch {
+      return null;
+    }
+  }
+
   /* ----- Running it ----- */
 
   try {
@@ -841,12 +914,24 @@ async function start() {
   coarse = clamp(Math.sqrt(Math.max(0, timed(1) - took) / 11), 1, 3);
   signature = "";
 
-  if (scrollY < 4 && !calm.matches && !query.has("still")) {
-    const live = now().getTime();
-    opening = { started: performance.now() + 60, milliseconds: 1900, course: course(live - 1.1 * HOUR, live) };
+  const left = calm.matches || query.has("still") ? null : takeOver();
+  if (left) {
+    // From another page of the site: the light starts as it was there, and runs to this page's hour.
+    const here = compose(placeAt(scrollY));
+    landOn = landSince ? 1 : 0;
+    if (left.word !== scenes[here.index].word || Math.abs(left.date - here.date) > 60000) {
+      const lit = lightingAt(new Date(left.date));
+      current = { ...here, date: new Date(left.date), lit, land: landFor(lit, true), pan: left.pan, up: 0 };
+      beginCut(performance.now() + 120, 1500);
+    }
+  } else if (scrollY < 4 && !calm.matches && !query.has("still")) {
+    const live = dateOf(0).getTime();
+    opening = { started: performance.now() + 60, milliseconds: study ? 1500 : 1900, course: course(live - 1.1 * HOUR, live) };
   } else if (landSince) landOn = 1;
+  root.classList.toggle("carried", Boolean(left));
   root.classList.add("drawn");
   running = true;
+  window.arrive?.();
   trackToggle.hidden = false;
   try {
     if (localStorage.getItem("blob-tracking") === "on") track(true);
@@ -857,8 +942,9 @@ async function start() {
 
   addEventListener("scroll", wake, { passive: true });
   setInterval(() => {
-    if (!document.hidden && placeAt(scrollY).i === 0) wake();
+    if (!document.hidden && !scenes[0].date && placeAt(scrollY).i === 0) wake();
   }, 20000);
+  addEventListener("pagehide", handOver);
   stage.addEventListener("webglcontextlost", () => giveUp("the graphics card went away"));
 
   const shapeOf = ({ width, tall, dock, parapet }) => [width, tall, dock, parapet, devicePixelRatio * 100].map(Math.round).join();
@@ -896,6 +982,7 @@ async function start() {
 
   function giveUp(why) {
     console.info(`Showing stills instead of the live light: ${why}`);
+    window.arrive?.();
     running = false;
     cancelAnimationFrame(raf);
     go = null;
