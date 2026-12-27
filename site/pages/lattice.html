@@ -1,0 +1,138 @@
+---
+{
+  "scene": "lattice",
+  "stop": "more",
+  "next": "overtrained",
+  "sky": "#0d1530",
+  "title": "Lattice: robot missions that survive a blocked aisle and a change of robot, by Rami Martinez",
+  "description": "Lattice plans missions for robots that aren’t alike and watches over them. When an aisle closes it keeps what is done, plans the rest again, changes robots if it has to, and moves nothing until a person approves it.",
+  "share": "share/lattice.jpg",
+  "shareTitle": "The robot is blocked. The mission isn’t.",
+  "shareLine": "Lattice, by Rami Martinez: it keeps a robot’s mission going when the plan breaks, and moves nothing without a person’s yes.",
+  "shareAlt": "Lattice, which keeps a robot’s mission going when an aisle closes or the robot has to change, by Rami Martinez",
+  "styles": ["floor.css"]
+}
+---
+          <header class="lead">
+            <h1 id="title"><span class="said">Lattice. </span>The robot is blocked. The mission isn’t.</h1>
+            <div class="lead__words">
+              <p class="lede"><span translate="no">Lattice</span> plans missions for robots that aren’t alike, and watches over them. When an aisle closes, it keeps what’s done and plans the rest again. When the next stretch needs other legs, it changes the robot. <strong>Nothing moves until a person approves it.</strong> Here, that’s you.</p>
+              <div class="acts">
+                <a class="button button--main" href="../../lattice/#adaptive">Take the guided tour</a>
+                <a class="button" href="https://github.com/0vertrained/Lattice">Read the code</a>
+              </div>
+            </div>
+            <figure class="lead__show floor" data-floor data-lamp="0.05" aria-labelledby="floor-title">
+              <p class="floor__title" id="floor-title">One mission: photograph both signs</p>
+              <div class="floor__stage">
+                <div class="floor__window hung__frame">
+                  <picture><source media="(max-width: 47.99rem)" srcset="../../assets/img/lattice/hall-narrow.webp" width="780" height="650"><img data-lamp-of src="../../assets/img/lattice/hall.webp" width="1284" height="872" alt="A warehouse at night, seen from above and lit by a small robot’s lamp. A striped barrier stands in front of the robot and throws its shadow over the aisle behind it. A dotted line leads round the barrier to a four-legged robot, which waits at the foot of three low steps. There’s a red sign on the wall by the first robot, and another at the top of the steps."></picture>
+                  <canvas data-hall aria-hidden="true"></canvas>
+                </div>
+                <div class="floor__plate" data-caption>
+                  <p data-said aria-live="polite">The rover’s laser has found the aisle closed, and the rover has stopped. Lattice has planned a way round, and waits for somebody to approve it.</p>
+                  <button class="button button--main" type="button" data-act aria-disabled="true">The rover sets out</button>
+                </div>
+              </div>
+              <div class="floor__deck">
+                <div role="group" aria-label="Aisles that are closed">
+                  <span aria-hidden="true">Close<i> an aisle, and it plans again</i>:</span>
+                  <button type="button" data-close="bay_to_transfer" aria-pressed="true">Direct aisle</button>
+                  <button type="button" data-close="west_bypass_to_transfer" aria-pressed="false">West aisle</button>
+                  <button type="button" data-close="stairs_to_upper" aria-pressed="false">Stairs</button>
+                </div>
+                <button type="button" data-leave>Take the quadruped away</button>
+              </div>
+              <figcaption class="floor__foot">Each plan is made here, by <a href="https://github.com/0vertrained/Lattice/blob/main/crates/lattice-domain/src/navigation.rs">Lattice’s own planner</a>, its Rust compiled for this page. The robots take the paths they took in the simulator, sped up, and are drawn larger than they are.</figcaption>
+            </figure>
+          </header>
+
+          <section class="part">
+            <div class="part__said">
+              <h2>Robots can steer. Who keeps the mission?</h2>
+              <p>A good robot finds its own way round a box. But one that comes to a staircase on wheels, or drops off the network halfway, leaves questions behind. What is done, what is left, who may take over, and is the first one really standing still? I built the part that can answer. The robots do the driving. Lattice holds the plan, the photos, the orders it has signed, and the yes that each change needs.</p>
+            </div>
+            <dl class="made">
+              <div><dt>Made by</dt><dd>Me, alone, in November 2026</dd></div>
+              <div><dt>Made with</dt><dd>Rust, PostgreSQL, React, C++, ROS&nbsp;2, Python, Gazebo and MuJoCo</dd></div>
+              <div><dt>Where it runs</dt><dd>In simulation. No real robot has run it yet</dd></div>
+              <div><dt>Where it is</dt><dd>Working, with a control center <a href="https://lattice-robotics.netlify.app/">online</a>. The <a href="https://github.com/0vertrained/Lattice">code</a> is open source</dd></div>
+            </dl>
+          </section>
+
+          <section class="part">
+            <h2>Every run is on record, second by second.</h2>
+            <figure class="part__show hung hung--lit" data-lamp="0.06">
+              <div class="hung__frame">
+                <video controls muted loop playsinline preload="none" width="1280" height="800" data-play data-poster="../../assets/img/lattice/tour-dark.webp" aria-label="The opening of the guided tour: a warehouse plan, the aisle found closed, and the detour">
+                  <source src="../../assets/video/lattice-tour-dark.mp4" type="video/mp4">
+                </video>
+                <noscript><a href="../../assets/video/lattice-tour-dark.mp4"><img src="../../assets/img/lattice/tour-dark.webp" width="1280" height="800" loading="lazy" alt="Play the recording: the opening of the guided tour, with a warehouse plan, the aisle found closed, and the detour"></a></noscript>
+              </div>
+              <figcaption class="hung__foot"><span>The tour plays back three of them: the closed aisle, the stairs, and a second rover that takes over from the first. <span data-taken hidden>This is the tour itself: <a href="../../lattice/#adaptive">open it in a page of its own</a>.</span></span> <span class="hung__acts"><button type="button" data-play-toggle hidden>Pause</button> <button class="button button--main" type="button" data-take="../../lattice/#adaptive" data-title="The guided tour of Lattice, with three recorded runs" hidden>Take the tour here</button></span></figcaption>
+            </figure>
+          </section>
+
+          <section class="part">
+            <h2>Three decisions</h2>
+            <ul class="choices">
+              <li>
+                <h3>A search picks the route, not a model.</h3>
+                <p><b>Why</b> It wants the fewest changes of robot, and then the shortest way. The same floor gets the same answer every time, so I could test it case by case, and when it refuses it says why. A model only turns a sentence into a mission, and a person approves that, too.</p>
+                <p><b>What it cost</b> It knows the places on its map and nothing else. Where the map has no aisle, there’s no shortcut.</p>
+              </li>
+              <li>
+                <h3>The old order has to run out first.</h3>
+                <p><b>Why</b> A robot that has gone silent may still be driving. So nobody can approve another route, or another robot, before the last order has expired. That way two robots never hold the same mission.</p>
+                <p><b>What it cost</b> Time. The detour was planned in [[35 ms|lattice.detour]] and had to wait [[46.8 seconds|lattice.hold]] for its approval.</p>
+              </li>
+              <li>
+                <h3>The robot stops by itself.</h3>
+                <p><b>Why</b> It has to hear from the core all the time, and brakes when it doesn’t. I cut the core off in the middle of a drive. The rover stood still after [[0.34 s|lattice.stop]] and rolled on for [[1.8 cm|lattice.drift]]. It didn’t start again until I had approved it.</p>
+                <p><b>What it cost</b> A short gap in the network stops a healthy robot, too.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="part">
+            <div class="part__told">
+              <h2>What went wrong: the&nbsp;sign was&nbsp;white.</h2>
+              <p>The detector looks for red octagons, and in its tests it had found nearly all of them. In front of the first sign in the simulator it found nothing. Lattice had kept the failed inspection with its photo, and the photo showed why. The simulator had left the paint off, and the sign was white.</p>
+              <p>I could have lowered the threshold until the test passed. I repaired the sign instead. A detector that calls a white shape a red sign would have hidden the fault, and the next one.</p>
+            </div>
+            <figure class="hung eyes">
+              <div class="eyes__two">
+                <img src="../../lattice/demo/adaptive-observation-1.jpg" width="320" height="240" loading="lazy" decoding="async" alt="The rover’s photo: a dark red octagon on a gray wall, with a green box around it and a score of 0.99.">
+                <img src="../../lattice/demo/adaptive-observation-2.jpg" width="320" height="240" loading="lazy" decoding="async" alt="The quadruped’s photo: a bright red octagon on a white post in the dark, with a green box around it and a score of 1.00.">
+              </div>
+              <figcaption class="hung__foot">The two photos of the mission above, with the sign repaired. The rover took the first and the quadruped the second.</figcaption>
+            </figure>
+          </section>
+
+          <section class="part" id="lattice-checked">
+            <h2>What I measured. Every dot is one case.</h2>
+            <ul class="counts">
+              <li><strong>[[30 of 30|lattice.planner]]</strong><p>questions to the planner that got the right answer. In {{plain 20}} of them that was a refusal.</p>{{dots 30 across 30}}</li>
+              <li><strong>[[3 of 3|lattice.missions]]</strong><p>missions in the simulator that ended with both signs photographed. Two of them needed a detour.</p>{{dots 3}}</li>
+              <li><strong>[[24 of 24|lattice.unclear]]</strong><p>unclear or unsafe requests that were refused, or answered with a question.</p>{{dots 24 across 24}}</li>
+              <li><strong>[[9 of 12|lattice.clear]]</strong><p>clear requests that were understood. None of the other three became a wrong order.</p>{{dots 12 3}}</li>
+              <li><strong>[[595 of 600|lattice.signs]]</strong><p>drawn shapes that the detector told apart.</p>{{dots 600 5 across 60}}</li>
+            </ul>
+            <details class="all">
+              <summary>Every measurement, with its source</summary>
+              {{facts lattice.planner lattice.missions lattice.hold lattice.detour lattice.stop lattice.drift lattice.second lattice.unclear lattice.clear lattice.signs}}
+            </details>
+          </section>
+
+          <section class="part">
+            <div class="halves">
+              <div>
+                <h2>What this doesn’t prove</h2>
+                <p>That it works on a real floor. The two robots live in two simulators that share a map but not a world, so they couldn’t have bumped into each other. A real floor has people on it, and dust on the lens. And three missions are three missions, not a success rate.</p>
+              </div>
+              <div>
+                <h2>What comes next</h2>
+                <p>One real rover, in one real room. The part that runs on the robot speaks ROS&nbsp;2 already, as many real ones do. The brakes and the emergency stop stay the robot’s own, as they are now.</p>
+              </div>
+            </div>
+          </section>

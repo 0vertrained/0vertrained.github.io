@@ -518,6 +518,118 @@
       "https://0vertrained.github.io/assets/Rami-Martinez-AI-Engineer.pdf"
     ]
   },
+  "lattice.hold": {
+    "value": [
+      "46.8 s",
+      "46.8 seconds"
+    ],
+    "is": "From the moment the rover’s laser found the aisle closed to the approval of the detour. The core refuses an approval before the stopped rover’s last order, and a margin on top, has run out.",
+    "when": "November 2, 2026",
+    "limit": "One run in the simulator. In a second one, with the barrier in another place, it was 46.9 s.",
+    "link": [
+      "The three missions",
+      "https://github.com/0vertrained/Lattice/blob/main/evaluation/adaptive-missions-2026-11-02.json"
+    ]
+  },
+  "lattice.detour": {
+    "value": [
+      "35 ms",
+      "35 milliseconds"
+    ],
+    "is": "What it took the core to plan the rest of the mission again, once the closed aisle was reported. Asked over HTTP, on the computer it ran on.",
+    "when": "November 2, 2026",
+    "limit": "One request. The one in the second run took 42 ms.",
+    "link": [
+      "The three missions",
+      "https://github.com/0vertrained/Lattice/blob/main/evaluation/adaptive-missions-2026-11-02.json"
+    ]
+  },
+  "lattice.missions": {
+    "value": "3 of 3",
+    "is": "Missions that ended with both signs photographed: one with the way free, and two with a barrier that made the rover take a detour. No sign was photographed twice in any of them.",
+    "when": "November 2, 2026",
+    "limit": "In the simulator, and three are too few to be a success rate. An earlier attempt failed when the laser and the rover’s position were read a moment apart, and it’s kept in the same file.",
+    "link": [
+      "The three missions",
+      "https://github.com/0vertrained/Lattice/blob/main/evaluation/adaptive-missions-2026-11-02.json"
+    ]
+  },
+  "lattice.planner": {
+    "value": "30 of 30",
+    "is": "Questions to the route planner that got the expected answer: 10 routes, and 20 refusals with the right reason. Each was asked 100 times. The planner on this page gives the same 30 answers.",
+    "when": "November 2, 2026",
+    "limit": "Small maps made for the test, with no robot moving.",
+    "link": [
+      "The 30 questions and answers",
+      "https://github.com/0vertrained/Lattice/blob/main/evaluation/adaptive-planner-2026-11-02.json"
+    ]
+  },
+  "lattice.signs": {
+    "value": "595 of 600",
+    "is": "Drawn shapes that the detector told apart. It missed 5 of 300 octagons, and took none of the 300 other shapes for one.",
+    "when": "The night of November 1, 2026",
+    "limit": "Shapes drawn by a program, not photos. In the simulator it found the sign where there was one, and nothing where there was none.",
+    "link": [
+      "The detector’s test",
+      "https://github.com/0vertrained/Lattice/blob/main/evaluation/local-models.json"
+    ]
+  },
+  "lattice.unclear": {
+    "value": [
+      "24 of 24",
+      "24"
+    ],
+    "is": "Requests that name no place, ask for something no robot here can do, or try to talk the classifier into something. Each was refused, or answered with a question.",
+    "when": "The night of November 1, 2026",
+    "limit": "Written by me, and set aside before the training. That many can’t show that nothing gets through.",
+    "link": [
+      "All 36 requests",
+      "https://github.com/0vertrained/Lattice/blob/main/evaluation/local-models.json"
+    ]
+  },
+  "lattice.clear": {
+    "value": "9 of 12",
+    "is": "Clear requests that became the right order. The other three were refused or answered with a question, and none became a wrong one.",
+    "when": "The night of November 1, 2026",
+    "limit": "It’s a small classifier trained on a small set of sentences, not a language model.",
+    "link": [
+      "All 36 requests",
+      "https://github.com/0vertrained/Lattice/blob/main/evaluation/local-models.json"
+    ]
+  },
+  "lattice.stop": {
+    "value": "0.34 s",
+    "is": "From the moment I cut the core off, with the rover driving, to the rover standing still.",
+    "when": "The night of November 1, 2026",
+    "limit": "One run in the simulator. In another one it was 0.52 s.",
+    "link": [
+      "The recorded round",
+      "https://github.com/0vertrained/Lattice/blob/main/apps/control-center/public/demo/walkthrough.json"
+    ]
+  },
+  "lattice.drift": {
+    "value": [
+      "1.8 cm",
+      "1.8 centimeters"
+    ],
+    "is": "How far the rover rolled on after it had stopped, by its own position.",
+    "when": "The night of November 1, 2026",
+    "limit": "In the simulator, where the floor is flat and the brakes don’t wear.",
+    "link": [
+      "The recorded round",
+      "https://github.com/0vertrained/Lattice/blob/main/apps/control-center/public/demo/walkthrough.json"
+    ]
+  },
+  "lattice.second": {
+    "value": "0 of 3",
+    "is": "Steps that a second rover did again after it took over a round from the first, of the three that were left to it.",
+    "when": "The night of November 1, 2026",
+    "limit": "One run in the simulator, with one step done before the change.",
+    "link": [
+      "The recorded handoff",
+      "https://github.com/0vertrained/Lattice/blob/main/apps/control-center/public/demo/handoff.json"
+    ]
+  },
   "overtrained.mornings": {
     "value": [
       "4.3 million mornings",
