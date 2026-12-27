@@ -1,0 +1,318 @@
+/* The pegs of the front page (day.css), with two cords to string across them and a choice to make. */
+
+.pegs--try {
+  --cord: #9c2b1c; /* the red of a string of chiles */
+}
+
+.pegs--try .pegs__board {
+  height: min(25rem, 100svh - var(--parapet) - var(--below) - 14.5rem);
+  min-height: 17rem;
+}
+
+/* A peg that is out has fallen, and leaves its hole. */
+.pegs--try .peg::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: -0.3125rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 70%, rgb(20 26 33 / 0.62) 40%, rgb(20 26 33 / 0.3) 72%, transparent 76%);
+}
+
+.pegs--try .peg--ghost::after {
+  display: none;
+}
+
+.pegs--try .peg i {
+  transition: inset 0.16s ease;
+}
+
+.pegs--try .peg span {
+  transition: opacity 0.2s ease;
+}
+
+.pegs--try .peg--out i,
+.pegs--try .peg--out::before {
+  animation: peg-falls 0.62s cubic-bezier(0.45, 0, 0.9, 0.55) forwards;
+}
+
+.pegs--try .peg--out span {
+  color: var(--soft);
+  font-weight: 430;
+}
+
+.pegs--try .peg--old .peg__right {
+  top: -0.625rem;
+}
+
+@keyframes peg-falls {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate3d(0.75rem, 15rem, 0) rotate(110deg);
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* The model to use. */
+.pegs--live .peg--best i {
+  inset: -0.8125rem;
+  background: radial-gradient(circle at 66% 28%, #8d99a4 0 0.25rem, #5b6875 0.3125rem);
+}
+
+.pegs--live .peg--best::before {
+  inset: -0.8125rem;
+}
+
+.pegs--live .peg--pick i {
+  inset: -1.0625rem;
+  background: radial-gradient(circle at 66% 28%, #6fb5ae 0 0.3125rem, #0a6b67 0.375rem);
+}
+
+.pegs--live .peg--best:not(.peg--pick) span {
+  font-weight: 560;
+}
+
+.pegs--live .peg--pick span {
+  font-weight: 700;
+}
+
+/* On a narrow board the front page hangs this name under its peg, where a cord is strung here. */
+@container pegs (max-width: 34rem) {
+  .pegs--try .peg--deepseek .peg__up {
+    top: auto;
+    bottom: 1.125rem;
+    transform: translateX(-62%);
+  }
+}
+
+/* ---------- The cords ---------- */
+
+.cord {
+  position: absolute;
+  z-index: 1;
+  touch-action: none;
+}
+
+.cord::before {
+  content: "";
+  position: absolute;
+  background: var(--cord);
+  box-shadow: calc(var(--dx) * 0.28) calc(var(--dy) * 0.28) 0.125rem rgb(14 18 28 / var(--shade));
+}
+
+.cord::after {
+  content: "";
+  position: absolute;
+  width: 1.125rem;
+  height: 1.125rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 66% 28%, #dd7a63 0 0.1875rem, var(--cord) 0.25rem);
+  box-shadow: calc(var(--dx) * 0.4) calc(var(--dy) * 0.4) 0.1875rem rgb(14 18 28 / var(--shade));
+}
+
+.cord--held::after {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.cord--pass {
+  left: -0.25rem;
+  right: -0.75rem;
+  top: calc(var(--at, 0.65) * 100% - 1rem);
+  height: 2rem;
+  cursor: ns-resize;
+}
+
+.cord--pass::before {
+  inset: calc(50% - 1px) 0;
+}
+
+.cord--pass::after {
+  right: -0.375rem;
+  top: calc(50% - 0.5625rem);
+}
+
+.cord--cost {
+  top: -0.25rem;
+  bottom: -0.25rem;
+  left: calc(var(--at, 1) * 100% - 1rem);
+  width: 2rem;
+  cursor: ew-resize;
+}
+
+.cord--cost::before {
+  inset: 0 calc(50% - 1px);
+}
+
+.cord--cost::after {
+  left: calc(50% - 0.5625rem);
+  top: -0.5625rem;
+}
+
+/* ---------- What to set, and what is left ---------- */
+
+.pegs__deck {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.25rem 2rem;
+  margin: 2.375rem 0.75rem 0 var(--left);
+}
+
+.pegs__deck label {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.pegs__deck output {
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+}
+
+.pegs__deck input {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 2rem;
+  margin: 0;
+  accent-color: var(--cord);
+  cursor: ew-resize;
+}
+
+.pegs__left {
+  min-height: 4.5em;
+  margin: 0.5rem 0.75rem 0 var(--left);
+  font-size: 1.0625rem;
+  line-height: 1.45;
+  font-weight: 560;
+}
+
+/* Without scripts there is nothing to set, and the board is the front page's. */
+.pegs--try:not(.pegs--live) :is(.cord, .pegs__deck, .pegs__left) {
+  display: none;
+}
+
+.pegs--try:not(.pegs--live) {
+  padding-bottom: 2rem;
+}
+
+@media (max-width: 47.99rem) {
+  .pegs--try .pegs__board {
+    height: 18rem;
+  }
+
+  .pegs__deck {
+    grid-template-columns: minmax(0, 1fr);
+    margin: 0.75rem 0 0;
+  }
+
+  .pegs__left {
+    margin-inline: 0;
+  }
+}
+
+/* ---------- What the first comparison said, and what the second did ---------- */
+
+.shift {
+  display: grid;
+  gap: 0;
+}
+
+.shift__title {
+  font-weight: 650;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.shift__rows {
+  margin-top: 1.125rem;
+}
+
+.shift__rows > div {
+  display: grid;
+  grid-template-columns: minmax(0, 9.5rem) minmax(0, 1fr);
+  align-items: center;
+  min-height: 4.25rem;
+  border-top: 1px solid var(--line);
+}
+
+.shift__line {
+  position: relative;
+  height: 4.25rem;
+  margin-inline: 1.5rem 2.75rem;
+}
+
+.shift__line::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--a) * 1%);
+  right: calc(100% - var(--b) * 1%);
+  top: calc(50% - 1px);
+  height: 2px;
+  background: var(--ink);
+}
+
+.shift__line b,
+.shift__line i {
+  position: absolute;
+  top: 50%;
+  left: calc(var(--x) * 1%);
+  width: 1.625rem;
+  height: 1.625rem;
+  margin: -0.8125rem 0 0 -0.8125rem;
+  border-radius: 50%;
+}
+
+.shift__line i {
+  border: 2px dashed var(--ink);
+  background: var(--wall);
+}
+
+.shift__line b {
+  background: radial-gradient(circle at 66% 28%, #8d99a4 0 0.25rem, #5b6875 0.3125rem);
+  box-shadow: calc(var(--dx) * 0.4) calc(var(--dy) * 0.4) 0.375rem rgb(14 18 28 / var(--shade));
+}
+
+.shift__rows > div:first-child b {
+  background: radial-gradient(circle at 66% 28%, #6fb5ae 0 0.25rem, #0a6b67 0.3125rem);
+}
+
+.shift__line span {
+  position: absolute;
+  top: calc(50% + 0.875rem);
+  left: calc(var(--x) * 1%);
+  font-size: 0.875rem;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+  transform: translateX(-50%);
+}
+
+/* Two pegs that stand close together have their figures to either side. */
+.shift__line .shift__before {
+  transform: translateX(-92%);
+}
+
+.shift__line .shift__after {
+  transform: translateX(-8%);
+}
+
+.shift__line .shift__now {
+  font-weight: 680;
+}
+
+.shift__key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  color: var(--soft);
+  font-size: 0.9375rem;
+}
