@@ -9,6 +9,7 @@ const parts = {
   "[data-tubes]": () => import("./parts/tubes.js").then((m) => m.initTubes),
   "[data-morning]": () => import("./parts/morning.js").then((m) => m.initMorning),
   "[data-twice]": () => import("./parts/twice.js").then((m) => m.initTwice),
+  "[data-floor]": () => import("./parts/floor.js").then((m) => m.initFloor),
 };
 
 for (const [selector, load] of Object.entries(parts)) {

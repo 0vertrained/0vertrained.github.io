@@ -1,0 +1,264 @@
+/* Lattice's hall, through a window in the wall. The wall is thick, so its edges show round the glass: the upper one in the
+   dark, and the sill in what light comes from inside. */
+
+.floor__title {
+  margin-bottom: 0.625rem;
+  font-weight: 650;
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+/* On a phone held sideways the window is no taller than the screen. */
+.floor__stage {
+  position: relative;
+  max-width: max(30rem, (100svh - 5rem) * 1.44);
+}
+
+.floor__window {
+  position: relative;
+  aspect-ratio: 1.44;
+  overflow: hidden;
+  border: solid;
+  border-width: 0.5rem 0.4375rem 0.75rem;
+  border-color: color-mix(in srgb, var(--wall) 42%, #05070f) color-mix(in srgb, var(--wall) 64%, #0a0c14) color-mix(in srgb, var(--wall) 66%, #d9a868) color-mix(in srgb, var(--wall) 72%, #0a0c14);
+  border-radius: 3px;
+  background: #0b101f;
+}
+
+.floor__window::before {
+  display: none;
+}
+
+.floor__window :is(img, canvas) {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 0;
+  object-fit: cover;
+}
+
+/* The upper edge of the opening keeps some of the light out. */
+.floor__window::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 0 0.75rem 1.25rem -0.5rem rgb(0 0 0 / 0.62), inset 0 0 0 1px rgb(0 0 0 / 0.3);
+  pointer-events: none;
+}
+
+.floor:not(.floor--live) canvas {
+  display: none;
+}
+
+/* What goes on, along the foot of the window, and the one thing to decide. */
+.floor__plate {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0.4375rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1.25rem;
+  min-height: 5.25rem;
+  padding: 0.75rem 0.875rem 0.75rem 1rem;
+  background: rgb(8 11 21 / 0.86);
+  color: #f3f1ea;
+  font-size: 0.9375rem;
+  line-height: 1.42;
+}
+
+.floor__plate p {
+  max-width: 27rem;
+}
+
+.floor__plate .button {
+  --ink: #f6e6c9;
+  --paper: #0b101f;
+  flex: none;
+  min-height: 2.75rem;
+  background: var(--ink);
+  color: #141a21;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.floor__plate .button[hidden] {
+  display: none;
+}
+
+.floor__plate .button[aria-disabled="true"] {
+  border-color: rgb(246 230 201 / 0.42);
+  background: none;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: default;
+}
+
+/* ---------- What can be changed on the floor ---------- */
+
+.floor__deck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 1.5rem;
+  margin-top: 0.625rem;
+}
+
+.floor__deck > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1.25rem;
+}
+
+.floor__deck span {
+  font-weight: 650;
+}
+
+.floor__deck i {
+  display: none;
+  font-style: normal;
+}
+
+.floor__deck button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: 560 1rem/1.2 var(--sans);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+  cursor: pointer;
+}
+
+.floor__deck button:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* A plank of the barrier: striped where it stands, and an outline where it could. */
+.floor__deck [data-close]::before {
+  content: "";
+  width: 1.625rem;
+  height: 0.6875rem;
+  border-radius: 1px;
+  box-shadow: inset 0 0 0 1.5px var(--ink);
+}
+
+.floor__deck [data-close][aria-pressed="true"] {
+  font-weight: 680;
+}
+
+.floor__deck [data-close][aria-pressed="true"]::before {
+  background: repeating-linear-gradient(115deg, #ec6a24 0 0.3125rem, #f6f1e6 0.3125rem 0.625rem);
+  box-shadow: none;
+}
+
+.floor__foot {
+  max-width: 46rem;
+  margin-top: 0.5rem;
+  color: var(--soft);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.floor:not(.floor--live) :is(.floor__plate .button, .floor__deck) {
+  display: none;
+}
+
+/* ---------- What the two robots saw ---------- */
+
+.eyes__two {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.875rem;
+}
+
+.eyes__two img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+  box-shadow: 0 0 0 1px rgb(190 210 190 / 0.16);
+}
+
+/* ---------- Smaller screens ---------- */
+
+@media (max-width: 69rem) and (min-width: 56rem) {
+  .floor__plate {
+    min-height: 6.5rem;
+  }
+}
+
+/* On a phone the words are under the window, not in it. */
+@media (max-width: 47.99rem) {
+  .floor__stage {
+    max-width: none;
+  }
+
+  .floor__window {
+    aspect-ratio: 1.2;
+    border-width: 0.4375rem 0.375rem 0.625rem;
+  }
+
+  .floor__plate {
+    position: static;
+    display: block;
+    min-height: 0;
+    padding: 0.75rem 0 0;
+    background: none;
+    color: var(--ink);
+    font-size: 1rem;
+  }
+
+  .floor__plate p {
+    min-height: 4.25rem;
+  }
+
+  .floor__plate .button {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.75rem;
+  }
+
+  .floor__plate .button[hidden] {
+    display: inline-flex;
+    visibility: hidden;
+  }
+
+  .floor__deck {
+    margin-top: 0.875rem;
+  }
+
+  .floor__deck > div {
+    justify-content: space-between;
+    gap: 0 0.75rem;
+    width: 100%;
+  }
+
+  .floor__deck span {
+    width: 100%;
+    margin-bottom: 0.125rem;
+  }
+
+  .floor__deck i {
+    display: inline;
+  }
+
+  .floor__deck button {
+    font-size: 0.9375rem;
+  }
+}
+
+@media (scripting: none) {
+  .floor :is(canvas, .floor__plate .button, .floor__deck) {
+    display: none;
+  }
+}
