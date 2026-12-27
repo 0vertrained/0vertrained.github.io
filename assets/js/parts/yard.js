@@ -2,6 +2,8 @@
 // that should answer. Either provider can be taken down, to see where the calls go. The traffic is made up; the rules are
 // the gateway's own (docs/adr/0005 in its repository, and gateway/src/switchyard_gateway/breaker.py, ported below).
 
+import { lineOf, trace } from "./line.js";
+
 const FAILURES = 5; // in a row, and the provider is skipped
 const COOLDOWN = 10; // seconds, and then one call is sent to see
 const TRIES = 2; // of one provider, before the next one's turn
@@ -67,28 +69,6 @@ export function initYard(root) {
   const tracks = {};
   let rails = null;
 
-  /** A line through these points, by how far along it. */
-  function lineOf(shape) {
-    const path = [[shape[0][0], shape[0][1], 0]];
-    for (const [x, y] of shape.slice(1)) {
-      const [px, py, sum] = path.at(-1);
-      path.push([x, y, sum + Math.hypot(x - px, y - py)]);
-    }
-    const long = path.at(-1)[2];
-    return {
-      long,
-      shape,
-      at(far) {
-        const d = Math.min(long, Math.max(0, far));
-        let i = 1;
-        while (i < path.length - 1 && path[i][2] < d) i++;
-        const [[ax, ay, a], [bx, by, b]] = [path[i - 1], path[i]];
-        const t = b > a ? (d - a) / (b - a) : 0;
-        return { x: ax + (bx - ax) * t, y: ay + (by - ay) * t, turn: Math.atan2(by - ay, bx - ax) };
-      },
-    };
-  }
-
   function lay() {
     const box = canvas.getBoundingClientRect();
     if (!box.width) return;
@@ -129,11 +109,6 @@ export function initYard(root) {
     rails.width = Math.round(w * ratio);
     rails.height = Math.round(h * ratio);
     const p = rails.getContext("2d");
-    const trace = ({ shape }) => {
-      p.beginPath();
-      shape.forEach(([x, y], i) => (i ? p.lineTo(x, y) : p.moveTo(x, y)));
-      p.stroke();
-    };
     const all = ["a", "b", "in"].map((key) => tracks[key]);
     const steel = document.createElement("canvas");
     steel.width = rails.width;
@@ -145,11 +120,7 @@ export function initYard(root) {
       s.globalCompositeOperation = mode;
       s.strokeStyle = color;
       s.lineWidth = wide;
-      for (const { shape } of all) {
-        s.beginPath();
-        shape.forEach(([x, y], i) => (i ? s.lineTo(x, y) : s.moveTo(x, y)));
-        s.stroke();
-      }
+      for (const track of all) trace(s, track);
     }
     p.scale(ratio, ratio);
     p.lineJoin = "round";
@@ -160,7 +131,7 @@ export function initYard(root) {
       p.strokeStyle = color;
       p.lineWidth = 19;
       p.setLineDash([3.5, 8.5]);
-      all.forEach(trace);
+      for (const track of all) trace(p, track);
       p.restore();
     }
     p.setTransform(1, 0, 0, 1, 0, 0);
