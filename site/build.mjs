@@ -92,9 +92,9 @@ function fill(body, page) {
 
 const MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December";
 const NAMES = [
-  new RegExp(`(?:${MONTHS}) \\d{1,2}(?: (?:and|to|or) (?:(?:${MONTHS}) )?\\d{1,2})?(?:, 20\\d\\d)?`, "g"),
   new RegExp(`(?:${MONTHS}) 20\\d\\d`, "g"),
-  /0VERTRAINED|0vertrained|VT323|Haiku \d\.\d|gemma4:31b|Gemma 4 31B|glm-5\.\d|GLM 5\.4|Kimi K2\.[67](?: Code)?|DeepSeek V4\.1 Flash|Qwen2\.5-1\.5B|p95|WCAG 2\.2|© 2026/g,
+  new RegExp(`(?:${MONTHS}) \\d{1,2}(?: (?:and|to|or) (?:(?:${MONTHS}) )?\\d{1,2})?(?:, 20\\d\\d)?`, "g"),
+  /0VERTRAINED|0vertrained|VT323|Haiku \d\.\d|gemma4:31b|Gemma 4 31B|glm-5\.\d|GLM 5\.4|Kimi K2\.[67](?: Code)?|DeepSeek V4\.1 Flash|Qwen2\.5-1\.5B|p95|95th percentile|WCAG 2\.2|© 2026/g,
   /\d{1,2}:\d\d(?: [ap]m)?/g,
 ];
 

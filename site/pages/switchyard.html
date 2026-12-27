@@ -1,0 +1,162 @@
+---
+{
+  "scene": "switchyard",
+  "stop": "switchyard",
+  "next": "experience",
+  "sky": "#86aee0",
+  "title": "Switchyard: an LLM gateway that proved its default model wrong, by Rami Martinez",
+  "description": "Switchyard is an LLM gateway that records what every call costs and grades the answers. On real prompts the cheap model it used by default passed 43%, and Claude Haiku 5.5 passed 94% for a third of a cent.",
+  "share": "share/switchyard.jpg",
+  "shareTitle": "The cheap model was the wrong one.",
+  "shareLine": "Switchyard, by Rami Martinez: an LLM gateway that grades models on real traffic, and proved its own default wrong.",
+  "shareAlt": "Switchyard, an LLM gateway that records what every call costs and tests which model the work needs, by Rami Martinez",
+  "styles": ["pegs.css", "yard.css"]
+}
+---
+          <header class="lead">
+            <h1 id="title"><span class="said">Switchyard. </span>The cheap model was the wrong one.</h1>
+            <div class="lead__words">
+              <p class="lede"><span translate="no">Switchyard</span> is an LLM gateway. Every call my agents make goes through it, and it grades a sample of the answers. On [[82|switchyard.prompts]] of their real prompts, the cheap model I used by default passed [[43%|switchyard.gemma]]. Claude Haiku 5.5 passed [[94%|switchyard.haiku]], for [[$0.0037|switchyard.haiku.cost]] a prompt. <strong>Now the gateway tries Haiku first.</strong></p>
+              <div class="acts">
+                <a class="button button--main" href="https://github.com/0vertrained/Switchyard/blob/main/docs/results.md">See every result</a>
+                <a class="button" href="https://github.com/0vertrained/Switchyard">Read the code</a>
+              </div>
+            </div>
+            <figure class="lead__show pegs pegs--try" data-pegs aria-labelledby="pegs-title">
+              <p class="pegs__title" id="pegs-title">Answers that passed, against the cost of a prompt</p>
+              <table class="said">
+                <caption>Five models on the same 82 of Ensemble’s prompts</caption>
+                <thead><tr><th scope="col">Model</th><th scope="col">Passed</th><th scope="col">Cost a prompt</th></tr></thead>
+                <tbody>
+                  <tr><th scope="row">Claude Haiku 5.5, the one it uses now</th><td>94%</td><td>$0.0037</td></tr>
+                  <tr><th scope="row">GLM 5.4</th><td>71%</td><td>$0.055</td></tr>
+                  <tr><th scope="row">Kimi K2.7 Code</th><td>70%</td><td>$0.022</td></tr>
+                  <tr><th scope="row">DeepSeek V4.1 Flash</th><td>65%</td><td>$0.0061</td></tr>
+                  <tr><th scope="row">Gemma 4 31B, the default until then</th><td>43%</td><td>$0.0018</td></tr>
+                  <tr><th scope="row">The best router possible, in hindsight</th><td>100%</td><td>$0.0041</td></tr>
+                </tbody>
+              </table>
+              <div class="pegs__board" data-board aria-hidden="true">
+                <p class="pegs__line" style="--v:100"><span data-plain>100%</span></p>
+                <p class="pegs__line" style="--v:80"><span data-plain>80%</span></p>
+                <p class="pegs__line" style="--v:60"><span data-plain>60%</span></p>
+                <p class="pegs__line" style="--v:40"><span data-plain>40%</span></p>
+                <p class="pegs__cost" data-plain style="--h:0">$0.001</p>
+                <p class="pegs__cost pegs__cost--between" data-plain style="--h:23.9">$0.003</p>
+                <p class="pegs__cost" data-plain style="--h:50">$0.01</p>
+                <p class="pegs__cost pegs__cost--between" data-plain style="--h:73.9">$0.03</p>
+                <p class="pegs__cost" data-plain style="--h:97">$0.10</p>
+                <p class="peg peg--ghost" style="--h:30.6;--v:100"><i></i><span class="peg__right">The best router possible, in hindsight</span></p>
+                <p class="peg peg--best" data-model="Claude Haiku 5.5" data-pass="94" data-cost="0.0037" data-note=" It’s also the best of the five." style="--h:28.4;--v:94"><i></i><span class="peg__right" data-plain>Claude Haiku 5.5, 94%</span></p>
+                <p class="peg peg--deepseek" data-model="DeepSeek V4.1 Flash" data-pass="65" data-cost="0.0061" style="--h:39.3;--v:65"><i></i><span class="peg__up" data-plain>DeepSeek V4.1 Flash, 65%</span></p>
+                <p class="peg peg--kimi" data-model="Kimi K2.7 Code" data-pass="70" data-cost="0.022" style="--h:67.1;--v:70"><i></i><span class="peg__up" data-plain>Kimi K2.7 Code, 70%</span></p>
+                <p class="peg peg--glm" data-model="GLM 5.4" data-pass="71" data-cost="0.055" style="--h:87;--v:71"><i></i><span class="peg__up" data-plain>GLM 5.4, 71%</span></p>
+                <p class="peg peg--old" data-model="Gemma 4 31B" data-pass="43" data-cost="0.0018" data-note=" That was my default, and more than half its answers failed." style="--h:12.8;--v:43"><i></i><span class="peg__right" data-plain>Gemma 4 31B, 43%: my default until then</span></p>
+                <p class="cord cord--pass" data-cord="pass"></p>
+                <p class="cord cord--cost" data-cord="cost"></p>
+              </div>
+              <div class="pegs__deck">
+                <label>The least that has to pass <output data-shown="pass" data-plain>60%</output><input type="range" min="40" max="100" step="1" value="60" data-set="pass"></label>
+                <label>The most a prompt may cost <output data-shown="cost">any price</output><input type="range" min="8" max="100" step="1" value="100" data-set="cost"></label>
+              </div>
+              <p class="pegs__left" data-left data-plain aria-live="polite">Four models are left, and the cheapest is Claude Haiku 5.5.</p>
+            </figure>
+          </header>
+
+          <section class="part">
+            <div class="part__said">
+              <h2>Which model does the work need? I wanted proof.</h2>
+              <p>Ensemble, my team of agents, makes a few hundred calls to a model on a busy day. Its default was a cheap one, and nothing could tell me whether that was a saving or a mistake. So I built the gateway that every call goes through. It keeps the keys, limits and budgets, moves on when a provider goes down, and writes down what each call cost and what it was for. Then it grades a sample of the answers.</p>
+            </div>
+            <dl class="made">
+              <div><dt>Made by</dt><dd>Me, alone, in December 2026</dd></div>
+              <div><dt>Made with</dt><dd>Python, FastAPI, PostgreSQL, Temporal, dbt, BigQuery, Terraform and GKE</dd></div>
+              <div><dt>Where it runs</dt><dd>On one Mac, in front of <a href="../ensemble/">Ensemble</a>, and on GKE for about an hour to be measured</dd></div>
+              <div><dt>Where it is</dt><dd>Done and in use. The <a href="https://github.com/0vertrained/Switchyard">code</a> is open source</dd></div>
+            </dl>
+          </section>
+
+          <section class="part">
+            <h2>When a provider goes down, the calls take the other track.</h2>
+            <figure>
+              <div class="yard" data-yard role="group" aria-label="Calls going to one of two providers">
+                <canvas data-yard-canvas aria-hidden="true"></canvas>
+                <p class="yard__said" data-yard-said aria-live="polite">Every call goes to the first provider.</p>
+                <div class="plate" data-station="a" data-name="Anthropic"><p><b>Anthropic</b>Claude Haiku 5.5</p><p data-state>Tried first</p><button type="button">Take it down</button></div>
+                <div class="plate" data-station="b" data-name="Ollama Cloud"><p><b>Ollama Cloud</b>DeepSeek V4.1 Flash</p><p data-state>Stands behind it</p><button type="button">Take it down</button></div>
+                <div class="yard__tally" data-plain aria-hidden="true">
+                  <p><b data-count="sent" data-plain>0</b>calls in</p>
+                  <p><b data-count="a" data-plain>0</b>by Anthropic</p>
+                  <p><b data-count="b" data-plain>0</b>by Ollama</p>
+                  <p><b data-count="lost" data-plain>0</b>lost</p>
+                </div>
+              </div>
+              <figcaption class="hung__foot"><span>The traffic is made up, but the rules are <a href="https://github.com/0vertrained/Switchyard/blob/main/docs/adr/0005-timeouts-retries-and-breakers.md">the gateway’s own</a>: an error is tried once more, then the next provider has its turn. After five failures in a row a provider is skipped for ten seconds, and then gets one call to show it’s back.</span> <button type="button" data-yard-pause hidden>Pause</button></figcaption>
+            </figure>
+          </section>
+
+          <section class="part">
+            <h2>Three decisions</h2>
+            <ul class="choices">
+              <li>
+                <h3>Grade the real work, not a benchmark.</h3>
+                <p><b>Why</b> The question was what Ensemble needs, so I sampled [[142|switchyard.sampled]] of its own calls and had five models answer the same prompts. Two models graded every answer. I graded the ones they disagreed on, and my grades chose the rule for the rest.</p>
+                <p><b>What it cost</b> The grading cost three times what the answers did: [[$56.37|switchyard.grading]] of the [[$75.63|switchyard.spent]] I spent finding out.</p>
+              </li>
+              <li>
+                <h3>Build a router, and don’t ship it.</h3>
+                <p><b>Why</b> It learned which model to pick for each agent’s role, and passed [[94%|switchyard.router]] of prompts it hadn’t seen. So does Haiku alone, for the same price: Haiku is what it learned to pick, every time. Nothing a gateway knows before it sends a call says which ones a cheaper model gets right.</p>
+                <p><b>What it cost</b> The parts for trying a router safely, in shadow and then on a share of the traffic, are built and tested and have nothing to do yet.</p>
+              </li>
+              <li>
+                <h3>Never wait on the database.</h3>
+                <p><b>Why</b> Keys, limits and budgets are checked in memory, and costs are written in batches. The gateway’s own time is [[1.0 ms|switchyard.overhead]] at the 95th percentile, and known keys go on working for a while when the database is down.</p>
+                <p><b>What it cost</b> Limits are approximate. A key can go over its daily budget by a few seconds’ worth of calls.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="part">
+            <div class="part__told">
+              <h2>What went wrong: I&nbsp;cut the answers short.</h2>
+              <p>The first comparison said what I expected. Haiku passed [[88%|switchyard.first.haiku]], GLM 5.4 [[51%|switchyard.first.glm]] and Kimi K2.7 Code [[47%|switchyard.first.kimi]]. Then I looked at why. I had held every answer to the length of a grade, and the models that think before they answer ran out first: [[96 of GLM’s 142|switchyard.cut]] answers stopped at the limit, most with nothing written yet.</p>
+              <p>I fixed it, threw the run away, which had cost [[$20.61|switchyard.wasted]], and ran it again. GLM and Kimi each passed [[69%|switchyard.second.others]] to Haiku’s [[91%|switchyard.second.haiku]]. Haiku still led, but by little more than half as much, and a choice of model rests on the size of that gap.</p>
+            </div>
+            <figure class="hung shift" aria-labelledby="shift-title">
+              <p class="shift__title" id="shift-title">Answers that passed, before and after they had room to finish</p>
+              <div class="shift__rows" aria-hidden="true" data-plain>
+                <div><p>Claude Haiku 5.5</p><div class="shift__line" style="--a:80;--b:85"><i style="--x:80"></i><b style="--x:85"></b><span class="shift__before" style="--x:80" data-plain>88%</span><span class="shift__now shift__after" style="--x:85" data-plain>91%</span></div></div>
+                <div><p>GLM 5.4</p><div class="shift__line" style="--a:18.3;--b:48.3"><i style="--x:18.3"></i><b style="--x:48.3"></b><span style="--x:18.3" data-plain>51%</span><span class="shift__now" style="--x:48.3" data-plain>69%</span></div></div>
+                <div><p>Kimi K2.7 Code</p><div class="shift__line" style="--a:11.7;--b:48.3"><i style="--x:11.7"></i><b style="--x:48.3"></b><span style="--x:11.7" data-plain>47%</span><span class="shift__now" style="--x:48.3" data-plain>69%</span></div></div>
+              </div>
+              <figcaption class="shift__key">Dashed is the run I threw away</figcaption>
+            </figure>
+          </section>
+
+          <section class="part" id="switchyard-checked">
+            <h2>What I measured. Every dot is one case.</h2>
+            <ul class="counts">
+              <li><strong>[[77 of 82|switchyard.haiku]]</strong><p>prompts that Claude Haiku 5.5 answered well.</p>{{dots 82 5 across 41}}</li>
+              <li><strong>[[35 of 82|switchyard.gemma]]</strong><p>prompts that my default, Gemma 4 31B, answered well.</p>{{dots 82 47 across 41}}</li>
+              <li><strong>[[19 of 22|switchyard.disputes]]</strong><p>disagreements between the judges that the rule settles the way I did by hand.</p>{{dots 22 3}}</li>
+              <li><strong>[[0 of 2,000|switchyard.outage]]</strong><p>requests lost while a provider was down.</p>{{dots 2000 across 80}}</li>
+              <li><strong>[[915 of 5,363|switchyard.overload]]</strong><p>requests lost when I asked two copies for more than they can carry and a provider hung. A gateway at its limit has nothing left to fall back on.</p>{{dots 5363 915 across 110}}</li>
+            </ul>
+            <details class="all">
+              <summary>Every measurement, with its source</summary>
+              {{facts switchyard.haiku switchyard.gemma switchyard.haiku.cost switchyard.router switchyard.prize switchyard.disputes switchyard.outage switchyard.overload switchyard.overhead switchyard.ledger switchyard.spent}}
+            </details>
+          </section>
+
+          <section class="part">
+            <div class="halves">
+              <div>
+                <h2>What this doesn’t prove</h2>
+                <p>That Haiku is the better model. These are prompts from one weekend of one team’s work. The others answered without the tools Ensemble offers, which the samples don’t keep, and the prompts carry Haiku’s own earlier answers. Both graders were Anthropic models, like Haiku. It says which model this team should use, and no more.</p>
+              </div>
+              <div>
+                <h2>What comes next</h2>
+                <p>A router that reads the prompt itself. The most it could add is [[6 points|switchyard.prize]] of passing for a tenth more money, and it would need hundreds more graded answers to learn from without fooling itself.</p>
+              </div>
+            </div>
+          </section>

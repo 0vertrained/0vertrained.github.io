@@ -1,98 +1,349 @@
 {
   "ensemble.jobs": {
-    "value": ["11 real changes", "11 jobs"],
+    "value": "11",
     "is": "Merged changes to click, cobra, commander.js and ron, taken from just before each was made. Every request says what a user would see, and hidden checks score the result.",
     "when": "December 25 and 26, 2026",
     "limit": "Each is one change to a few files. The model may have seen some of them in training.",
-    "link": ["The jobs and their checks", "https://github.com/0vertrained/Ensemble/tree/main/benchmarks"]
+    "link": [
+      "The jobs and their checks",
+      "https://github.com/0vertrained/Ensemble/tree/main/benchmarks"
+    ]
   },
   "ensemble.solved": {
-    "value": ["11 of 11", "all 11"],
+    "value": [
+      "11 of 11",
+      "all 11"
+    ],
     "is": "Jobs solved each of the three ways: by the team, by one agent alone, and by one agent with a reviewer. A job is solved when every hidden check passes, 23 checks in all.",
     "when": "December 25 and 26, 2026",
     "limit": "Each job was done once each way.",
-    "link": ["Every benchmark so far", "https://0vertrained.github.io/ensemble/results/"]
+    "link": [
+      "Every benchmark so far",
+      "https://0vertrained.github.io/ensemble/results/"
+    ]
   },
   "ensemble.cost.team": {
     "value": "$0.49",
     "is": "What the team of nine spent on the 11 jobs: 186 calls to Claude Haiku 5.5 and 3,198,583 tokens, at list price.",
     "when": "December 25, 2026",
-    "link": ["The report", "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt"]
+    "link": [
+      "The report",
+      "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt"
+    ]
   },
   "ensemble.cost.alone": {
     "value": "$0.11",
     "is": "What one agent alone spent on the same 11 jobs: 46 calls to the same model and 581,107 tokens, at list price.",
     "when": "December 25, 2026",
-    "link": ["The report", "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt"]
+    "link": [
+      "The report",
+      "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/summary.txt"
+    ]
   },
   "ensemble.cost.now": {
     "value": "$0.23",
     "is": "What the 11 jobs cost with one agent first and a reviewer after it: 89 calls and 1,280,765 tokens. Ten were done by one agent. The eleventh went to the team over a mistake in the harness, since fixed.",
     "when": "December 26, 2026",
-    "link": ["The report", "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261226-214638-benchmark8/summary.txt"]
+    "link": [
+      "The report",
+      "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261226-214638-benchmark8/summary.txt"
+    ]
   },
   "ensemble.cost.architect": {
     "value": "$0.16",
     "is": "The architect’s share of what the team spent: 50 calls and $0.155, by Switchyard’s ledger, split by role.",
     "when": "December 25, 2026",
-    "link": ["The ledger", "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/switchyard.json"]
+    "link": [
+      "The ledger",
+      "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261225-035357-benchmark6/switchyard.json"
+    ]
   },
   "ensemble.limit": {
-    "value": "200 changed lines",
+    "value": "200",
     "is": "A change longer than this, its tests not counted, goes to the team whatever the agent says.",
     "limit": "It is a guess. None of the 40 changes made to these jobs on December 25 came to 100 lines.",
-    "link": ["How the hand-over works", "https://github.com/0vertrained/Ensemble#how-it-works"]
+    "link": [
+      "How the hand-over works",
+      "https://github.com/0vertrained/Ensemble#how-it-works"
+    ]
   },
   "ensemble.two-lines": {
     "value": "two lines",
     "is": "The smallest changes the whole team worked on. The harness sent every job to the whole team then: it sized a job by how many criteria it had, which says more about who wrote them.",
     "when": "December 25, 2026",
-    "link": ["What it says now", "https://github.com/0vertrained/Ensemble#known-limits"]
+    "link": [
+      "What it says now",
+      "https://github.com/0vertrained/Ensemble#known-limits"
+    ]
   },
   "ensemble.read-first": {
-    "value": "all 16 tests",
+    "value": "16",
     "is": "The same request to the same model, gemma4:31b, less than two hours after the run that failed. The harness sent back two replies, five files were read, and the tests passed.",
     "when": "November 10, 2026",
-    "link": ["Replay the run", "https://0vertrained.github.io/ensemble/#run-recorded-3"]
+    "link": [
+      "Replay the run",
+      "https://0vertrained.github.io/ensemble/#run-recorded-3"
+    ]
   },
   "ensemble.false-success": {
     "value": "0 of 51",
     "is": "Runs the team called a success that a hidden check then failed, in every benchmark so far.",
     "when": "November 10 to December 26, 2026",
     "limit": "The hidden checks can miss a fault too.",
-    "link": ["Every benchmark so far", "https://0vertrained.github.io/ensemble/results/"]
+    "link": [
+      "Every benchmark so far",
+      "https://0vertrained.github.io/ensemble/results/"
+    ]
   },
   "ensemble.reviewer.caught": {
     "value": "30 of 30",
     "is": "Five changes with a planted defect, each shown to the reviewer six times over two checks. It sent back every one and named the defect.",
     "when": "November 10, 2026",
     "limit": "Small changes, with gemma4:31b as the reviewer.",
-    "link": ["The second check", "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261110-202110-reviewer-check2/.ensemble/reviewer-check.json"]
+    "link": [
+      "The second check",
+      "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261110-202110-reviewer-check2/.ensemble/reviewer-check.json"
+    ]
   },
   "ensemble.reviewer.wrong": {
     "value": "3 of 18",
     "is": "Correct changes the reviewer sent back: 0 of 9 in the first check and 3 of 9 in the second. All three were one change, whose request left a limit of zero open.",
     "when": "November 10, 2026",
     "limit": "The request has been tightened since, and not measured again.",
-    "link": ["The second check", "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261110-202110-reviewer-check2/.ensemble/reviewer-check.json"]
+    "link": [
+      "The second check",
+      "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261110-202110-reviewer-check2/.ensemble/reviewer-check.json"
+    ]
   },
   "ensemble.resumed": {
     "value": "702 of 702",
     "is": "Ten scripted runs, each cut off after every one of its events and continued from its log. Each ended with the same files as the run that was never cut, and did nothing twice.",
     "when": "Counted again on December 26, 2026",
     "limit": "The model’s replies are scripted.",
-    "link": ["The tests", "https://github.com/0vertrained/Ensemble/blob/main/packages/core/test/resume.test.ts"]
+    "link": [
+      "The tests",
+      "https://github.com/0vertrained/Ensemble/blob/main/packages/core/test/resume.test.ts"
+    ]
   },
   "ensemble.sandbox": {
     "value": "35 of 35",
     "is": "Things tried from inside the macOS sandbox, such as reading a saved key, reaching the network or driving another app. What should be refused was, and what should work did.",
     "when": "November 11, 2026",
-    "link": ["The report", "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261111-061240-macos3/report.txt"]
+    "link": [
+      "The report",
+      "https://github.com/0vertrained/Ensemble/blob/live-runs/runs/20261111-061240-macos3/report.txt"
+    ]
   },
   "ensemble.ready": {
-    "value": "37 jobs",
+    "value": "37",
     "is": "The benchmark’s jobs: 27 real changes to ten public projects, and ten written for it.",
     "when": "December 2026",
-    "link": ["The jobs", "https://github.com/0vertrained/Ensemble/tree/main/benchmarks"]
+    "link": [
+      "The jobs",
+      "https://github.com/0vertrained/Ensemble/tree/main/benchmarks"
+    ]
+  },
+  "switchyard.prompts": {
+    "value": "82",
+    "is": "The prompts all five models answered, out of 142 of Ensemble’s own calls sampled through the gateway, from ten agent roles.",
+    "when": "December 18 to 21, 2026",
+    "limit": "One weekend of one team’s work.",
+    "link": [
+      "The comparison",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/router.md#what-learning-found-on-ensembles-traffic"
+    ]
+  },
+  "switchyard.gemma": {
+    "value": [
+      "43%",
+      "35 of 82"
+    ],
+    "is": "Prompts that Gemma 4 31B, my default until then, answered well enough to pass: 35 of 82. On the 132 that four of the models answered, it passed 45%.",
+    "when": "December 21, 2026",
+    "limit": "It answered without the tools Ensemble offers its agents.",
+    "link": [
+      "The comparison",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/router.md#what-learning-found-on-ensembles-traffic"
+    ]
+  },
+  "switchyard.haiku": {
+    "value": [
+      "94%",
+      "77 of 82"
+    ],
+    "is": "Prompts that Claude Haiku 5.5 answered well enough to pass: 77 of 82. On the 132 that four of the models answered, it passed 91%.",
+    "when": "December 21, 2026",
+    "limit": "Its answers are the ones Ensemble really got, with its tools on hand. Both graders were Anthropic models too.",
+    "link": [
+      "The comparison",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/router.md#what-learning-found-on-ensembles-traffic"
+    ]
+  },
+  "switchyard.haiku.cost": {
+    "value": "$0.0037",
+    "is": "What one of the 82 prompts cost on average with Claude Haiku 5.5, by the ledger. With Gemma 4 31B it was $0.0018.",
+    "when": "December 21, 2026",
+    "link": [
+      "The comparison",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/results.md#what-does-quality-cost-on-real-traffic"
+    ]
+  },
+  "switchyard.sampled": {
+    "value": "142",
+    "is": "Calls sampled through the gateway. Calls answered only with a request for a tool were left out, since a single reply can’t show those.",
+    "when": "December 18 to 20, 2026",
+    "link": [
+      "How they were chosen",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/phase-3-results.md#the-suite"
+    ]
+  },
+  "switchyard.grading": {
+    "value": "$56.37",
+    "is": "What 1,922 judgments by Claude Sonnet 5.5 and Claude Opus 5.5 cost. The other models’ answers cost $18.26.",
+    "when": "December 18 to 21, 2026",
+    "link": [
+      "What it cost to find out",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/results.md#what-it-cost-to-find-out"
+    ]
+  },
+  "switchyard.spent": {
+    "value": "$75.63",
+    "is": "Every model call behind these results, at list prices, by the gateway’s own ledger: the judging, the answers, and $1.00 for Ensemble’s own 296 calls.",
+    "when": "December 18 to 21, 2026",
+    "link": [
+      "What it cost to find out",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/results.md#what-it-cost-to-find-out"
+    ]
+  },
+  "switchyard.disputes": {
+    "value": "19 of 22",
+    "is": "The two judges’ disagreements that came out the way I graded them when the higher score wins. The mean of the two scores matched me on 2 of 22, so the higher score settles the rest.",
+    "when": "December 20, 2026",
+    "link": [
+      "How the rule was chosen",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/results.md#can-the-numbers-be-trusted"
+    ]
+  },
+  "switchyard.router": {
+    "value": "94%",
+    "is": "The learned policy’s pass rate on prompts it hadn’t seen, at $0.0037 a prompt: the same as Claude Haiku 5.5 alone, because Haiku is what it learned to pick for every role.",
+    "when": "December 21, 2026",
+    "link": [
+      "How the router was tested",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/router.md#what-learning-found-on-ensembles-traffic"
+    ]
+  },
+  "switchyard.overhead": {
+    "value": "1.0 ms",
+    "is": "The gateway’s own time on a request, at the 95th percentile: one copy with half a processor core, at 50 requests a second on GKE.",
+    "when": "December 21, 2026",
+    "limit": "It nears 50 ms at about 100 requests a second a copy, and capacity grows with copies.",
+    "link": [
+      "The load tests",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/phase-6-results.md"
+    ]
+  },
+  "switchyard.outage": {
+    "value": "0 of 2,000",
+    "is": "Requests lost at 50 a second while the first provider answered with errors for 16 seconds. Another 900, with a provider that stopped answering at all, lost none either.",
+    "when": "December 2026",
+    "limit": "The providers were stand-ins, on one machine.",
+    "link": [
+      "The failure drills",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/phase-1-results.md"
+    ]
+  },
+  "switchyard.overload": {
+    "value": "915 of 5,363",
+    "is": "Requests lost when two copies on GKE were asked for 200 a second, more than they can carry, while the first provider hung. They queued so long that they ran out of time on both providers.",
+    "when": "December 21, 2026",
+    "limit": "More room or more copies fixes it, not a longer timeout.",
+    "link": [
+      "The load tests",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/phase-6-results.md"
+    ]
+  },
+  "switchyard.ledger": {
+    "value": "86,654 of 86,654",
+    "is": "Requests from the load tests that the warehouse on BigQuery and the gateway’s ledger agreed on, to the cent.",
+    "when": "December 21, 2026",
+    "link": [
+      "The load tests",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/phase-6-results.md"
+    ]
+  },
+  "switchyard.first.haiku": {
+    "value": "88%",
+    "is": "Claude Haiku 5.5 in the first comparison. Its recorded answers were not cut.",
+    "when": "December 20, 2026",
+    "link": [
+      "What the first runs got wrong",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/phase-3-results.md#what-the-first-runs-got-wrong"
+    ]
+  },
+  "switchyard.first.glm": {
+    "value": "51%",
+    "is": "GLM 5.4 in the first comparison, with its answers held to 4,096 tokens.",
+    "when": "December 20, 2026",
+    "limit": "The run was thrown away.",
+    "link": [
+      "What the first runs got wrong",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/phase-3-results.md#what-the-first-runs-got-wrong"
+    ]
+  },
+  "switchyard.first.kimi": {
+    "value": "47%",
+    "is": "Kimi K2.7 Code in the first comparison, with its answers held to 4,096 tokens. 32 of its 142 stopped at the limit.",
+    "when": "December 20, 2026",
+    "limit": "The run was thrown away.",
+    "link": [
+      "What the first runs got wrong",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/phase-3-results.md#what-the-first-runs-got-wrong"
+    ]
+  },
+  "switchyard.cut": {
+    "value": "96 of GLM’s 142",
+    "is": "Answers that stopped at the limit of 4,096 tokens, most with nothing written yet. The calls Ensemble makes allow 32,000.",
+    "when": "December 20, 2026",
+    "link": [
+      "What the first runs got wrong",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/phase-3-results.md#what-the-first-runs-got-wrong"
+    ]
+  },
+  "switchyard.wasted": {
+    "value": "$20.61",
+    "is": "What the run I threw away had cost: $6.22 for answers and $14.39 for judging them.",
+    "when": "December 20, 2026",
+    "link": [
+      "What the first runs got wrong",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/phase-3-results.md#what-the-first-runs-got-wrong"
+    ]
+  },
+  "switchyard.second.others": {
+    "value": "69%",
+    "is": "GLM 5.4 and Kimi K2.7 Code, each, on the 132 prompts that four models answered, with room to finish.",
+    "when": "December 20, 2026",
+    "link": [
+      "The second comparison",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/phase-3-results.md#models-on-the-same-prompts"
+    ]
+  },
+  "switchyard.second.haiku": {
+    "value": "91%",
+    "is": "Claude Haiku 5.5 on the same 132 prompts.",
+    "when": "December 20, 2026",
+    "link": [
+      "The second comparison",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/phase-3-results.md#models-on-the-same-prompts"
+    ]
+  },
+  "switchyard.prize": {
+    "value": "6 points",
+    "is": "What a router that knew beforehand which prompts a cheaper model gets right could add: from 94% to every one of the 82 passed, at $0.0041 a prompt against $0.0037.",
+    "when": "December 21, 2026",
+    "link": [
+      "What would come next",
+      "https://github.com/0vertrained/Switchyard/blob/main/docs/results.md#what-would-come-next"
+    ]
   }
 }
