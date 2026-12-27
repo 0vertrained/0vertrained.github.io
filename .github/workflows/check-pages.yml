@@ -1,0 +1,20 @@
+name: Check the case studies
+
+# The case studies are written by site/build.mjs and committed. This fails when a page is not what the build makes,
+# or when a number on it doesn't say where it comes from.
+on:
+  push:
+    branches: [main]
+    paths: [site/**, work/**, .github/workflows/check-pages.yml]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: node site/build.mjs --check
