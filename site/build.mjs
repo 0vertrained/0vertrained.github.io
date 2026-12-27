@@ -17,7 +17,7 @@
 // isn't, so nothing is claimed here that doesn't say how it was measured.
 
 import { createHash } from "node:crypto";
-import { readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { POLICY, tell } from "../assets/js/parts/hatch.js";
@@ -130,7 +130,7 @@ const MONTHS = "January|February|March|April|May|June|July|August|September|Octo
 const NAMES = [
   new RegExp(`(?:${MONTHS}) 20\\d\\d`, "g"),
   new RegExp(`(?:${MONTHS}) \\d{1,2}(?: (?:and|to|or) (?:(?:${MONTHS}) )?\\d{1,2})?(?:, 20\\d\\d)?`, "g"),
-  /0VERTRAINED|0vertrained|VT323|Haiku \d\.\d|gemma4:31b|Gemma 4 31B|glm-5\.\d|GLM 5\.4|ROS&nbsp;2|Kimi K2\.[67](?: Code)?|DeepSeek V4\.1 Flash|Qwen2\.5-1\.5B|p95|95th percentile|WCAG 2\.2|© 2026/g,
+  /0VERTRAINED|0vertrained|VT323|FSRS-7|Haiku \d\.\d|gemma4:31b|Gemma 4 31B|glm-5\.\d|GLM 5\.4|ROS&nbsp;2|Kimi K2\.[67](?: Code)?|DeepSeek V4\.1 Flash|Qwen2\.5-1\.5B|p95|95th percentile|WCAG 2\.2|© 2026/g,
   /\d{1,2}:\d\d(?: [ap]m)?/g,
 ];
 
@@ -342,6 +342,7 @@ for (const file of readdirSync(join(here, "pages")).sort()) {
   if (checking) {
     if (read(page) !== html) complain(meta.slug, `${page} is not what site/ makes; run node site/build.mjs`);
   } else {
+    mkdirSync(dirname(join(root, page)), { recursive: true });
     writeFileSync(join(root, page), html);
     console.log(`${page}  ${(html.length / 1024).toFixed(0)} KB`);
   }

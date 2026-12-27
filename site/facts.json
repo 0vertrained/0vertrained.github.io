@@ -793,5 +793,174 @@
       "The release gate",
       "https://github.com/0vertrained/0vertrained.exe/blob/main/scripts/quality-gate.mjs"
     ]
+  },
+  "astrolabe.ideas": {
+    "value": [
+      "256 ideas",
+      "256"
+    ],
+    "is": "Linear algebra has 64, machine learning, computer science and electronics 50, 50 and 46, and Spanish 46. Each has a lesson and a program that makes its questions.",
+    "when": "December 24, 2026",
+    "link": [
+      "What was measured, and how",
+      "https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md"
+    ]
+  },
+  "astrolabe.practice": {
+    "value": [
+      "48%"
+    ],
+    "is": "How much better students with a plain GPT-4 chat did in practice than those with only their books. With a version that gave hints it was 127%.",
+    "when": "Published in 2025",
+    "limit": "One high school in Turkey, and only math.",
+    "link": [
+      "Bastani and others, in PNAS",
+      "https://doi.org/10.1073/pnas.2422633122"
+    ]
+  },
+  "astrolabe.exam": {
+    "value": [
+      "17%"
+    ],
+    "is": "How much worse the students who had practiced with the plain chat did on the exam, without it, than those who never had one. The version with hints did about as well as no chat at all.",
+    "when": "Published in 2025",
+    "limit": "One high school in Turkey, and only math.",
+    "link": [
+      "Bastani and others, in PNAS",
+      "https://doi.org/10.1073/pnas.2422633122"
+    ]
+  },
+  "astrolabe.opened": {
+    "value": [
+      "15%"
+    ],
+    "is": "Students who ever used a tutor built into their course, of all who had it: 14.63%. The trial had 2,379 students at the University of Maryland, and drew lots for which courses got the tutor.",
+    "when": "Fall 2025",
+    "link": [
+      "Liu and others, a working paper",
+      "https://edworkingpapers.com/sites/default/files/ai26-1598.pdf"
+    ]
+  },
+  "astrolabe.answers": {
+    "value": [
+      "74%"
+    ],
+    "is": "Requests to that tutor that asked for the answer outright: 73.8% of 3,460.",
+    "when": "Fall 2025",
+    "limit": "Sorted by the paper’s authors, who say that it doesn’t show how much thinking was left out.",
+    "link": [
+      "Liu and others, a working paper",
+      "https://edworkingpapers.com/sites/default/files/ai26-1598.pdf"
+    ]
+  },
+  "astrolabe.solved": {
+    "value": [
+      "19,200 of 19,200",
+      "19,200"
+    ],
+    "is": "Questions on linear algebra, 300 on each of its 64 ideas, whose answer SymPy found again from the raw numbers.",
+    "when": "December 26, 2026",
+    "limit": "The other four subjects have no second program to solve their questions. Their own tests see that each has one right answer and a way to it.",
+    "link": [
+      "How it was checked",
+      "https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#the-questions-and-their-answers"
+    ]
+  },
+  "astrolabe.sums": {
+    "value": [
+      "0 of 4,281"
+    ],
+    "is": "Calculations written in the lessons on linear algebra that came out wrong when a program worked them out again.",
+    "when": "December 26, 2026",
+    "link": [
+      "How it was checked",
+      "https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#the-questions-and-their-answers"
+    ]
+  },
+  "astrolabe.sentences": {
+    "value": [
+      "Eight",
+      "eight"
+    ],
+    "is": "Sentences in the lessons on machine learning and electronics that claimed too much or gave a wrong reason, found by reading them once more.",
+    "when": "December 24, 2026",
+    "limit": "It’s how many were found. There may be more.",
+    "link": [
+      "All eight, before and after",
+      "https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#the-eight-sentences"
+    ]
+  },
+  "astrolabe.placed": {
+    "value": [
+      "12 questions",
+      "12"
+    ],
+    "is": "What it took on average to find where somebody stands among the 64 ideas of linear algebra: 12.2 questions, and 24 at most. 97.8% of the stars were right.",
+    "when": "December 26, 2026",
+    "limit": "The 280 people were made up by a program. For the one it judged worst, 46 of 64 stars were right.",
+    "link": [
+      "How they were made up",
+      "https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#finding-somebodys-place"
+    ]
+  },
+  "astrolabe.same": {
+    "value": [
+      "3,900 of 3,900"
+    ],
+    "is": "Questions that came out the same, word for word, in this page and in the app: a hundred on each idea the page can ask about.",
+    "when": "December 26, 2026",
+    "limit": "The page can ask about 39 of the 50 ideas in machine learning. The others come with a picture of the app’s own.",
+    "link": [
+      "How it was compared",
+      "https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#what-the-page-runs"
+    ]
+  },
+  "astrolabe.alone": {
+    "value": [
+      "6 of 36",
+      "6"
+    ],
+    "is": "Ideas of the made-up sky on this page that would still be recalled nine times in ten after 30 days without a look at them.",
+    "when": "December 26, 2026",
+    "limit": "A forecast by FSRS-7 with its standard settings. It’s fitted to many people, and not to this one.",
+    "link": [
+      "The forecast",
+      "https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#what-the-page-runs"
+    ]
+  },
+  "astrolabe.reviews": {
+    "value": [
+      "68 questions",
+      "68"
+    ],
+    "is": "What it takes to keep all 36 ideas that fresh for the same 30 days, if as many answers go wrong as the forecast expects.",
+    "when": "December 26, 2026",
+    "limit": "A forecast by FSRS-7 with its standard settings.",
+    "link": [
+      "The forecast",
+      "https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#what-the-page-runs"
+    ]
+  },
+  "astrolabe.bar": {
+    "value": [
+      "80%"
+    ],
+    "is": "The share of new problems to get right, without help, 30 days after learning their idea, before the first stage of the project counts as passed.",
+    "when": "Set on December 23, 2026, before the first lesson",
+    "link": [
+      "What was measured so far",
+      "https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md"
+    ]
+  },
+  "astrolabe.tests": {
+    "value": [
+      "190"
+    ],
+    "is": "Automated tests, all passing: the math, the placement, the timing, the log of answers, and a way through every part of every lesson.",
+    "when": "December 26, 2026",
+    "link": [
+      "How they are run",
+      "https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#the-questions-and-their-answers"
+    ]
   }
 }

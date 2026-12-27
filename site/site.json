@@ -36,10 +36,10 @@
     {
       "id": "more",
       "name": "More",
-      "what": "Training app, robots",
+      "what": "Tutor, robots, training",
       "at": "2026-12-26T20:49:00-07:00",
       "time": "8:49 pm",
-      "menu": "A training app, and robots that keep to their mission"
+      "menu": "A tutor, robots that keep to their mission, and a training app"
     },
     {
       "id": "about",
@@ -79,6 +79,14 @@
       "pan": -0.2,
       "flat": "#e9e2d9",
       "still": "experience"
+    },
+    "astrolabe": {
+      "word": "ASTROLABE",
+      "at": "2026-12-26T17:36:00-07:00",
+      "pan": 0.6,
+      "flat": "#424369",
+      "night": true,
+      "still": "astrolabe"
     },
     "lattice": {
       "word": "LATTICE",
@@ -139,6 +147,13 @@
       "line": "Four years building software at JPMorgan Chase, and nearly five in a hospital system before that.",
       "link": "work/experience/",
       "act": "Read about the work"
+    },
+    "astrolabe": {
+      "name": "Astrolabe",
+      "finding": "A star lights only when you remember.",
+      "line": "A tutor I’m building for myself. It asks with the book closed, and brings each idea back as it’s about to be forgotten.",
+      "link": "work/astrolabe/",
+      "act": "Read the case study"
     },
     "lattice": {
       "name": "Lattice",

@@ -1,0 +1,138 @@
+---
+{
+  "scene": "astrolabe",
+  "stop": "more",
+  "next": "lattice",
+  "sky": "#22315f",
+  "title": "Astrolabe: a tutor that counts only what you remember, by Rami Martinez",
+  "description": "Astrolabe is a tutor with 256 ideas in five subjects. Every idea is a star that lights when you answer from memory and fades as you forget. Claude explains, but help never counts as learned. Answer a question here and light one.",
+  "share": "share/astrolabe.jpg",
+  "shareTitle": "A star lights only when you remember.",
+  "shareLine": "Astrolabe, by Rami Martinez: a tutor in which code asks and marks, Claude explains, and only an answer from memory counts.",
+  "shareAlt": "Astrolabe, a tutor that counts only what you remember, by Rami Martinez",
+  "styles": ["star.css"]
+}
+---
+          <header class="lead">
+            <h1 id="title"><span class="said">Astrolabe. </span>A star lights only when you remember.</h1>
+            <div class="lead__words">
+              <p class="lede"><span translate="no">Astrolabe</span> is a tutor I’m building for myself, with [[256 ideas|astrolabe.ideas]] in five subjects so far. Every idea is a star. It lights when you answer for it with the book closed, and fades as you forget it. With the book open you can ask Claude, which starts with a hint. <strong>Help never lights a star.</strong></p>
+              <div class="acts">
+                <button class="button button--main" type="button" data-star-begin hidden>Light a star</button>
+              </div>
+            </div>
+            <figure class="lead__show star" data-star data-lamp="0.05" aria-labelledby="star-title">
+              <p class="star__title" id="star-title"><span data-needs-js>Answer from memory and a star lights. Peek and it doesn’t.</span><noscript>A question from memory, in the app</noscript></p>
+              <div class="duo hung__frame">
+                <div class="duo__glass" data-star-glass>
+                  <picture><source media="(max-width: 47.99rem), (min-width: 56rem) and (max-width: 75.99rem)" srcset="../../assets/img/astrolabe/folded.webp" width="672" height="1202"><img data-lamp-of src="../../assets/img/astrolabe/opened.webp" width="1456" height="1014" decoding="async" alt="The app on an opened phone. On the left the sky, close to the star called Attention. On the right a question: “it” takes 90 percent from “dog” and 10 percent from “ball”. What does it become?"></picture>
+                </div>
+              </div>
+              <p class="star__foot">The questions, the marking and the timing are the app’s own. The progress is made up.</p>
+              <p class="said" data-star-said aria-live="polite"></p>
+            </figure>
+          </header>
+
+          <section class="part">
+            <div class="part__said">
+              <h2>Being helped feels like learning.</h2>
+              <p>In a trial at a high school, students with a chatbot did [[48%|astrolabe.practice]] better in practice. Then came the exam, without it, and they did [[17%|astrolabe.exam]] worse than students who had never had one. A version that gave hints instead of answers did no such harm. I use these models every day and I’m learning how they work, so I wanted a tutor that can’t flatter me.</p>
+            </div>
+            <dl class="made">
+              <div><dt>Made by</dt><dd>Me, alone, in December 2026</dd></div>
+              <div><dt>Made with</dt><dd>Plain JavaScript and three.js, with Swift around it on the iPhone. FSRS-7 times the reviews</dd></div>
+              <div><dt>Its tutor</dt><dd>Claude, which gets the worked solution along with every question</dd></div>
+              <div><dt>Where it is</dt><dd>On my phone since December 24, 2026, as an app of its own and inside Claude</dd></div>
+            </dl>
+          </section>
+
+          <section class="part">
+            <h2>Three decisions</h2>
+            <ul class="choices">
+              <li>
+                <h3>Help never counts.</h3>
+                <p><b>Why</b> The page is blue while the book is closed. Peek or slip and it turns over, and on white you get all the help you want. But that was practice. The star waits for new numbers, from memory.</p>
+                <p><b>What it cost</b> It’s slow to show for itself. A whole lesson lights one star, and it’s asked again the next day.</p>
+              </li>
+              <li>
+                <h3>Code asks and marks. Claude explains.</h3>
+                <p><b>Why</b> A model can make up a wrong question, and call a right answer wrong. So each idea has a small program that sets the numbers, knows the answer and knows the usual slips. Claude never has to come up with a solution. It gets one.</p>
+                <p><b>What it cost</b> You can’t just ask it for a new subject. Somebody has to write the map, the lessons and the programs first.</p>
+              </li>
+              <li>
+                <h3>No chat box to begin with.</h3>
+                <p><b>Why</b> In a university trial [[15%|astrolabe.opened]] of the students ever opened the tutor built into their course, and [[74%|astrolabe.answers]] of the requests wanted the answer. So the app opens on what you’re about to forget, and you ask about the page in front of you.</p>
+                <p><b>What it cost</b> A question that isn’t about an idea on the map has no place to go.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="part">
+            <div class="part__told">
+              <h2>Turn the year and watch it fade.</h2>
+              <p>Every idea has a forgetting curve of its own, worked out from the answers so far. The app asks again on the day it would come to mind nine times in ten. That’s after a day at first, then after weeks, then after months.</p>
+              <p>Leave this sky alone for a month, and [[6 of 36|astrolabe.alone]] ideas would still be that fresh. Answer what comes up, and it’s all of them, for [[68 questions|astrolabe.reviews]], about two a day.</p>
+              <p>An astrolabe is an old brass instrument for telling where the stars stand on any day of the year. This one does it with what I know.</p>
+            </div>
+            <figure class="fade" data-fade aria-labelledby="fade-title">
+              <p class="fade__title" id="fade-title"><span data-needs-js>Turn the pointer to a day</span><noscript>A month from now, without a look</noscript></p>
+              <div class="fade__plate">
+                <img src="../../assets/img/astrolabe/ring.webp" width="1024" height="1026" loading="lazy" decoding="async" alt="A sky of ideas in a brass ring with the months on it. The pointer stands a month from now, and most of the stars have turned orange.">
+                <canvas class="fade__sky" data-fade-sky aria-hidden="true"></canvas>
+                <canvas class="fade__ring" data-fade-ring aria-hidden="true"></canvas>
+              </div>
+              <div class="fade__hands">
+                <p class="fade__day"><label for="fade-day">From today to a year from now</label><output for="fade-day" data-fade-date data-plain>In a month</output></p>
+                <input class="fade__range" type="range" id="fade-day" data-fade-range min="0" max="365" step="1" value="30">
+                <fieldset class="fade__modes">
+                  <legend class="said">Reviews</legend>
+                  <label><input type="radio" name="fade-mode" value="alone" checked>Leave it alone</label>
+                  <label><input type="radio" name="fade-mode" value="kept">Answer what comes up</label>
+                </fieldset>
+              </div>
+              <p class="fade__said" data-fade-said data-plain>A month from now, 6 of 36 ideas would still come to mind nine times in ten.</p>
+              <p class="said" data-fade-heard aria-live="polite"></p>
+            </figure>
+          </section>
+
+          <section class="part">
+            <div class="part__told">
+              <h2>What went wrong: the numbers were right, and the sentences weren’t.</h2>
+              <p>A program can check what a program asks. SymPy, which knows nothing of my code, solved [[19,200|astrolabe.solved]] of the questions again and agreed on every one. I had nothing like it for the words between them.</p>
+              <p>I drafted the lessons with a model, and it writes a wrong sentence as smoothly as a right one. [[Eight|astrolabe.sentences]] of them claimed too much or gave a wrong reason, and only reading them again brought it up. Now every page of the app has a button that says “Something’s wrong here”.</p>
+            </div>
+            <ul class="redone" aria-label="Four of the eight, before and after">
+              <li><p data-plain>“22,050 a second. A bit more than people can hear. <del>That’s where the odd number comes from.</del> <ins>The odd number comes from video recorders: the first CDs were made with them.</ins>”</p></li>
+              <li><p data-plain>“Large language models have <del>hundreds of billions of them.</del> <ins>billions of them, and the largest hundreds of billions.</ins>”</p></li>
+              <li><p data-plain>“The first ones managed <del>about three pages.</del> <ins>a page or two.</ins>”</p></li>
+              <li><p data-plain>“That’s called hysteresis, and <ins>nearly</ins> every refrigerator has it.”</p></li>
+            </ul>
+          </section>
+
+          <section class="part">
+            <h2>What I measured</h2>
+            <ul class="counts">
+              <li><strong>[[19,200 of 19,200|astrolabe.solved]]</strong><p>questions on linear algebra to which a second program found the same answer.</p></li>
+              <li><strong>[[0 of 4,281|astrolabe.sums]]</strong><p>calculations in those lessons that came out wrong when they were worked out again.</p></li>
+              <li><strong>[[12 questions|astrolabe.placed]]</strong><p>to find where somebody stands among {{plain 64}} ideas. The people were made up by a program.</p>{{dots 12}}</li>
+              <li><strong>[[3,900 of 3,900|astrolabe.same]]</strong><p>questions on which this page and the app agree, word for word.</p></li>
+              <li><strong>[[190|astrolabe.tests]]</strong><p>automated tests, all passing.</p></li>
+            </ul>
+            <details class="all">
+              <summary>Every measurement, with its source</summary>
+              {{facts astrolabe.solved astrolabe.sums astrolabe.sentences astrolabe.placed astrolabe.same astrolabe.alone astrolabe.reviews astrolabe.tests astrolabe.practice astrolabe.exam astrolabe.opened astrolabe.answers}}
+            </details>
+          </section>
+
+          <section class="part">
+            <div class="halves">
+              <div>
+                <h2>What this doesn’t prove</h2>
+                <p>That it teaches. I set the bar before I wrote the first lesson: [[80%|astrolabe.bar]] right on new problems, thirty days after learning the idea, without help. The first of those numbers come at the end of January. They’ll be mine alone, and one learner isn’t a trial.</p>
+              </div>
+              <div>
+                <h2>What comes next</h2>
+                <p>Those numbers, whatever they are. Then a contest with a free tutor: a coin sends each new topic to one or the other, both get the same time, and a month later I take the same kind of test on all of them.</p>
+              </div>
+            </div>
+          </section>

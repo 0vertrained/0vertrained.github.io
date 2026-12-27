@@ -1,0 +1,332 @@
+<!doctype html>
+<!-- Written by site/build.mjs from site/pages/astrolabe.html. Change that one, and build again. -->
+<html lang="en" class="study study--night dark sky-dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Astrolabe: a tutor that counts only what you remember, by Rami Martinez</title>
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#22315f">
+  <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Astrolabe is a tutor with 256 ideas in five subjects. Every idea is a star that lights when you answer from memory and fades as you forget. Claude explains, but help never counts as learned. Answer a question here and light one.">
+  <link rel="canonical" href="https://0vertrained.github.io/work/astrolabe/">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://0vertrained.github.io/work/astrolabe/">
+  <meta property="og:title" content="A star lights only when you remember.">
+  <meta property="og:description" content="Astrolabe, by Rami Martinez: a tutor in which code asks and marks, Claude explains, and only an answer from memory counts.">
+  <meta property="og:image" content="https://0vertrained.github.io/assets/img/share/astrolabe.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Astrolabe, a tutor that counts only what you remember, by Rami Martinez">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../../assets/css/day.css">
+  <link rel="stylesheet" href="../../assets/css/study.css">
+  <link rel="stylesheet" href="../../assets/css/parts/star.css">
+  <link rel="modulepreload" href="../../assets/js/day.js">
+  <link rel="modulepreload" href="../../assets/js/scene.js">
+  <link rel="modulepreload" href="../../assets/js/plaster.js">
+  <link rel="modulepreload" href="../../assets/js/sky.js">
+  <link rel="modulepreload" href="../../assets/js/skyline.js">
+  <link rel="modulepreload" href="../../assets/js/skyline-data.js">
+  <link rel="modulepreload" href="../../assets/js/land.js">
+  <link rel="modulepreload" href="../../assets/js/palette.js">
+  <script>
+    // From one page of the site to the next, the old one stays in view until this one's light is drawn (day.js).
+    (function (html) {
+      var shown = "::view-transition-new(root)", drawn = false;
+      html.classList.add("js");
+      window.arrive = function () { drawn = true; };
+      addEventListener("pagereveal", function (event) {
+        if (event.viewTransition && !drawn) event.viewTransition.ready.then(function () {
+          var wait = html.animate({ opacity: [0, 0] }, { duration: 1600, pseudoElement: shown, fill: "forwards" });
+          window.arrive = function () {
+            window.arrive = function () {};
+            html.animate({ opacity: [0, 1] }, { duration: 340, easing: "ease-out", pseudoElement: shown, fill: "forwards" });
+            wait.cancel();
+          };
+          if (drawn) window.arrive();
+          wait.finished.then(window.arrive, function () {});
+        }, function () {});
+      });
+    })(document.documentElement);
+  </script>
+  <noscript><style>video[data-play], [data-needs-js] { display: none !important }</style></noscript>
+  <script type="module" src="../../assets/js/day.js"></script>
+  <script type="module" src="../../assets/js/study.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to the case study</a>
+
+  <header class="top" data-top>
+    <div class="top__in">
+      <a class="top__name" href="../../">Rami Martinez<span class="top__clock" data-clock aria-hidden="true"></span></a>
+      <nav class="path" data-path aria-label="The work">
+        <svg class="path__line" viewBox="0 0 720 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="" vector-effect="non-scaling-stroke"></polyline></svg>
+        <ul class="path__stops">
+          <li><a href="../../work/ensemble/" data-at="2026-12-26T02:10:00-07:00"><b translate="no">Ensemble</b> <span>AI agent team</span></a></li>
+          <li><a href="../../work/caduceus/" data-at="2026-12-26T10:40:00-07:00"><b translate="no">Caduceus</b> <span>Insurance approvals</span></a></li>
+          <li><a href="../../work/switchyard/" data-at="2026-12-26T12:00:00-07:00"><b translate="no">Switchyard</b> <span>LLM gateway</span></a></li>
+          <li><a href="../../work/experience/" data-at="2026-12-26T16:18:00-07:00"><b>Experience</b> <span>Bank and hospital</span></a></li>
+          <li><a href="../../#more" data-at="2026-12-26T20:49:00-07:00" aria-current="true"><b>More</b> <span>Tutor, robots, training</span></a></li>
+          <li><a href="../../#about" data-at="2026-12-27T07:32:00-07:00"><b>About</b> <span>And how to reach me</span></a></li>
+        </ul>
+        <span class="path__sun" data-sun aria-hidden="true" hidden></span>
+      </nav>
+      <nav class="top__links" aria-label="Elsewhere">
+        <a href="https://github.com/0vertrained">GitHub</a>
+        <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+        <a href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      </nav>
+      <button class="top__menu" type="button" data-menu-open aria-haspopup="dialog">Menu</button>
+    </div>
+  </header>
+
+  <dialog class="menu" data-menu aria-label="Menu">
+    <div class="menu__head">
+      <p>Rami Martinez</p>
+      <button class="top__menu" type="button" data-menu-close>Close</button>
+    </div>
+    <ul class="menu__stops">
+      <li><a href="../../work/ensemble/"><time>2:10 am</time><span><b translate="no">Ensemble</b> A team of AI agents that writes software</span></a></li>
+      <li><a href="../../work/caduceus/"><time>10:40 am</time><span><b translate="no">Caduceus</b> An agent for insurance approvals</span></a></li>
+      <li><a href="../../work/switchyard/"><time>12:00 pm</time><span><b translate="no">Switchyard</b> An LLM gateway that tests which model to use</span></a></li>
+      <li><a href="../../work/experience/"><time>4:18 pm</time><span><b>Experience</b> A bank for four years, a hospital system for nearly five</span></a></li>
+      <li><a href="../../#more" aria-current="true"><time>8:49 pm</time><span><b>More</b> A tutor, robots that keep to their mission, and a training app</span></a></li>
+      <li><a href="../../#about"><time>7:32 am</time><span><b>About</b> Who I am, and how to reach me</span></a></li>
+    </ul>
+    <p class="menu__links">
+      <a href="../../">Front page</a>
+      <a href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+      <a href="https://github.com/0vertrained">GitHub</a>
+    </p>
+  </dialog>
+
+  <div class="day" data-day data-land="../../assets/img/land/">
+    <canvas class="stage" data-stage aria-hidden="true"></canvas>
+    <canvas class="front" data-front aria-hidden="true"></canvas>
+
+    <main class="page" id="main" data-page>
+      <article class="scene scene--study scene--night" data-scene data-word="ASTROLABE" data-at="2026-12-26T17:36:00-07:00" data-pan="0.6" style="--flat: #424369" aria-labelledby="title">
+        <picture class="still"><source media="(max-width: 47.99rem)" srcset="../../assets/img/day/astrolabe-narrow.webp"><img src="../../assets/img/day/astrolabe.webp" alt="" loading="lazy" decoding="async"></picture>
+        <div class="wall" id="astrolabe">
+          <header class="lead">
+            <h1 id="title"><span class="said">Astrolabe. </span>A star lights only when you remember.</h1>
+            <div class="lead__words">
+              <p class="lede"><span translate="no">Astrolabe</span> is a tutor I’m building for myself, with <button class="fact" type="button" popovertarget="source-astrolabe-ideas">256 ideas</button> in five subjects so far. Every idea is a star. It lights when you answer for it with the book closed, and fades as you forget it. With the book open you can ask Claude, which starts with a hint. <strong>Help never lights a star.</strong></p>
+              <div class="acts">
+                <button class="button button--main" type="button" data-star-begin hidden>Light a star</button>
+              </div>
+            </div>
+            <figure class="lead__show star" data-star data-lamp="0.05" aria-labelledby="star-title">
+              <p class="star__title" id="star-title"><span data-needs-js>Answer from memory and a star lights. Peek and it doesn’t.</span><noscript>A question from memory, in the app</noscript></p>
+              <div class="duo hung__frame">
+                <div class="duo__glass" data-star-glass>
+                  <picture><source media="(max-width: 47.99rem), (min-width: 56rem) and (max-width: 75.99rem)" srcset="../../assets/img/astrolabe/folded.webp" width="672" height="1202"><img data-lamp-of src="../../assets/img/astrolabe/opened.webp" width="1456" height="1014" decoding="async" alt="The app on an opened phone. On the left the sky, close to the star called Attention. On the right a question: “it” takes 90 percent from “dog” and 10 percent from “ball”. What does it become?"></picture>
+                </div>
+              </div>
+              <p class="star__foot">The questions, the marking and the timing are the app’s own. The progress is made up.</p>
+              <p class="said" data-star-said aria-live="polite"></p>
+            </figure>
+          </header>
+
+          <section class="part">
+            <div class="part__said">
+              <h2>Being helped feels like learning.</h2>
+              <p>In a trial at a high school, students with a chatbot did <button class="fact" type="button" popovertarget="source-astrolabe-practice">48%</button> better in practice. Then came the exam, without it, and they did <button class="fact" type="button" popovertarget="source-astrolabe-exam">17%</button> worse than students who had never had one. A version that gave hints instead of answers did no such harm. I use these models every day and I’m learning how they work, so I wanted a tutor that can’t flatter me.</p>
+            </div>
+            <dl class="made">
+              <div><dt>Made by</dt><dd>Me, alone, in December 2026</dd></div>
+              <div><dt>Made with</dt><dd>Plain JavaScript and three.js, with Swift around it on the iPhone. FSRS-7 times the reviews</dd></div>
+              <div><dt>Its tutor</dt><dd>Claude, which gets the worked solution along with every question</dd></div>
+              <div><dt>Where it is</dt><dd>On my phone since December 24, 2026, as an app of its own and inside Claude</dd></div>
+            </dl>
+          </section>
+
+          <section class="part">
+            <h2>Three decisions</h2>
+            <ul class="choices">
+              <li>
+                <h3>Help never counts.</h3>
+                <p><b>Why</b> The page is blue while the book is closed. Peek or slip and it turns over, and on white you get all the help you want. But that was practice. The star waits for new numbers, from memory.</p>
+                <p><b>What it cost</b> It’s slow to show for itself. A whole lesson lights one star, and it’s asked again the next day.</p>
+              </li>
+              <li>
+                <h3>Code asks and marks. Claude explains.</h3>
+                <p><b>Why</b> A model can make up a wrong question, and call a right answer wrong. So each idea has a small program that sets the numbers, knows the answer and knows the usual slips. Claude never has to come up with a solution. It gets one.</p>
+                <p><b>What it cost</b> You can’t just ask it for a new subject. Somebody has to write the map, the lessons and the programs first.</p>
+              </li>
+              <li>
+                <h3>No chat box to begin with.</h3>
+                <p><b>Why</b> In a university trial <button class="fact" type="button" popovertarget="source-astrolabe-opened">15%</button> of the students ever opened the tutor built into their course, and <button class="fact" type="button" popovertarget="source-astrolabe-answers">74%</button> of the requests wanted the answer. So the app opens on what you’re about to forget, and you ask about the page in front of you.</p>
+                <p><b>What it cost</b> A question that isn’t about an idea on the map has no place to go.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="part">
+            <div class="part__told">
+              <h2>Turn the year and watch it fade.</h2>
+              <p>Every idea has a forgetting curve of its own, worked out from the answers so far. The app asks again on the day it would come to mind nine times in ten. That’s after a day at first, then after weeks, then after months.</p>
+              <p>Leave this sky alone for a month, and <button class="fact" type="button" popovertarget="source-astrolabe-alone">6 of 36</button> ideas would still be that fresh. Answer what comes up, and it’s all of them, for <span class="held"><button class="fact" type="button" popovertarget="source-astrolabe-reviews">68 questions</button>,</span> about two a day.</p>
+              <p>An astrolabe is an old brass instrument for telling where the stars stand on any day of the year. This one does it with what I know.</p>
+            </div>
+            <figure class="fade" data-fade aria-labelledby="fade-title">
+              <p class="fade__title" id="fade-title"><span data-needs-js>Turn the pointer to a day</span><noscript>A month from now, without a look</noscript></p>
+              <div class="fade__plate">
+                <img src="../../assets/img/astrolabe/ring.webp" width="1024" height="1026" loading="lazy" decoding="async" alt="A sky of ideas in a brass ring with the months on it. The pointer stands a month from now, and most of the stars have turned orange.">
+                <canvas class="fade__sky" data-fade-sky aria-hidden="true"></canvas>
+                <canvas class="fade__ring" data-fade-ring aria-hidden="true"></canvas>
+              </div>
+              <div class="fade__hands">
+                <p class="fade__day"><label for="fade-day">From today to a year from now</label><output for="fade-day" data-fade-date data-plain>In a month</output></p>
+                <input class="fade__range" type="range" id="fade-day" data-fade-range min="0" max="365" step="1" value="30">
+                <fieldset class="fade__modes">
+                  <legend class="said">Reviews</legend>
+                  <label><input type="radio" name="fade-mode" value="alone" checked>Leave it alone</label>
+                  <label><input type="radio" name="fade-mode" value="kept">Answer what comes up</label>
+                </fieldset>
+              </div>
+              <p class="fade__said" data-fade-said data-plain>A month from now, 6 of 36 ideas would still come to mind nine times in ten.</p>
+              <p class="said" data-fade-heard aria-live="polite"></p>
+            </figure>
+          </section>
+
+          <section class="part">
+            <div class="part__told">
+              <h2>What went wrong: the numbers were right, and the sentences weren’t.</h2>
+              <p>A program can check what a program asks. SymPy, which knows nothing of my code, solved <button class="fact" type="button" popovertarget="source-astrolabe-solved">19,200</button> of the questions again and agreed on every one. I had nothing like it for the words between them.</p>
+              <p>I drafted the lessons with a model, and it writes a wrong sentence as smoothly as a right one. <button class="fact" type="button" popovertarget="source-astrolabe-sentences">Eight</button> of them claimed too much or gave a wrong reason, and only reading them again brought it up. Now every page of the app has a button that says “Something’s wrong here”.</p>
+            </div>
+            <ul class="redone" aria-label="Four of the eight, before and after">
+              <li><p data-plain>“22,050 a second. A bit more than people can hear. <del>That’s where the odd number comes from.</del> <ins>The odd number comes from video recorders: the first CDs were made with them.</ins>”</p></li>
+              <li><p data-plain>“Large language models have <del>hundreds of billions of them.</del> <ins>billions of them, and the largest hundreds of billions.</ins>”</p></li>
+              <li><p data-plain>“The first ones managed <del>about three pages.</del> <ins>a page or two.</ins>”</p></li>
+              <li><p data-plain>“That’s called hysteresis, and <ins>nearly</ins> every refrigerator has it.”</p></li>
+            </ul>
+          </section>
+
+          <section class="part">
+            <h2>What I measured</h2>
+            <ul class="counts">
+              <li><strong><button class="fact" type="button" popovertarget="source-astrolabe-solved">19,200 of 19,200</button></strong><p>questions on linear algebra to which a second program found the same answer.</p></li>
+              <li><strong><button class="fact" type="button" popovertarget="source-astrolabe-sums">0 of 4,281</button></strong><p>calculations in those lessons that came out wrong when they were worked out again.</p></li>
+              <li><strong><button class="fact" type="button" popovertarget="source-astrolabe-placed">12 questions</button></strong><p>to find where somebody stands among <span data-plain>64</span> ideas. The people were made up by a program.</p><svg class="dots" viewBox="0 0 120 10" width="120" height="10" aria-hidden="true" focusable="false"><path d="M5 5h110.5"/></svg></li>
+              <li><strong><button class="fact" type="button" popovertarget="source-astrolabe-same">3,900 of 3,900</button></strong><p>questions on which this page and the app agree, word for word.</p></li>
+              <li><strong><button class="fact" type="button" popovertarget="source-astrolabe-tests">190</button></strong><p>automated tests, all passing.</p></li>
+            </ul>
+            <details class="all">
+              <summary>Every measurement, with its source</summary>
+              <table><thead><tr><th scope="col">Result</th><th scope="col">What was measured</th><th scope="col">When, and where to check</th></tr></thead><tbody><tr><td>19,200 of 19,200</td><td>Questions on linear algebra, 300 on each of its 64 ideas, whose answer SymPy found again from the raw numbers.</td><td>December 26, 2026<br><a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#the-questions-and-their-answers">How it was checked</a></td></tr><tr><td>0 of 4,281</td><td>Calculations written in the lessons on linear algebra that came out wrong when a program worked them out again.</td><td>December 26, 2026<br><a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#the-questions-and-their-answers">How it was checked</a></td></tr><tr><td>Eight</td><td>Sentences in the lessons on machine learning and electronics that claimed too much or gave a wrong reason, found by reading them once more.</td><td>December 24, 2026<br><a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#the-eight-sentences">All eight, before and after</a></td></tr><tr><td>12 questions</td><td>What it took on average to find where somebody stands among the 64 ideas of linear algebra: 12.2 questions, and 24 at most. 97.8% of the stars were right.</td><td>December 26, 2026<br><a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#finding-somebodys-place">How they were made up</a></td></tr><tr><td>3,900 of 3,900</td><td>Questions that came out the same, word for word, in this page and in the app: a hundred on each idea the page can ask about.</td><td>December 26, 2026<br><a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#what-the-page-runs">How it was compared</a></td></tr><tr><td>6 of 36</td><td>Ideas of the made-up sky on this page that would still be recalled nine times in ten after 30 days without a look at them.</td><td>December 26, 2026<br><a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#what-the-page-runs">The forecast</a></td></tr><tr><td>68 questions</td><td>What it takes to keep all 36 ideas that fresh for the same 30 days, if as many answers go wrong as the forecast expects.</td><td>December 26, 2026<br><a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#what-the-page-runs">The forecast</a></td></tr><tr><td>190</td><td>Automated tests, all passing: the math, the placement, the timing, the log of answers, and a way through every part of every lesson.</td><td>December 26, 2026<br><a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#the-questions-and-their-answers">How they are run</a></td></tr><tr><td>48%</td><td>How much better students with a plain GPT-4 chat did in practice than those with only their books. With a version that gave hints it was 127%.</td><td>Published in 2025<br><a href="https://doi.org/10.1073/pnas.2422633122">Bastani and others, in PNAS</a></td></tr><tr><td>17%</td><td>How much worse the students who had practiced with the plain chat did on the exam, without it, than those who never had one. The version with hints did about as well as no chat at all.</td><td>Published in 2025<br><a href="https://doi.org/10.1073/pnas.2422633122">Bastani and others, in PNAS</a></td></tr><tr><td>15%</td><td>Students who ever used a tutor built into their course, of all who had it: 14.63%. The trial had 2,379 students at the University of Maryland, and drew lots for which courses got the tutor.</td><td>Fall 2025<br><a href="https://edworkingpapers.com/sites/default/files/ai26-1598.pdf">Liu and others, a working paper</a></td></tr><tr><td>74%</td><td>Requests to that tutor that asked for the answer outright: 73.8% of 3,460.</td><td>Fall 2025<br><a href="https://edworkingpapers.com/sites/default/files/ai26-1598.pdf">Liu and others, a working paper</a></td></tr></tbody></table>
+            </details>
+          </section>
+
+          <section class="part">
+            <div class="halves">
+              <div>
+                <h2>What this doesn’t prove</h2>
+                <p>That it teaches. I set the bar before I wrote the first lesson: <button class="fact" type="button" popovertarget="source-astrolabe-bar">80%</button> right on new problems, thirty days after learning the idea, without help. The first of those numbers come at the end of January. They’ll be mine alone, and one learner isn’t a trial.</p>
+              </div>
+              <div>
+                <h2>What comes next</h2>
+                <p>Those numbers, whatever they are. Then a contest with a free tutor: a coin sends each new topic to one or the other, both get the same time, and a month later I take the same kind of test on all of them.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+
+      <section class="scene scene--next scene--night" data-scene data-word="LATTICE" data-at="2026-12-26T20:49:00-07:00" data-pan="1" style="--flat: #293357" data-down aria-labelledby="next-title">
+        <div class="scene__gap"><picture class="still"><source media="(max-width: 47.99rem)" srcset="../../assets/img/day/lattice-narrow.webp"><img src="../../assets/img/day/lattice.webp" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="wall" id="next">
+          <div class="next">
+            <h2 id="next-title"><span class="said">Next: Lattice. </span><a href="../../work/lattice/">The robot is blocked. The mission isn’t.</a></h2>
+            <div>
+              <p class="lede">A control plane that keeps a mission going when a robot can’t: it replans, waits for a person, and hands over to another robot.</p>
+              <div class="acts">
+                <a class="button button--main" href="../../work/lattice/">Read the case study</a>
+                <a class="button" href="../../#work">All the work</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <div class="source" popover id="source-astrolabe-ideas">
+      <p>Linear algebra has 64, machine learning, computer science and electronics 50, 50 and 46, and Spanish 46. Each has a lesson and a program that makes its questions.</p>
+      <p class="source__foot"><span>December 24, 2026</span> <a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md">What was measured, and how</a></p>
+    </div>
+    <div class="source" popover id="source-astrolabe-practice">
+      <p>How much better students with a plain GPT-4 chat did in practice than those with only their books. With a version that gave hints it was 127%.</p>
+      <p><b>What it doesn’t say</b> One high school in Turkey, and only math.</p>
+      <p class="source__foot"><span>Published in 2025</span> <a href="https://doi.org/10.1073/pnas.2422633122">Bastani and others, in PNAS</a></p>
+    </div>
+    <div class="source" popover id="source-astrolabe-exam">
+      <p>How much worse the students who had practiced with the plain chat did on the exam, without it, than those who never had one. The version with hints did about as well as no chat at all.</p>
+      <p><b>What it doesn’t say</b> One high school in Turkey, and only math.</p>
+      <p class="source__foot"><span>Published in 2025</span> <a href="https://doi.org/10.1073/pnas.2422633122">Bastani and others, in PNAS</a></p>
+    </div>
+    <div class="source" popover id="source-astrolabe-opened">
+      <p>Students who ever used a tutor built into their course, of all who had it: 14.63%. The trial had 2,379 students at the University of Maryland, and drew lots for which courses got the tutor.</p>
+      <p class="source__foot"><span>Fall 2025</span> <a href="https://edworkingpapers.com/sites/default/files/ai26-1598.pdf">Liu and others, a working paper</a></p>
+    </div>
+    <div class="source" popover id="source-astrolabe-answers">
+      <p>Requests to that tutor that asked for the answer outright: 73.8% of 3,460.</p>
+      <p><b>What it doesn’t say</b> Sorted by the paper’s authors, who say that it doesn’t show how much thinking was left out.</p>
+      <p class="source__foot"><span>Fall 2025</span> <a href="https://edworkingpapers.com/sites/default/files/ai26-1598.pdf">Liu and others, a working paper</a></p>
+    </div>
+    <div class="source" popover id="source-astrolabe-alone">
+      <p>Ideas of the made-up sky on this page that would still be recalled nine times in ten after 30 days without a look at them.</p>
+      <p><b>What it doesn’t say</b> A forecast by FSRS-7 with its standard settings. It’s fitted to many people, and not to this one.</p>
+      <p class="source__foot"><span>December 26, 2026</span> <a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#what-the-page-runs">The forecast</a></p>
+    </div>
+    <div class="source" popover id="source-astrolabe-reviews">
+      <p>What it takes to keep all 36 ideas that fresh for the same 30 days, if as many answers go wrong as the forecast expects.</p>
+      <p><b>What it doesn’t say</b> A forecast by FSRS-7 with its standard settings.</p>
+      <p class="source__foot"><span>December 26, 2026</span> <a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#what-the-page-runs">The forecast</a></p>
+    </div>
+    <div class="source" popover id="source-astrolabe-solved">
+      <p>Questions on linear algebra, 300 on each of its 64 ideas, whose answer SymPy found again from the raw numbers.</p>
+      <p><b>What it doesn’t say</b> The other four subjects have no second program to solve their questions. Their own tests see that each has one right answer and a way to it.</p>
+      <p class="source__foot"><span>December 26, 2026</span> <a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#the-questions-and-their-answers">How it was checked</a></p>
+    </div>
+    <div class="source" popover id="source-astrolabe-sentences">
+      <p>Sentences in the lessons on machine learning and electronics that claimed too much or gave a wrong reason, found by reading them once more.</p>
+      <p><b>What it doesn’t say</b> It’s how many were found. There may be more.</p>
+      <p class="source__foot"><span>December 24, 2026</span> <a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#the-eight-sentences">All eight, before and after</a></p>
+    </div>
+    <div class="source" popover id="source-astrolabe-sums">
+      <p>Calculations written in the lessons on linear algebra that came out wrong when a program worked them out again.</p>
+      <p class="source__foot"><span>December 26, 2026</span> <a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#the-questions-and-their-answers">How it was checked</a></p>
+    </div>
+    <div class="source" popover id="source-astrolabe-placed">
+      <p>What it took on average to find where somebody stands among the 64 ideas of linear algebra: 12.2 questions, and 24 at most. 97.8% of the stars were right.</p>
+      <p><b>What it doesn’t say</b> The 280 people were made up by a program. For the one it judged worst, 46 of 64 stars were right.</p>
+      <p class="source__foot"><span>December 26, 2026</span> <a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#finding-somebodys-place">How they were made up</a></p>
+    </div>
+    <div class="source" popover id="source-astrolabe-same">
+      <p>Questions that came out the same, word for word, in this page and in the app: a hundred on each idea the page can ask about.</p>
+      <p><b>What it doesn’t say</b> The page can ask about 39 of the 50 ideas in machine learning. The others come with a picture of the app’s own.</p>
+      <p class="source__foot"><span>December 26, 2026</span> <a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#what-the-page-runs">How it was compared</a></p>
+    </div>
+    <div class="source" popover id="source-astrolabe-tests">
+      <p>Automated tests, all passing: the math, the placement, the timing, the log of answers, and a way through every part of every lesson.</p>
+      <p class="source__foot"><span>December 26, 2026</span> <a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md#the-questions-and-their-answers">How they are run</a></p>
+    </div>
+    <div class="source" popover id="source-astrolabe-bar">
+      <p>The share of new problems to get right, without help, 30 days after learning their idea, before the first stage of the project counts as passed.</p>
+      <p class="source__foot"><span>Set on December 23, 2026, before the first lesson</span> <a href="https://github.com/0vertrained/0vertrained.github.io/blob/main/tools/astrolabe/README.md">What was measured so far</a></p>
+    </div>
+    </main>
+
+    <footer class="colophon colophon--night page" style="--flat: #293357">
+      <div class="colophon__in">
+        <p>Press a number with a dotted line under it to see how it was measured. <span class="live">The light is Santa Fe’s at the hour over the page, on December 26, 2026, worked out in your browser.</span><span class="stills">The pictures are stills of December 26, 2026 in Santa Fe. In a browser that can draw it, the light is live.</span> <a href="../../#about">Who I am, and how to reach me</a>.</p>
+        <p>© 2026 Rami Martinez. Nothing about your visit is tracked.</p>
+        <button type="button" data-track-toggle hidden>Show what a computer picks out of the view</button>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>
