@@ -103,9 +103,22 @@
       "pan": 1,
       "flat": "#9a90a3",
       "still": "about"
+    },
+    "lost": {
+      "word": "LOST",
+      "pan": -0.8,
+      "flat": "#eadfd5",
+      "still": "lost"
     }
   },
   "next": {
+    "ensemble": {
+      "name": "Ensemble",
+      "finding": "I built a team of agents. One agent was enough.",
+      "line": "A team of AI agents that writes software, and the test that showed a single agent could do the same work.",
+      "link": "work/ensemble/",
+      "act": "Read the case study"
+    },
     "caduceus": {
       "name": "Caduceus",
       "finding": "{{plain 100%}} on clean cases. So I wrote messy ones.",

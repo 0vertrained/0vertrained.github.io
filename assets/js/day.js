@@ -282,7 +282,7 @@ async function start() {
     liveAt = live.getTime();
     // From the hour it is now to the first scene's night: tonight's, or last night's, and in the dark of it over
     // to the night the page's day begins.
-    if (!scenes[0].date) courses[0] = course(liveAt, nightNear(live, scenes[1].date));
+    if (last && !scenes[0].date) courses[0] = course(liveAt, nightNear(live, scenes[1].date));
     for (let i = 0; i < last; i++) courses[i] ??= course(scenes[i].date.getTime(), scenes[i + 1].date.getTime());
   }
 
@@ -795,6 +795,12 @@ async function start() {
     sun.hidden = false;
   }
 
+  /** The hour it is now, on the day that the page is about. */
+  function sameHour(date) {
+    const day = 24 * HOUR;
+    return new Date(hours[0].getTime() + ((((date - hours[0]) % day) + day) % day));
+  }
+
   /** Where an hour of the page's day is along the path. */
   function whereOn(date) {
     let k = 0;
@@ -817,7 +823,7 @@ async function start() {
       }
     }
     if (sun.hidden || !pathSize.width) return;
-    const x = study ? whereOn(date) : u ? lerp(across(i), across(i + 1), u) : across(i);
+    const x = study ? whereOn(scenes[i].date ? date : sameHour(date)) : u ? lerp(across(i), across(i + 1), u) : across(i);
     sun.style.transform = `translate(${(x * pathSize.width).toFixed(1)}px, ${((heightOf(lit.sun.elevation) / 60) * pathSize.height).toFixed(1)}px)`;
     sun.dataset.down = String(lit.sun.elevation < -0.8);
   }

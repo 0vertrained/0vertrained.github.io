@@ -1,56 +1,137 @@
 <!doctype html>
-<html lang="en">
+<!-- Written by site/build.mjs from site/pages/404.html. Change that one, and build again. -->
+<html lang="en" class="study">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>No page at this address, on Rami Martinez’s site</title>
-  <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#edefea" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d131a" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#7ea7d8">
   <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="robots" content="noindex">
   <link rel="preload" href="/assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/assets/css/site.css">
-  <script>document.documentElement.classList.add("js")</script>
-  <script type="module" src="/assets/js/main.js"></script>
+  <link rel="stylesheet" href="/assets/css/day.css">
+  <link rel="stylesheet" href="/assets/css/study.css">
+  <link rel="stylesheet" href="/assets/css/parts/lost.css">
+  <link rel="modulepreload" href="/assets/js/day.js">
+  <link rel="modulepreload" href="/assets/js/scene.js">
+  <link rel="modulepreload" href="/assets/js/plaster.js">
+  <link rel="modulepreload" href="/assets/js/sky.js">
+  <link rel="modulepreload" href="/assets/js/skyline.js">
+  <link rel="modulepreload" href="/assets/js/skyline-data.js">
+  <link rel="modulepreload" href="/assets/js/land.js">
+  <link rel="modulepreload" href="/assets/js/palette.js">
+  <script>
+    // From one page of the site to the next, the old one stays in view until this one's light is drawn (day.js).
+    (function (html) {
+      var shown = "::view-transition-new(root)", drawn = false;
+      html.classList.add("js");
+      window.arrive = function () { drawn = true; };
+      addEventListener("pagereveal", function (event) {
+        if (event.viewTransition && !drawn) event.viewTransition.ready.then(function () {
+          var wait = html.animate({ opacity: [0, 0] }, { duration: 1600, pseudoElement: shown, fill: "forwards" });
+          window.arrive = function () {
+            window.arrive = function () {};
+            html.animate({ opacity: [0, 1] }, { duration: 340, easing: "ease-out", pseudoElement: shown, fill: "forwards" });
+            wait.cancel();
+          };
+          if (drawn) window.arrive();
+          wait.finished.then(window.arrive, function () {});
+        }, function () {});
+      });
+    })(document.documentElement);
+  </script>
+  <noscript><style>video[data-play], [data-needs-js] { display: none !important }</style></noscript>
+  <script type="module" src="/assets/js/day.js"></script>
+  <script type="module" src="/assets/js/study.js"></script>
 </head>
-<body class="page">
+<body>
   <a class="skip" href="#main">Skip to the ways back</a>
 
-  <nav class="sitebar" data-sitebar aria-label="Rami Martinez’s work">
-    <ul class="sitebar__links">
-      <li><a class="sitebar__home" href="/"><span>Rami<span class="sitebar__surname"> Martinez</span></span></a></li>
-      <li><a href="/work/ensemble/"><span translate="no">Ensemble</span> <span class="sitebar__what">AI agent team</span></a></li>
-      <li><a href="/work/caduceus/"><span translate="no">Caduceus</span> <span class="sitebar__what">Insurance approvals</span></a></li>
-      <li><a href="/work/switchyard/"><span translate="no">Switchyard</span> <span class="sitebar__what">LLM gateway</span></a></li>
-      <li><a href="/work/lattice/"><span translate="no">Lattice</span> <span class="sitebar__what">Robot missions</span></a></li>
-      <li><a href="/work/overtrained/"><span translate="no">0VERTRAINED</span> <span class="sitebar__what">Training app</span></a></li>
-      <li><a href="/work/experience/">Experience</a></li>
-      <li><a href="/#contact">Contact</a></li>
+  <header class="top" data-top>
+    <div class="top__in">
+      <a class="top__name" href="/">Rami Martinez<span class="top__clock" data-clock aria-hidden="true"></span></a>
+      <nav class="path" data-path aria-label="The work">
+        <svg class="path__line" viewBox="0 0 720 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="" vector-effect="non-scaling-stroke"></polyline></svg>
+        <ul class="path__stops">
+          <li><a href="/work/ensemble/" data-at="2026-12-26T02:10:00-07:00"><b translate="no">Ensemble</b> <span>AI agent team</span></a></li>
+          <li><a href="/work/caduceus/" data-at="2026-12-26T10:40:00-07:00"><b translate="no">Caduceus</b> <span>Insurance approvals</span></a></li>
+          <li><a href="/work/switchyard/" data-at="2026-12-26T12:00:00-07:00"><b translate="no">Switchyard</b> <span>LLM gateway</span></a></li>
+          <li><a href="/work/experience/" data-at="2026-12-26T16:18:00-07:00"><b>Experience</b> <span>Bank and hospital</span></a></li>
+          <li><a href="/#more" data-at="2026-12-26T20:49:00-07:00"><b>More</b> <span>Training app, robots</span></a></li>
+          <li><a href="/#about" data-at="2026-12-27T07:32:00-07:00"><b>About</b> <span>And how to reach me</span></a></li>
+        </ul>
+        <span class="path__sun" data-sun aria-hidden="true" hidden></span>
+      </nav>
+      <nav class="top__links" aria-label="Elsewhere">
+        <a href="https://github.com/0vertrained">GitHub</a>
+        <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+        <a href="/assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      </nav>
+      <button class="top__menu" type="button" data-menu-open aria-haspopup="dialog">Menu</button>
+    </div>
+  </header>
+
+  <dialog class="menu" data-menu aria-label="Menu">
+    <div class="menu__head">
+      <p>Rami Martinez</p>
+      <button class="top__menu" type="button" data-menu-close>Close</button>
+    </div>
+    <ul class="menu__stops">
+      <li><a href="/work/ensemble/"><time>2:10 am</time><span><b translate="no">Ensemble</b> A team of AI agents that writes software</span></a></li>
+      <li><a href="/work/caduceus/"><time>10:40 am</time><span><b translate="no">Caduceus</b> An agent for insurance approvals</span></a></li>
+      <li><a href="/work/switchyard/"><time>12:00 pm</time><span><b translate="no">Switchyard</b> An LLM gateway that tests which model to use</span></a></li>
+      <li><a href="/work/experience/"><time>4:18 pm</time><span><b>Experience</b> A bank for four years, a hospital system for nearly five</span></a></li>
+      <li><a href="/#more"><time>8:49 pm</time><span><b>More</b> A training app, and robots that keep to their mission</span></a></li>
+      <li><a href="/#about"><time>7:32 am</time><span><b>About</b> Who I am, and how to reach me</span></a></li>
     </ul>
-    <a class="sitebar__resume" href="/assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
-  </nav>
+    <p class="menu__links">
+      <a href="/">Front page</a>
+      <a href="/assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+      <a href="https://github.com/0vertrained">GitHub</a>
+    </p>
+  </dialog>
 
-  <main id="main">
-    <section class="lost" aria-labelledby="lost-title">
-      <h1 class="lost__title" id="lost-title">There’s no page at this address</h1>
-      <p>The address may be mistyped, or the page may have moved. Everything on this site is one step from here.</p>
-      <ul class="lost__ways">
-        <li><a href="/">The front page</a> <span>The work in brief, and how to reach me</span></li>
-        <li><a href="/work/ensemble/" translate="no">Ensemble</a> <span>A team of AI agents that writes software and isn’t allowed to grade its own work</span></li>
-        <li><a href="/work/caduceus/" translate="no">Caduceus</a> <span>An AI agent for insurance approvals that keeps patient data inside the clinic</span></li>
-        <li><a href="/work/switchyard/" translate="no">Switchyard</a> <span>An LLM gateway that records what every call costs and tests which model the work needs</span></li>
-        <li><a href="/work/lattice/" translate="no">Lattice</a> <span>Software that keeps a robot’s mission going when the route is blocked or the robot changes</span></li>
-        <li><a href="/work/overtrained/" translate="no">0VERTRAINED</a> <span>A training app for people who lift and race, designed and built alone</span></li>
-        <li><a href="/work/experience/">Experience</a> <span>What I did at JPMorgan Chase and Presbyterian Healthcare Services</span></li>
-        <li><a href="/assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">The résumé</a> <span>One page, PDF</span></li>
-      </ul>
-    </section>
-  </main>
+  <div class="day" data-day data-land="/assets/img/land/">
+    <canvas class="stage" data-stage aria-hidden="true"></canvas>
+    <canvas class="front" data-front aria-hidden="true"></canvas>
 
-  <footer class="colophon">
-    <p>© 2026 Rami Martinez. Set in Archivo and Source Serif&nbsp;4. Nothing about your visit is tracked.</p>
-  </footer>
+    <main class="page" id="main" data-page>
+      <article class="scene scene--study scene--last" data-scene data-word="LOST" data-pan="-0.8" style="--flat: #eadfd5" aria-labelledby="title">
+        <picture class="still"><source media="(max-width: 47.99rem)" srcset="/assets/img/day/lost-narrow.webp"><img src="/assets/img/day/lost.webp" alt="" loading="lazy" decoding="async"></picture>
+        <div class="wall" id="lost">
+          <header class="lead">
+            <h1 id="title">There’s no page at this address.</h1>
+            <div class="lead__words">
+              <p class="lede">It may be mistyped, or the page may have moved when I rebuilt the site. Everything here is one step away.</p>
+            </div>
+            <nav class="lead__show" aria-label="Every page">
+              <ul class="ways">
+              <li><a href="/">The front page</a><span>The work in brief, and how to reach me</span></li>
+              <li><a href="/work/ensemble/" translate="no">Ensemble</a><span>I built a team of agents. One agent was enough.</span></li>
+              <li><a href="/work/caduceus/" translate="no">Caduceus</a><span><span data-plain>100%</span> on clean cases. So I wrote messy ones.</span></li>
+              <li><a href="/work/switchyard/" translate="no">Switchyard</a><span>The cheap model was the wrong one.</span></li>
+              <li><a href="/work/experience/">Experience</a><span>The work I can’t screenshot.</span></li>
+              <li><a href="/work/lattice/" translate="no">Lattice</a><span>The robot is blocked. The mission isn’t.</span></li>
+              <li><a href="/work/overtrained/" translate="no">0VERTRAINED</a><span>One answer each morning.</span></li>
+              <li><a href="/assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">The résumé</a><span>One page, PDF</span></li>
+            </ul>
+            </nav>
+          </header>
+        </div>
+      </article>
+
+    
+    </main>
+
+    <footer class="colophon page" style="--flat: #eadfd5">
+      <div class="colophon__in">
+        <p><span class="live">The light is Santa Fe’s as it is now, worked out in your browser.</span><span class="stills">The pictures are stills of December 26, 2026 in Santa Fe. In a browser that can draw it, the light is live.</span> <a href="/#about">Who I am, and how to reach me</a>.</p>
+        <p>© 2026 Rami Martinez. Nothing about your visit is tracked.</p>
+        <button type="button" data-track-toggle hidden>Show what a computer picks out of the view</button>
+      </div>
+    </footer>
+  </div>
 </body>
 </html>

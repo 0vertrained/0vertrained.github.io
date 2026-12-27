@@ -29,7 +29,7 @@
 }
 
 /* It and the foot of the page fill the last window between them, so the page ends where the next one begins. */
-.scene--next .wall {
+:is(.scene--next, .scene--last) .wall {
   min-height: calc(100svh - var(--parapet) - var(--below) - var(--foot));
 }
 

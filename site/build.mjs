@@ -1,4 +1,4 @@
-// Writes the case studies: site/pages/*.html in, work/*/index.html out. Nothing to install, and nothing runs on the
+// Writes the case studies and 404.html: site/pages/*.html in, work/*/index.html out. Nothing to install, and nothing runs on the
 // server; the pages it writes are committed, and GitHub Pages serves them as they are.
 //
 //   node site/build.mjs           writes the pages
@@ -11,6 +11,7 @@
 //   {{dots 51}} {{dots 18 3}}      as many dots, the last three of them hollow
 //   {{facts a.b a.c}}              a table of these facts, out of facts.json
 //   {{note knee out}}              Caduceus's made-up referrals, before and after its de-identifier, run here
+//   {{ways}}                       a list of every page, for the one that isn't there
 //
 // Every number on a page is one of the first two, a date, or part of a name listed in NAMES. The check says which
 // isn't, so nothing is claimed here that doesn't say how it was measured.
@@ -175,18 +176,61 @@ const still = (name) =>
 /** The wall's colour where there is no light to work it out by, and words at full strength on one that is mid-grey. */
 const flat = (s) => `--flat: ${s.flat}${s.between ? "; --flat-ink: #fff; --flat-soft: 100%" : ""}`;
 
-const scene = (key, s) => `data-scene data-word="${s.word}" data-at="${s.at}" data-pan="${s.pan}" style="${flat(s)}"`;
+/** A scene without an hour of its own has the one that it is. */
+const scene = (key, s) => `data-scene data-word="${s.word}"${s.at ? ` data-at="${s.at}"` : ""} data-pan="${s.pan}" style="${flat(s)}"`;
 
 const hrefOf = (stop) => (["more", "about"].includes(stop.id) ? `${up}#${stop.id}` : `${up}work/${stop.id}/`);
+
+/** What search engines and shared links are told about a page. */
+function described(meta) {
+  const address = `${site.url}work/${meta.slug}/`;
+  return `  <meta name="description" content="${text(meta.description)}">
+  <link rel="canonical" href="${address}">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="${address}">
+  <meta property="og:title" content="${text(meta.shareTitle ?? meta.title)}">
+  <meta property="og:description" content="${text(meta.shareLine ?? meta.description)}">
+  <meta property="og:image" content="${site.url}assets/img/${meta.share}">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="${text(meta.shareAlt)}">
+  <meta name="twitter:card" content="summary_large_image">`;
+}
+
+/** The way out: the next project, already standing there. */
+const onward = (next, nextScene, id) => `
+      <section class="scene scene--next${nextScene.night ? " scene--night" : ""}" ${scene(id, nextScene)} data-down aria-labelledby="next-title">
+        <div class="scene__gap">${still(nextScene.still)}</div>
+        <div class="wall" id="next">
+          <div class="next">
+            <h2 id="next-title"><span class="said">Next: ${next.name}. </span><a href="${up}${next.link}">${next.finding}</a></h2>
+            <div>
+              <p class="lede">${next.line}</p>
+              <div class="acts">
+                <a class="button button--main" href="${up}${next.link}">${next.act}</a>
+                <a class="button" href="${up}#work">All the work</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+`;
+
+const isName = (name) => (/^(Ensemble|Caduceus|Switchyard|Lattice|0VERTRAINED|Astrolabe)$/.test(name) ? ' translate="no"' : "");
+
+/** Every page there is, for somebody who has come to one there isn't. */
+const ways = () => `<ul class="ways">
+              <li><a href="${up}">The front page</a><span>The work in brief, and how to reach me</span></li>
+${Object.values(site.next).filter(({ link }) => link.startsWith("work/")).map(({ name, finding, link }) => `              <li><a href="${up}${link}"${isName(name)}>${name}</a><span>${finding}</span></li>`).join("\n")}
+              <li><a href="${up}assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">The résumé</a><span>One page, PDF</span></li>
+            </ul>`;
 
 function layout(meta, body, sources) {
   const mine = site.scenes[meta.scene];
   const next = site.next[meta.next];
   const nextScene = site.scenes[meta.next];
-  const address = `${site.url}work/${meta.slug}/`;
-  const image = `${site.url}assets/img/${meta.share}`;
+  const end = nextScene ?? mine; // the scene that the foot of the page belongs to
   const mark = (stop) => (stop.id === meta.stop ? ` aria-current="${meta.slug === stop.id ? "page" : "true"}"` : "");
-  const translate = (name) => (/^(Ensemble|Caduceus|Switchyard|Lattice|0VERTRAINED|Astrolabe)$/.test(name) ? ' translate="no"' : "");
   return `<!doctype html>
 <!-- Written by site/build.mjs from site/pages/${meta.slug}.html. Change that one, and build again. -->
 <html lang="en" class="study${mine.night ? " study--night dark sky-dark" : ""}">
@@ -194,20 +238,10 @@ function layout(meta, body, sources) {
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>${text(meta.title)}</title>
-  <meta name="description" content="${text(meta.description)}">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="${meta.sky}">
-  <link rel="canonical" href="${address}">
   <link rel="icon" href="${up}assets/img/favicon.svg" type="image/svg+xml">
-  <meta property="og:type" content="article">
-  <meta property="og:url" content="${address}">
-  <meta property="og:title" content="${text(meta.shareTitle ?? meta.title)}">
-  <meta property="og:description" content="${text(meta.shareLine ?? meta.description)}">
-  <meta property="og:image" content="${image}">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="${text(meta.shareAlt)}">
-  <meta name="twitter:card" content="summary_large_image">
+${meta.lost ? '  <meta name="robots" content="noindex">' : described(meta)}
   <link rel="preload" href="${up}assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="${up}assets/css/day.css">
   <link rel="stylesheet" href="${up}assets/css/study.css">${(meta.styles ?? []).map((s) => `\n  <link rel="stylesheet" href="${up}assets/css/parts/${s}">`).join("")}
@@ -225,7 +259,7 @@ function layout(meta, body, sources) {
   <script type="module" src="${up}assets/js/study.js"></script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to the case study</a>
+  <a class="skip" href="#main">Skip to the ${meta.lost ? "ways back" : "case study"}</a>
 
   <header class="top" data-top>
     <div class="top__in">
@@ -233,7 +267,7 @@ function layout(meta, body, sources) {
       <nav class="path" data-path aria-label="The work">
         <svg class="path__line" viewBox="0 0 720 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="" vector-effect="non-scaling-stroke"></polyline></svg>
         <ul class="path__stops">
-${site.stops.map((s) => `          <li><a href="${hrefOf(s)}" data-at="${s.at}"${mark(s)}><b${translate(s.name)}>${s.name}</b> <span>${s.what}</span></a></li>`).join("\n")}
+${site.stops.map((s) => `          <li><a href="${hrefOf(s)}" data-at="${s.at}"${mark(s)}><b${isName(s.name)}>${s.name}</b> <span>${s.what}</span></a></li>`).join("\n")}
         </ul>
         <span class="path__sun" data-sun aria-hidden="true" hidden></span>
       </nav>
@@ -252,7 +286,7 @@ ${site.stops.map((s) => `          <li><a href="${hrefOf(s)}" data-at="${s.at}"$
       <button class="top__menu" type="button" data-menu-close>Close</button>
     </div>
     <ul class="menu__stops">
-${site.stops.map((s) => `      <li><a href="${hrefOf(s)}"${mark(s)}><time>${s.time}</time><span><b${translate(s.name)}>${s.name}</b> ${s.menu}</span></a></li>`).join("\n")}
+${site.stops.map((s) => `      <li><a href="${hrefOf(s)}"${mark(s)}><time>${s.time}</time><span><b${isName(s.name)}>${s.name}</b> ${s.menu}</span></a></li>`).join("\n")}
     </ul>
     <p class="menu__links">
       <a href="${up}">Front page</a>
@@ -267,35 +301,19 @@ ${site.stops.map((s) => `      <li><a href="${hrefOf(s)}"${mark(s)}><time>${s.ti
     <canvas class="front" data-front aria-hidden="true"></canvas>
 
     <main class="page" id="main" data-page>
-      <article class="scene scene--study${mine.night ? " scene--night" : ""}" ${scene(meta.scene, mine)} aria-labelledby="title">
+      <article class="scene scene--study${mine.night ? " scene--night" : ""}${next ? "" : " scene--last"}" ${scene(meta.scene, mine)} aria-labelledby="title">
         ${still(mine.still)}
         <div class="wall" id="${meta.scene}">
 ${body.trimEnd()}
         </div>
       </article>
-
-      <section class="scene scene--next${nextScene.night ? " scene--night" : ""}" ${scene(meta.next, nextScene)} data-down aria-labelledby="next-title">
-        <div class="scene__gap">${still(nextScene.still)}</div>
-        <div class="wall" id="next">
-          <div class="next">
-            <h2 id="next-title"><span class="said">Next: ${next.name}. </span><a href="${up}${next.link}">${next.finding}</a></h2>
-            <div>
-              <p class="lede">${next.line}</p>
-              <div class="acts">
-                <a class="button button--main" href="${up}${next.link}">${next.act}</a>
-                <a class="button" href="${up}#work">All the work</a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
+${next ? onward(next, nextScene, meta.next) : ""}
     ${sources}
     </main>
 
-    <footer class="colophon${nextScene.night ? " colophon--night" : ""} page" style="${flat(nextScene)}">
+    <footer class="colophon${end.night ? " colophon--night" : ""} page" style="${flat(end)}">
       <div class="colophon__in">
-        <p>Press a number with a dotted line under it to see how it was measured. <span class="live">The light is Santa Fe’s at the hour over the page, on December 26, 2026, worked out in your browser.</span><span class="stills">The pictures are stills of December 26, 2026 in Santa Fe. In a browser that can draw it, the light is live.</span> <a href="${up}#about">Who I am, and how to reach me</a>.</p>
+        <p>${meta.lost ? "" : "Press a number with a dotted line under it to see how it was measured. "}<span class="live">The light is Santa Fe’s ${meta.lost ? "as it is now" : "at the hour over the page, on December 26, 2026"}, worked out in your browser.</span><span class="stills">The pictures are stills of December 26, 2026 in Santa Fe. In a browser that can draw it, the light is live.</span> <a href="${up}#about">Who I am, and how to reach me</a>.</p>
         <p>© 2026 Rami Martinez. Nothing about your visit is tracked.</p>
         <button type="button" data-track-toggle hidden>Show what a computer picks out of the view</button>
       </div>
@@ -316,9 +334,11 @@ for (const file of readdirSync(join(here, "pages")).sort()) {
   for (const [, key] of body.matchAll(/\|([\w.-]+)\]\]/g)) usedFacts.add(key);
   for (const [, keys] of body.matchAll(/\{\{facts ([^}]+)\}\}/g)) for (const key of keys.trim().split(/\s+/)) usedFacts.add(key);
   const { filled, sources } = fill(body, meta.slug);
-  const html = layout(meta, filled, sources).replace(/\{\{plain ([^}]+)\}\}/g, (_, words) => `<span data-plain>${words}</span>`);
+  let html = layout(meta, filled.replace("{{ways}}", ways), sources).replace(/\{\{plain ([^}]+)\}\}/g, (_, words) => `<span data-plain>${words}</span>`);
+  // A missing page can be missing anywhere, so its links are written from the root.
+  if (meta.lost) html = html.replaceAll(`"${up}`, '"/').replaceAll(`srcset="${up}`, 'srcset="/');
   for (const stray of new Set(strayNumbers(html.slice(html.indexOf("<main"))))) complain(meta.slug, `“${stray}” has no source`);
-  const page = `work/${meta.slug}/index.html`;
+  const page = meta.lost ? `${meta.slug}.html` : `work/${meta.slug}/index.html`;
   if (checking) {
     if (read(page) !== html) complain(meta.slug, `${page} is not what site/ makes; run node site/build.mjs`);
   } else {
