@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The wall of the film</title>
+<link rel="icon" href="data:,">
+<!-- The wall and the word on it, as the site draws them (assets/js/scene.js), at any instant and with the word as far
+     up as it is told. film.py lays them over the landscape. The site mixes the wall over the land pixel by pixel, so
+     the same wall in front of a black land and a white one gives both its colour and how much of the land it hides. -->
+<style>
+  @font-face { font-family: "Archivo Relief"; src: url("../../assets/fonts/archivo.woff2") format("woff2"); font-weight: 900; font-stretch: 125%; }
+  html, body { margin: 0; overflow: hidden; background: #000; }
+  canvas { display: block; }
+</style>
+<canvas></canvas>
+<script type="module">
+  import { ABOVE, WALL_AZ, createScene, lightingAt } from "../../assets/js/scene.js";
+  import { photographsFor } from "../../assets/js/land.js";
+
+  const SCALE = 120; // pixels to a degree, so that everything behind the letters is on the flat photographs
+  const canvas = document.querySelector("canvas");
+  const scene = createScene(canvas, { software: true });
+  await document.fonts.load('900 100px "Archivo Relief"');
+  for (const [name, colour] of [["black", "#000"], ["white", "#fff"]]) {
+    const flat = Object.assign(document.createElement("canvas"), { width: 64, height: 16 });
+    const paint = flat.getContext("2d");
+    paint.fillStyle = colour;
+    paint.fillRect(0, 0, 64, 16);
+    scene.addPhoto(name, flat);
+  }
+
+  const clamp = (x, lo, hi) => Math.min(hi, Math.max(lo, x));
+  const smooth = (a, b, x) => {
+    const t = clamp((x - a) / (b - a), 0, 1);
+    return t * t * (3 - 2 * t);
+  };
+
+  /** How far each letter is up when the word is `up` of the way, as on the site (assets/js/day.js). */
+  function letters(word, up) {
+    const each = 0.42;
+    const step = (1 - each) / Math.max(1, word.text.length - 1);
+    return [...word.text].map((_, k) => {
+      const t = clamp((up - k * step) / each, 0, 1);
+      const out = 1 - (1 - smooth(0, 0.85, t)) ** 1.5;
+      return [(1 - out) * (ABOVE * word.cap + 8), smooth(0.7, 1, t)];
+    });
+  }
+
+  let camera = "";
+  /**
+   * `at`: the instant. `width`, `height`: of the frame, whose wall begins `parapet` down it. `ratio`: how large the
+   * plaster's grain is. `word`, its capitals `cap` high and no wider than `most`, `up` of the way. `lamps`: lit
+   * screens, each a box and a colour. `rows`: the first row wanted and the one after the last.
+   * Returns a PNG: those rows in front of black, and under them the same in front of white.
+   */
+  window.wall = async ({ at, width, height, ratio = 1, parapet, word = "", cap = 100, most = width, up = 0, lamps = [], rows = [0, height] }) => {
+    const key = [width, height, ratio].join();
+    if (key !== camera) {
+      camera = key;
+      canvas.style.width = `${width / ratio}px`;
+      canvas.style.height = `${height / ratio}px`;
+      const reach = width / SCALE + 5;
+      scene.resize({ width, height, ratio, scale: SCALE, from: WALL_AZ - reach / 2, to: WALL_AZ + reach / 2 });
+    }
+    const [first, end] = rows;
+    const picture = Object.assign(document.createElement("canvas"), { width, height: 2 * (end - first) });
+    const paper = picture.getContext("2d", { alpha: false });
+    const cast = word ? scene.cast(word, { cap, maxWidth: most }) : null;
+    const lit = lightingAt(new Date(at));
+    ["black", "white"].forEach((name, i) => {
+      scene.draw({ lit, az: WALL_AZ, horizon: first - 24, parapet, word: cast, letters: cast ? letters(cast, up) : [], land: [[name, 1]], lamps });
+      scene.finish();
+      paper.drawImage(canvas, 0, first, width, end - first, 0, i * (end - first), width, end - first);
+    });
+    return { picture: picture.toDataURL("image/png"), cap: cast?.cap, wide: cast?.width };
+  };
+
+  /** The land by itself, for the first and the last picture of a time-lapse: `at`, `width`, `height`, `scale` in pixels
+   *  to a degree, and how far down the `horizon` is. Returns a JPEG. */
+  window.land = async ({ at, width, height, scale, horizon }) => {
+    scene.addStars(await import("../../assets/js/stars.js"));
+    camera = "";
+    canvas.style.width = `${width}px`;
+    canvas.style.height = `${height}px`;
+    const reach = Math.max(44, width / scale + 5);
+    scene.resize({ width, height, ratio: 1, scale, from: WALL_AZ - reach / 2, to: WALL_AZ + reach / 2 });
+    const lit = lightingAt(new Date(at));
+    const land = photographsFor(lit.sun, { still: true });
+    for (const [name] of land) {
+      const photograph = Object.assign(new Image(), { src: `../../assets/img/land/${name}.webp` });
+      await photograph.decode();
+      scene.addPhoto(name, photograph);
+    }
+    scene.draw({ lit, az: WALL_AZ, horizon, parapet: height * 5, land });
+    scene.finish();
+    return canvas.toDataURL("image/jpeg", 0.96);
+  };
+  document.title = "ready";
+</script>
+</html>

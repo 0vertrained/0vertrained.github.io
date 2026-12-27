@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>The words of the film</title>
+<link rel="icon" href="data:,">
+<!-- What is written on the wall, in the site's own type. film.py puts one thing at a time on the page, takes its picture
+     with nothing behind it, and lays it over the film. `wide` is 1920 by 1080, `tall` is 1080 by 1350. -->
+<style>
+  @font-face { font-family: "Archivo"; src: url("../../assets/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+
+  html, body { margin: 0; background: none; }
+  body { position: relative; overflow: hidden; color: var(--ink); font: 480 30px/1.35 "Archivo", sans-serif; --ink: #141a21; -webkit-font-smoothing: antialiased; }
+  body.lit { --ink: #eef1ec; }
+  p { margin: 0; }
+  .soft { opacity: 0.84; }
+
+  .wide { width: 1920px; height: 1080px; }
+  .tall { width: 1080px; height: 1350px; }
+
+  /* One line of the story. */
+  .line { position: absolute; font-weight: 680; font-stretch: 106%; letter-spacing: -0.016em; line-height: 1.05; text-wrap: balance; }
+  .wide .line { left: 110px; top: 526px; width: 850px; font-size: 80px; }
+  .tall .line { left: 60px; top: 492px; width: 966px; font-size: 78px; }
+
+  /* What the screen beside it is. */
+  .note { position: absolute; font-size: 30px; line-height: 1.3; }
+  .wide .note { left: 110px; bottom: 47px; width: 860px; }
+  .tall .note { left: 60px; top: 1284px; width: 960px; }
+
+  /* Whose film it is, and the hour. */
+  .bar { position: absolute; }
+  .wide .bar { left: 110px; top: 40px; }
+  .tall .bar { left: 60px; top: 36px; }
+  .bar b { display: block; font-weight: 680; font-size: 36px; font-stretch: 104%; line-height: 1.2; }
+  .bar span { display: block; font-size: 30px; font-weight: 520; line-height: 1.3; font-variant-numeric: tabular-nums; }
+
+  /* Switchyard's results, as pegs in the wall: the same board as on the site, with larger type. */
+  .board { position: absolute; }
+  .wide .board { left: 1010px; top: 526px; width: 790px; height: 512px; --left: 84px; }
+  .tall .board { left: 60px; top: 672px; width: 960px; height: 600px; --left: 90px; }
+  .board__title { position: absolute; left: var(--left); right: 0; top: 0; font-weight: 650; font-size: 30px; line-height: 1.2; }
+  .board__field { position: absolute; left: var(--left); right: 0; top: 66px; bottom: 44px; }
+  .board__line { position: absolute; left: 0; right: 0; top: calc((104 - var(--v)) / 68 * 100%); border-top: 2px solid rgb(20 26 33 / 0.24); }
+  .board__line span { position: absolute; right: 100%; padding-right: 18px; font-size: 27px; line-height: 1; transform: translateY(-50%); font-variant-numeric: tabular-nums; opacity: 0.84; }
+  .board__cost { position: absolute; left: calc(var(--h) * 1%); top: 100%; font-size: 27px; line-height: 1; transform: translate(-50%, 14px); font-variant-numeric: tabular-nums; opacity: 0.84; }
+  .peg { position: absolute; left: calc(var(--h) * 1%); top: calc((104 - var(--v)) / 68 * 100%); width: 0; height: 0; --r: 22px; }
+  .peg i { position: absolute; inset: calc(-1 * var(--r)); border-radius: 50%; background: radial-gradient(circle at 66% 28%, #8d99a4 0 7px, #5b6875 9px); }
+  .peg::before { content: ""; position: absolute; inset: calc(-1 * var(--r)); border-radius: 50%; background: rgb(14 18 28 / 0.6); filter: blur(9px); transform: translate(-30px, 21px); }
+  .peg span { position: absolute; left: 40px; top: 0; white-space: nowrap; font-weight: 620; font-size: 32px; line-height: 1.12; transform: translateY(-50%); }
+  .peg span b { display: block; font-weight: 740; font-stretch: 106%; font-size: 52px; letter-spacing: -0.01em; }
+  .peg--other span { font-size: 27px; font-weight: 520; line-height: 1; left: 0; top: auto; bottom: 28px; transform: translateX(-50%); }
+  /* Each clear of the line it stands next to. */
+  .peg--best span { transform: translateY(-37%); }
+  .peg--old span { transform: translateY(-90%); }
+  .peg--best { --r: 28px; }
+  .peg--best i { background: radial-gradient(circle at 66% 28%, #6fb5ae 0 8px, #0a6b67 10px); }
+  .peg--old { --r: 28px; }
+  .peg--old i { background: radial-gradient(circle at 66% 28%, #55606b 0 8px, #141a21 10px); }
+
+  /* The end. */
+  .wide .end { position: absolute; left: 110px; top: 530px; width: 1700px; }
+  .tall .end { position: absolute; left: 60px; top: 520px; width: 960px; }
+  .end h1 { margin: 0; font-weight: 680; font-stretch: 106%; letter-spacing: -0.018em; line-height: 1.02; }
+  .wide .end h1 { font-size: 128px; }
+  .tall .end h1 { font-size: 122px; }
+  .end p { font-size: 42px; line-height: 1.3; font-weight: 520; }
+  .wide .end p { margin-top: 40px; }
+  .tall .end p { margin-top: 48px; font-size: 44px; }
+  .end p strong { font-weight: 680; }
+  .end .where { font-weight: 680; font-stretch: 104%; margin-top: 16px !important; font-size: 52px !important; text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.2em; }
+
+  .pointer { position: absolute; left: 20px; top: 20px; }
+  .rows { position: absolute; left: 0; top: 0; }
+  .rows span { display: block; height: 48px; font-size: 30px; font-weight: 520; line-height: 48px; font-variant-numeric: tabular-nums; }
+</style>
+<body class="wide"></body>
+<script type="module">
+  await document.fonts.load('680 86px "Archivo"');
+  await document.fonts.load('480 30px "Archivo"');
+  /** Puts `html` on a page of the shape `shape`, in light ink if it is `lit` from behind by the night. */
+  window.put = async (shape, html, lit = false) => {
+    document.body.className = shape + (lit ? " lit" : "");
+    document.body.innerHTML = html;
+    await document.fonts.ready;
+  };
+  document.title = "ready";
+</script>
+</html>
