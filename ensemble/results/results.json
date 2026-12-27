@@ -1,6 +1,73 @@
 {
-  "builtAt": "2026-12-27T00:46:37.456Z",
+  "builtAt": "2026-12-27T03:53:46.281Z",
   "runs": [
+    {
+      "name": "20261227-035322-benchmark10",
+      "number": 10,
+      "startedAt": "2026-12-27T03:38:26.579Z",
+      "finished": true,
+      "cutOff": 0,
+      "models": {
+        "strong": "switchyard/ensemble",
+        "fast": "switchyard/ensemble",
+        "roles": {}
+      },
+      "answered": [
+        "switchyard/anthropic/claude-haiku-5-5"
+      ],
+      "repeats": 1,
+      "crews": [
+        {
+          "crew": "team",
+          "scored": 2,
+          "solved": 2,
+          "tasks": 2,
+          "rate": 1,
+          "margin": 0,
+          "checksPassed": 4,
+          "checksTotal": 4,
+          "modelCalls": 58,
+          "tokens": 1127595,
+          "durationSec": 1116
+        }
+      ],
+      "tasks": [
+        {
+          "id": "yaml-empty-value-newlines",
+          "title": "A blank line after an empty map value is doubled",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 50,
+          "tokens": 1002476,
+          "durationSec": 881,
+          "source": {
+            "repo": "eemeli/yaml",
+            "link": "https://github.com/eemeli/yaml/pull/642"
+          }
+        },
+        {
+          "id": "yaml-flow-key-blank-line",
+          "title": "A flow collection key after a blank line or a comment is not read",
+          "crew": "team",
+          "runs": 1,
+          "scored": 1,
+          "solved": 1,
+          "checksPassed": 2,
+          "checksTotal": 2,
+          "modelCalls": 8,
+          "tokens": 125119,
+          "durationSec": 235,
+          "source": {
+            "repo": "eemeli/yaml",
+            "link": "https://github.com/eemeli/yaml/pull/700"
+          }
+        }
+      ]
+    },
     {
       "name": "20261227-004600-benchmark9",
       "number": 9,
@@ -1973,6 +2040,33 @@
     }
   ],
   "groups": [
+    {
+      "tasks": [
+        {
+          "id": "yaml-empty-value-newlines",
+          "title": "A blank line after an empty map value is doubled"
+        },
+        {
+          "id": "yaml-flow-key-blank-line",
+          "title": "A flow collection key after a blank line or a comment is not read"
+        }
+      ],
+      "runs": [
+        10
+      ],
+      "models": [
+        {
+          "model": "switchyard/ensemble (anthropic/claude-haiku-5-5)",
+          "crew": "team",
+          "runs": 1,
+          "scored": 2,
+          "solved": 2,
+          "modelCalls": 58,
+          "tokens": 1127595,
+          "durationSec": 1116
+        }
+      ]
+    },
     {
       "tasks": [
         {
