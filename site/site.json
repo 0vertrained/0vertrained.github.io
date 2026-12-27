@@ -79,6 +79,29 @@
       "pan": -0.2,
       "flat": "#e9e2d9",
       "still": "experience"
+    },
+    "lattice": {
+      "word": "LATTICE",
+      "at": "2026-12-26T20:49:00-07:00",
+      "pan": 1,
+      "flat": "#293357",
+      "night": true,
+      "still": "lattice"
+    },
+    "overtrained": {
+      "word": "0VERTRAINED",
+      "at": "2026-12-27T06:16:00-07:00",
+      "pan": -0.5,
+      "flat": "#5f6a88",
+      "night": true,
+      "still": "overtrained"
+    },
+    "about": {
+      "word": "MARTINEZ",
+      "at": "2026-12-27T07:32:00-07:00",
+      "pan": 1,
+      "flat": "#9a90a3",
+      "still": "about"
     }
   },
   "next": {
@@ -102,6 +125,27 @@
       "line": "Four years building software at JPMorgan Chase, and nearly five in a hospital system before that.",
       "link": "work/experience/",
       "act": "Read about the work"
+    },
+    "lattice": {
+      "name": "Lattice",
+      "finding": "The robot is blocked. The mission isn’t.",
+      "line": "A control plane that keeps a mission going when a robot can’t: it replans, waits for a person, and hands over to another robot.",
+      "link": "work/lattice/",
+      "act": "Read the case study"
+    },
+    "overtrained": {
+      "name": "0VERTRAINED",
+      "finding": "One answer each morning.",
+      "line": "A training app that tells you how hard to train today, from a week of your own numbers and never from one rough night.",
+      "link": "work/overtrained/",
+      "act": "Read the case study"
+    },
+    "about": {
+      "name": "About",
+      "finding": "Why it has to show its work.",
+      "line": "Who I am, where I learned that, and how to reach me.",
+      "link": "#about",
+      "act": "Read about me"
     }
   }
 }

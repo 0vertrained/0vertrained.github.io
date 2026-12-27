@@ -1,0 +1,109 @@
+---
+{
+  "scene": "experience",
+  "stop": "experience",
+  "next": "lattice",
+  "sky": "#9baecc",
+  "title": "Experience: four years at JPMorgan Chase and nearly five in a hospital system, by Rami Martinez",
+  "description": "Four years building software at JPMorgan Chase, on an application that cut the average time to open an account from more than an hour to about fifteen minutes. Before that, nearly five years at Presbyterian Healthcare Services.",
+  "share": "share/experience.jpg",
+  "shareTitle": "The work I can’t screenshot.",
+  "shareLine": "Rami Martinez: four years building software at JPMorgan Chase, and nearly five in a hospital system before that.",
+  "shareAlt": "Experience: a bank for four years, a hospital system for nearly five, by Rami Martinez",
+  "styles": ["tubes.css"]
+}
+---
+          <header class="lead">
+            <h1 id="title"><span class="said">Experience. </span>The work I can’t screenshot.</h1>
+            <div class="lead__words">
+              <p class="lede">For four years I built software at JPMorgan Chase. Opening an account took more than an hour on average, and [[about fifteen minutes|experience.time]] with the application I helped launch. I was on call for three of the services behind it. <strong>Two of them are here, drawn from memory.</strong></p>
+              <div class="acts">
+                <a class="button button--main" href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé, one page</a>
+                <a class="button" href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+              </div>
+            </div>
+            <figure class="lead__show tubes" data-tubes aria-labelledby="tubes-title">
+              <p class="tubes__title" id="tubes-title">What the page has to ask for when a customer opens an account</p>
+              <div class="tubes__board">
+                <canvas data-tubes-canvas aria-hidden="true"></canvas>
+                <ul class="tubes__systems" aria-label="Systems inside the bank">
+                  <li class="plate" data-tubes-system>System</li>
+                  <li class="plate" data-tubes-system>System</li>
+                  <li class="plate" data-tubes-system>System</li>
+                  <li class="plate" data-tubes-system>System</li>
+                </ul>
+                <p class="plate tubes__gathers" data-tubes-gathers><b>Aggregator</b>Asks every system, and makes one answer of it</p>
+                <p class="plate tubes__kafka" data-tubes-kafka><b>Kafka</b>What happens to the application</p>
+                <p class="plate tubes__tells" data-tubes-tells><b>Event adapter</b>Passes each step on as it happens</p>
+                <div class="plate tubes__page" data-tubes-page>
+                  <b>The customer’s page</b>
+                  <ul class="tubes__rows" aria-hidden="true">
+                    <li data-tubes-row style="--long: 78%"></li>
+                    <li data-tubes-row style="--long: 56%"></li>
+                    <li data-tubes-row style="--long: 90%"></li>
+                    <li data-tubes-row style="--long: 67%"></li>
+                  </ul>
+                  <p class="tubes__status">Your application <strong data-tubes-status>Not started</strong></p>
+                  <button type="button" data-tubes-go>Open an account</button>
+                </div>
+              </div>
+              <div class="tubes__foot">
+                <p class="tubes__said" data-tubes-said aria-live="polite">Press the button, and watch what the page has to ask for.</p>
+                <p class="tubes__tally"><b data-tubes-asks data-plain>0</b>requests</p>
+                <p class="tubes__tally"><b data-tubes-refreshes data-plain>0</b>refreshes</p>
+                <button class="tubes__swap" type="button" data-tubes-swap>Take the two services out</button>
+              </div>
+            </figure>
+          </header>
+
+          <section class="part">
+            <div class="part__said">
+              <h2>Ask once, and never have to ask again.</h2>
+              <p>One service gathered everything a new application needs from the bank’s own systems, and sent it back as one answer. The other listened to what happened to the application and pushed each step to the browser, so a customer could watch it move without refreshing the page. The drawing leaves out the bank’s names. How many systems there are is made up, and so is the pace.</p>
+            </div>
+            <dl class="made">
+              <div><dt>Where</dt><dd>JPMorgan Chase, in Plano, Texas</dd></div>
+              <div><dt>When</dt><dd>October 2022 to October 2026</dd></div>
+              <div><dt>As</dt><dd>Software Engineer I, then II from January 2024</dd></div>
+              <div><dt>With</dt><dd>Java, Spring Boot, Kafka, server-sent events, React and TypeScript</dd></div>
+            </dl>
+          </section>
+
+          <section class="part">
+            <h2>Four years at the bank</h2>
+            <ul class="choices">
+              <li>
+                <h3>I sat with the bankers who used it.</h3>
+                <p><b>What it was</b> The application customers use to open an account. The average time went from more than an hour to about fifteen minutes.</p>
+                <p><b>My part</b> I helped launch it, watched bankers open accounts with it, and fixed what confused them.</p>
+              </li>
+              <li>
+                <h3>Three services, and I was on call.</h3>
+                <p><b>What it was</b> A proxy, and the two in the drawing.</p>
+                <p><b>My part</b> My team owned them until we handed them off, and I took my turn on call.</p>
+              </li>
+              <li>
+                <h3>A team of eight, for six months.</h3>
+                <p><b>What it was</b> Interim lead: code review, mentoring, running the sprints, and planning with product managers what to build next.</p>
+                <p><b>What we shipped</b> The first version of a way to report a death online. Whoever reports it needs only a few steps, and someone at the bank takes it from there.</p>
+              </li>
+              <li>
+                <h3>Tools for the engineers beside me.</h3>
+                <p><b>What it was</b> A page builder for the bank’s own components: drag them into place, and download a starter project with the code written.</p>
+                <p><b data-plain>And since 2025</b> I worked with AI coding agents every day, and wrote the skills the team’s agents used.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="part">
+            <div class="part__told">
+              <h2>Before that, the other side of the screen.</h2>
+              <p>I spent nearly five years at Presbyterian Healthcare Services in Albuquerque, between a doctor ordering a referral and the patient getting an appointment. I found out what the clinics needed, worked with the analysts until Epic, the hospital’s records system, did it, and then trained [[more than 600 people|experience.trained]] to use it.</p>
+              <p>That’s where I learned that software only counts once the person at the desk reaches for it. It’s also where <a href="../caduceus/">Caduceus</a> comes from.</p>
+              <p>App Academy was the bridge: {{plain 1,000}} hours of full-stack engineering, finished in June 2022.</p>
+            </div>
+            <figure class="hung crowd" aria-label="Six hundred dots, one for each person">
+              {{dots 600 across 40}}
+              <figcaption>Every dot is somebody I trained</figcaption>
+            </figure>
+          </section>

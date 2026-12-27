@@ -1,123 +1,248 @@
 <!doctype html>
-<html lang="en">
+<!-- Written by site/build.mjs from site/pages/experience.html. Change that one, and build again. -->
+<html lang="en" class="study">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Experience: JPMorgan Chase and Presbyterian Healthcare Services, by Rami Martinez</title>
-  <meta name="description" content="Rami Martinez’s work at JPMorgan Chase, where he helped cut the time to open an account from more than an hour to about fifteen minutes, and at Presbyterian Healthcare Services, where he trained more than 600 staff.">
-  <meta name="theme-color" content="#edefea" media="(prefers-color-scheme: light)">
-  <meta name="theme-color" content="#0d131a" media="(prefers-color-scheme: dark)">
-  <meta name="color-scheme" content="light dark">
+  <title>Experience: four years at JPMorgan Chase and nearly five in a hospital system, by Rami Martinez</title>
+  <meta name="description" content="Four years building software at JPMorgan Chase, on an application that cut the average time to open an account from more than an hour to about fifteen minutes. Before that, nearly five years at Presbyterian Healthcare Services.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#9baecc">
   <link rel="canonical" href="https://0vertrained.github.io/work/experience/">
   <link rel="icon" href="../../assets/img/favicon.svg" type="image/svg+xml">
   <meta property="og:type" content="article">
   <meta property="og:url" content="https://0vertrained.github.io/work/experience/">
-  <meta property="og:title" content="Rami Martinez’s experience: four years at a bank, nearly five in a hospital system">
-  <meta property="og:description" content="What he built and ran at JPMorgan Chase, and the software he helped people learn at Presbyterian Healthcare Services.">
-  <meta property="og:image" content="https://0vertrained.github.io/assets/img/og.jpg">
+  <meta property="og:title" content="The work I can’t screenshot.">
+  <meta property="og:description" content="Rami Martinez: four years building software at JPMorgan Chase, and nearly five in a hospital system before that.">
+  <meta property="og:image" content="https://0vertrained.github.io/assets/img/share/experience.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The name RAMI in plaster relief, lit low by the evening sun over Santa Fe, over the words: I build AI that has to show its work.">
+  <meta property="og:image:alt" content="Experience: a bank for four years, a hospital system for nearly five, by Rami Martinez">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="preload" href="../../assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="../../assets/fonts/source-serif-4.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../../assets/css/site.css">
-  <script>document.documentElement.classList.add("js")</script>
-  <script type="module" src="../../assets/js/main.js"></script>
+  <link rel="stylesheet" href="../../assets/css/day.css">
+  <link rel="stylesheet" href="../../assets/css/study.css">
+  <link rel="stylesheet" href="../../assets/css/parts/tubes.css">
+  <link rel="modulepreload" href="../../assets/js/day.js">
+  <link rel="modulepreload" href="../../assets/js/scene.js">
+  <link rel="modulepreload" href="../../assets/js/plaster.js">
+  <link rel="modulepreload" href="../../assets/js/sky.js">
+  <link rel="modulepreload" href="../../assets/js/skyline.js">
+  <link rel="modulepreload" href="../../assets/js/skyline-data.js">
+  <link rel="modulepreload" href="../../assets/js/land.js">
+  <link rel="modulepreload" href="../../assets/js/palette.js">
+  <script>
+    // From one page of the site to the next, the old one stays in view until this one's light is drawn (day.js).
+    (function (html) {
+      var shown = "::view-transition-new(root)", drawn = false;
+      html.classList.add("js");
+      window.arrive = function () { drawn = true; };
+      addEventListener("pagereveal", function (event) {
+        if (event.viewTransition && !drawn) event.viewTransition.ready.then(function () {
+          var wait = html.animate({ opacity: [0, 0] }, { duration: 1600, pseudoElement: shown, fill: "forwards" });
+          window.arrive = function () {
+            window.arrive = function () {};
+            html.animate({ opacity: [0, 1] }, { duration: 340, easing: "ease-out", pseudoElement: shown, fill: "forwards" });
+            wait.cancel();
+          };
+          if (drawn) window.arrive();
+          wait.finished.then(window.arrive, function () {});
+        }, function () {});
+      });
+    })(document.documentElement);
+  </script>
+  <noscript><style>video[data-play], [data-needs-js] { display: none !important }</style></noscript>
+  <script type="module" src="../../assets/js/day.js"></script>
+  <script type="module" src="../../assets/js/study.js"></script>
 </head>
-<body class="page">
-  <a class="skip" href="#main">Skip to the roles</a>
+<body>
+  <a class="skip" href="#main">Skip to the case study</a>
 
-  <nav class="sitebar" data-sitebar aria-label="Rami Martinez’s work">
-    <ul class="sitebar__links">
-      <li><a class="sitebar__home" href="../../"><span>Rami<span class="sitebar__surname"> Martinez</span></span></a></li>
-      <li><a href="../ensemble/"><span translate="no">Ensemble</span> <span class="sitebar__what">AI agent team</span></a></li>
-      <li><a href="../caduceus/"><span translate="no">Caduceus</span> <span class="sitebar__what">Insurance approvals</span></a></li>
-      <li><a href="../switchyard/"><span translate="no">Switchyard</span> <span class="sitebar__what">LLM gateway</span></a></li>
-      <li><a href="../lattice/"><span translate="no">Lattice</span> <span class="sitebar__what">Robot missions</span></a></li>
-      <li><a href="../overtrained/"><span translate="no">0VERTRAINED</span> <span class="sitebar__what">Training app</span></a></li>
-      <li><a href="../experience/" aria-current="page">Experience</a></li>
-      <li><a href="../../#contact">Contact</a></li>
+  <header class="top" data-top>
+    <div class="top__in">
+      <a class="top__name" href="../../">Rami Martinez<span class="top__clock" data-clock aria-hidden="true"></span></a>
+      <nav class="path" data-path aria-label="The work">
+        <svg class="path__line" viewBox="0 0 720 60" preserveAspectRatio="none" aria-hidden="true" focusable="false"><polyline points="" vector-effect="non-scaling-stroke"></polyline></svg>
+        <ul class="path__stops">
+          <li><a href="../../work/ensemble/" data-at="2026-12-26T02:10:00-07:00"><b translate="no">Ensemble</b> <span>AI agent team</span></a></li>
+          <li><a href="../../work/caduceus/" data-at="2026-12-26T10:40:00-07:00"><b translate="no">Caduceus</b> <span>Insurance approvals</span></a></li>
+          <li><a href="../../work/switchyard/" data-at="2026-12-26T12:00:00-07:00"><b translate="no">Switchyard</b> <span>LLM gateway</span></a></li>
+          <li><a href="../../work/experience/" data-at="2026-12-26T16:18:00-07:00" aria-current="page"><b>Experience</b> <span>Bank and hospital</span></a></li>
+          <li><a href="../../#more" data-at="2026-12-26T20:49:00-07:00"><b>More</b> <span>Training app, robots</span></a></li>
+          <li><a href="../../#about" data-at="2026-12-27T07:32:00-07:00"><b>About</b> <span>And how to reach me</span></a></li>
+        </ul>
+        <span class="path__sun" data-sun aria-hidden="true" hidden></span>
+      </nav>
+      <nav class="top__links" aria-label="Elsewhere">
+        <a href="https://github.com/0vertrained">GitHub</a>
+        <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+        <a href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      </nav>
+      <button class="top__menu" type="button" data-menu-open aria-haspopup="dialog">Menu</button>
+    </div>
+  </header>
+
+  <dialog class="menu" data-menu aria-label="Menu">
+    <div class="menu__head">
+      <p>Rami Martinez</p>
+      <button class="top__menu" type="button" data-menu-close>Close</button>
+    </div>
+    <ul class="menu__stops">
+      <li><a href="../../work/ensemble/"><time>2:10 am</time><span><b translate="no">Ensemble</b> A team of AI agents that writes software</span></a></li>
+      <li><a href="../../work/caduceus/"><time>10:40 am</time><span><b translate="no">Caduceus</b> An agent for insurance approvals</span></a></li>
+      <li><a href="../../work/switchyard/"><time>12:00 pm</time><span><b translate="no">Switchyard</b> An LLM gateway that tests which model to use</span></a></li>
+      <li><a href="../../work/experience/" aria-current="page"><time>4:18 pm</time><span><b>Experience</b> A bank for four years, a hospital system for nearly five</span></a></li>
+      <li><a href="../../#more"><time>8:49 pm</time><span><b>More</b> A training app, and robots that keep to their mission</span></a></li>
+      <li><a href="../../#about"><time>7:32 am</time><span><b>About</b> Who I am, and how to reach me</span></a></li>
     </ul>
-    <a class="sitebar__resume" href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
-  </nav>
+    <p class="menu__links">
+      <a href="../../">Front page</a>
+      <a href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé</a>
+      <a href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+      <a href="https://github.com/0vertrained">GitHub</a>
+    </p>
+  </dialog>
 
-  <main id="main">
-    <article class="project" aria-labelledby="experience-title">
-      <header class="project__head">
-        <h1 class="project__title" id="experience-title">Experience</h1>
-        <p class="project__kind">Four years as a software engineer at a bank. Nearly five before that in a hospital system, getting people through new software.</p>
-      </header>
+  <div class="day" data-day data-land="../../assets/img/land/">
+    <canvas class="stage" data-stage aria-hidden="true"></canvas>
+    <canvas class="front" data-front aria-hidden="true"></canvas>
 
-      <ol class="roles" aria-label="Roles, most recent first">
-        <li>
-          <div class="roles__head">
-            <h2>JPMorgan Chase</h2>
-            <p class="roles__when">Plano, Texas · Oct 2022 – Oct 2026</p>
-          </div>
-          <p class="roles__title">Software Engineer I, then Software Engineer II from January 2024</p>
-          <dl class="facts roles__marks">
-            <div><dt>Helped launch</dt><dd>A customer-facing application that brought the average time to open an account down from more than an hour to about fifteen minutes</dd></div>
-            <div><dt>Led</dt><dd>A team of eight for about six months, as interim lead</dd></div>
-            <div><dt>Built with</dt><dd>Java, Spring Boot, Kafka, server-sent events, React, TypeScript</dd></div>
-          </dl>
-          <div class="roles__story">
-            <p>I started on the back end: Java and Spring Boot services wired to the bank’s internal systems, and the React and TypeScript screens in front of them, which I designed, tested and released. As an Engineer II I helped launch a customer-facing application that cut the average time to open an account from more than an hour to about fifteen minutes. I sat with bankers while they opened accounts, then fixed what confused them.</p>
-            <p>My team owned three of the services behind it until we handed them off, and I was on call for them. One was a proxy. One gathered everything a new application needs from the bank’s internal systems and returned it in a single response, so the page made one request instead of many. The third listened to a stream of status events in Kafka and pushed each one to the browser as it happened, over server-sent events, so a customer saw their application move without refreshing the page.</p>
-            <p>We also built something for the engineers who came after us: a drag-and-drop page builder for the bank’s internal UI library. You arrange components on a canvas and download a starter project with the code already written, so a new developer picks up the syntax and the coding standards from something that works.</p>
-            <p>For about six months I was interim lead of the team of eight: code review, mentoring, running the sprints, and planning with product management what to build next. In that time we shipped the first version of a tool for one of the harder moments a bank handles. A customer or a beneficiary reports a death online in a few steps, and a member of the bank’s staff takes it from there, collecting the documents and seeing the accounts closed or transferred.</p>
-            <p>From the second half of 2025 I worked with AI coding agents every day, and the team used the skills I wrote for them.</p>
-          </div>
-        </li>
-        <li>
-          <div class="roles__head">
-            <h2>Presbyterian Healthcare Services</h2>
-            <p class="roles__when">Albuquerque, New Mexico · Oct 2016 – Jul 2021</p>
-          </div>
-          <p class="roles__title">Business Informatics III</p>
-          <dl class="facts roles__marks">
-            <div><dt>Trained</dt><dd>More than 600 staff across 100 departments</dd></div>
-            <div><dt>Systems</dt><dd>Epic Referrals and Cadence, in the specialty clinics and radiology</dd></div>
-            <div><dt>Tested</dt><dd>Epic upgrades, in user acceptance testing</dd></div>
-          </dl>
-          <div class="roles__story">
-            <p>Nearly five years on the hospital side of the screen. My work was the gap between a doctor ordering a referral and the patient getting an appointment, in the specialty clinics and in radiology. I found out what the clinics needed, worked with the analysts who configure Epic, the hospital’s records system, until its referral and scheduling tools did it, and then trained more than 600 staff across 100 departments to use them. That is where I learned that software only counts once the person at the desk reaches for it. I also took part in testing Epic upgrades before they went live, writing up defects and helping see them resolved.</p>
-            <p>Referrals are where prior authorization begins. Caduceus is the tool I would have wanted beside that desk.</p>
-          </div>
-        </li>
-        <li>
-          <div class="roles__head">
-            <h2>App Academy</h2>
-            <p class="roles__when">2022</p>
-          </div>
-          <p class="roles__title">Full-stack software engineering program, 1,000 hours</p>
-          <div class="roles__story">
-            <p>My bridge from the hospital side to the engineering side.</p>
-          </div>
-        </li>
-      </ol>
+    <main class="page" id="main" data-page>
+      <article class="scene scene--study" data-scene data-word="EXPERIENCE" data-at="2026-12-26T16:18:00-07:00" data-pan="-0.2" style="--flat: #e9e2d9" aria-labelledby="title">
+        <picture class="still"><source media="(max-width: 47.99rem)" srcset="../../assets/img/day/experience-narrow.webp"><img src="../../assets/img/day/experience.webp" alt="" loading="lazy" decoding="async"></picture>
+        <div class="wall" id="experience">
+          <header class="lead">
+            <h1 id="title"><span class="said">Experience. </span>The work I can’t screenshot.</h1>
+            <div class="lead__words">
+              <p class="lede">For four years I built software at JPMorgan Chase. Opening an account took more than an hour on average, and <button class="fact" type="button" popovertarget="source-experience-time">about fifteen minutes</button> with the application I helped launch. I was on call for three of the services behind it. <strong>Two of them are here, drawn from memory.</strong></p>
+              <div class="acts">
+                <a class="button button--main" href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé, one page</a>
+                <a class="button" href="https://www.linkedin.com/in/rami-m-2931099b">LinkedIn</a>
+              </div>
+            </div>
+            <figure class="lead__show tubes" data-tubes aria-labelledby="tubes-title">
+              <p class="tubes__title" id="tubes-title">What the page has to ask for when a customer opens an account</p>
+              <div class="tubes__board">
+                <canvas data-tubes-canvas aria-hidden="true"></canvas>
+                <ul class="tubes__systems" aria-label="Systems inside the bank">
+                  <li class="plate" data-tubes-system>System</li>
+                  <li class="plate" data-tubes-system>System</li>
+                  <li class="plate" data-tubes-system>System</li>
+                  <li class="plate" data-tubes-system>System</li>
+                </ul>
+                <p class="plate tubes__gathers" data-tubes-gathers><b>Aggregator</b>Asks every system, and makes one answer of it</p>
+                <p class="plate tubes__kafka" data-tubes-kafka><b>Kafka</b>What happens to the application</p>
+                <p class="plate tubes__tells" data-tubes-tells><b>Event adapter</b>Passes each step on as it happens</p>
+                <div class="plate tubes__page" data-tubes-page>
+                  <b>The customer’s page</b>
+                  <ul class="tubes__rows" aria-hidden="true">
+                    <li data-tubes-row style="--long: 78%"></li>
+                    <li data-tubes-row style="--long: 56%"></li>
+                    <li data-tubes-row style="--long: 90%"></li>
+                    <li data-tubes-row style="--long: 67%"></li>
+                  </ul>
+                  <p class="tubes__status">Your application <strong data-tubes-status>Not started</strong></p>
+                  <button type="button" data-tubes-go>Open an account</button>
+                </div>
+              </div>
+              <div class="tubes__foot">
+                <p class="tubes__said" data-tubes-said aria-live="polite">Press the button, and watch what the page has to ask for.</p>
+                <p class="tubes__tally"><b data-tubes-asks data-plain>0</b>requests</p>
+                <p class="tubes__tally"><b data-tubes-refreshes data-plain>0</b>refreshes</p>
+                <button class="tubes__swap" type="button" data-tubes-swap>Take the two services out</button>
+              </div>
+            </figure>
+          </header>
 
-      <div class="prose">
-        <p>I left JPMorgan Chase in October 2026 and have been building the projects on this site since.</p>
+          <section class="part">
+            <div class="part__said">
+              <h2>Ask once, and never have to ask again.</h2>
+              <p>One service gathered everything a new application needs from the bank’s own systems, and sent it back as one answer. The other listened to what happened to the application and pushed each step to the browser, so a customer could watch it move without refreshing the page. The drawing leaves out the bank’s names. How many systems there are is made up, and so is the pace.</p>
+            </div>
+            <dl class="made">
+              <div><dt>Where</dt><dd>JPMorgan Chase, in Plano, Texas</dd></div>
+              <div><dt>When</dt><dd>October 2022 to October 2026</dd></div>
+              <div><dt>As</dt><dd>Software Engineer I, then II from January 2024</dd></div>
+              <div><dt>With</dt><dd>Java, Spring Boot, Kafka, server-sent events, React and TypeScript</dd></div>
+            </dl>
+          </section>
+
+          <section class="part">
+            <h2>Four years at the bank</h2>
+            <ul class="choices">
+              <li>
+                <h3>I sat with the bankers who used it.</h3>
+                <p><b>What it was</b> The application customers use to open an account. The average time went from more than an hour to about fifteen minutes.</p>
+                <p><b>My part</b> I helped launch it, watched bankers open accounts with it, and fixed what confused them.</p>
+              </li>
+              <li>
+                <h3>Three services, and I was on call.</h3>
+                <p><b>What it was</b> A proxy, and the two in the drawing.</p>
+                <p><b>My part</b> My team owned them until we handed them off, and I took my turn on call.</p>
+              </li>
+              <li>
+                <h3>A team of eight, for six months.</h3>
+                <p><b>What it was</b> Interim lead: code review, mentoring, running the sprints, and planning with product managers what to build next.</p>
+                <p><b>What we shipped</b> The first version of a way to report a death online. Whoever reports it needs only a few steps, and someone at the bank takes it from there.</p>
+              </li>
+              <li>
+                <h3>Tools for the engineers beside me.</h3>
+                <p><b>What it was</b> A page builder for the bank’s own components: drag them into place, and download a starter project with the code written.</p>
+                <p><b data-plain>And since 2025</b> I worked with AI coding agents every day, and wrote the skills the team’s agents used.</p>
+              </li>
+            </ul>
+          </section>
+
+          <section class="part">
+            <div class="part__told">
+              <h2>Before that, the other side of the screen.</h2>
+              <p>I spent nearly five years at Presbyterian Healthcare Services in Albuquerque, between a doctor ordering a referral and the patient getting an appointment. I found out what the clinics needed, worked with the analysts until Epic, the hospital’s records system, did it, and then trained <button class="fact" type="button" popovertarget="source-experience-trained">more than 600 people</button> to use it.</p>
+              <p>That’s where I learned that software only counts once the person at the desk reaches for it. It’s also where <a href="../caduceus/">Caduceus</a> comes from.</p>
+              <p>App Academy was the bridge: <span data-plain>1,000</span> hours of full-stack engineering, finished in June 2022.</p>
+            </div>
+            <figure class="hung crowd" aria-label="Six hundred dots, one for each person">
+              <svg class="dots" viewBox="0 0 400 150" width="400" height="150" aria-hidden="true" focusable="false"><path d="M5 5h390.5M5 15h390.5M5 25h390.5M5 35h390.5M5 45h390.5M5 55h390.5M5 65h390.5M5 75h390.5M5 85h390.5M5 95h390.5M5 105h390.5M5 115h390.5M5 125h390.5M5 135h390.5M5 145h390.5"/></svg>
+              <figcaption>Every dot is somebody I trained</figcaption>
+            </figure>
+          </section>
+        </div>
+      </article>
+
+      <section class="scene scene--next scene--night" data-scene data-word="LATTICE" data-at="2026-12-26T20:49:00-07:00" data-pan="1" style="--flat: #293357" data-down aria-labelledby="next-title">
+        <div class="scene__gap"><picture class="still"><source media="(max-width: 47.99rem)" srcset="../../assets/img/day/lattice-narrow.webp"><img src="../../assets/img/day/lattice.webp" alt="" loading="lazy" decoding="async"></picture></div>
+        <div class="wall" id="next">
+          <div class="next">
+            <h2 id="next-title"><span class="said">Next: Lattice. </span><a href="../../work/lattice/">The robot is blocked. The mission isn’t.</a></h2>
+            <div>
+              <p class="lede">A control plane that keeps a mission going when a robot can’t: it replans, waits for a person, and hands over to another robot.</p>
+              <div class="acts">
+                <a class="button button--main" href="../../work/lattice/">Read the case study</a>
+                <a class="button" href="../../#work">All the work</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    <div class="source" popover id="source-experience-time">
+      <p>The average time to open an account with the application I helped launch. Before it, the average was more than an hour.</p>
+      <p><b>What it doesn’t say</b> It’s the bank’s own number, so there’s nothing public to link to, and it was a whole team’s work.</p>
+      <p class="source__foot"><a href="../../assets/Rami-Martinez-AI-Engineer.pdf">My résumé</a></p>
+    </div>
+    <div class="source" popover id="source-experience-trained">
+      <p>Staff in about 100 departments, trained on Epic’s referral and scheduling tools in the specialty clinics and radiology.</p>
+      <p><b>What it doesn’t say</b> Counted over nearly five years, and not public either.</p>
+      <p class="source__foot"><a href="../../assets/Rami-Martinez-AI-Engineer.pdf">My résumé</a></p>
+    </div>
+    </main>
+
+    <footer class="colophon colophon--night page" style="--flat: #293357">
+      <div class="colophon__in">
+        <p>Press a number with a dotted line under it to see how it was measured. <span class="live">The light is Santa Fe’s at the hour over the page, on December 26, 2026, worked out in your browser.</span><span class="stills">The pictures are stills of December 26, 2026 in Santa Fe. In a browser that can draw it, the light is live.</span> <a href="../../#about">Who I am, and how to reach me</a>.</p>
+        <p>© 2026 Rami Martinez. Nothing about your visit is tracked.</p>
+        <button type="button" data-track-toggle hidden>Show what a computer picks out of the view</button>
       </div>
-      <ul class="actions">
-        <li><a class="button button--primary" href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Read the résumé, one page</a></li>
-        <li><a class="button" href="https://www.linkedin.com/in/rami-m-2931099b">Message me on LinkedIn</a></li>
-      </ul>
-    </article>
-
-    <nav class="onward" aria-label="More work">
-      <a class="onward__next" href="../ensemble/">
-        <span class="onward__label">Next</span>
-        <span class="onward__name" translate="no">Ensemble</span>
-        <span class="onward__what">A team of AI agents that writes software and isn’t allowed to grade its own work</span>
-      </a>
-      <a class="onward__all" href="../../#work">All five pieces of work</a>
-    </nav>
-  </main>
-
-  <footer class="colophon">
-    <p>© 2026 Rami Martinez. Set in Archivo and Source Serif&nbsp;4. Nothing about your visit is tracked.</p>
-  </footer>
+    </footer>
+  </div>
 </body>
 </html>

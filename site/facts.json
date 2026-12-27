@@ -499,5 +499,23 @@
       "What would come next",
       "https://github.com/0vertrained/Switchyard/blob/main/docs/results.md#what-would-come-next"
     ]
+  },
+  "experience.time": {
+    "value": "about fifteen minutes",
+    "is": "The average time to open an account with the application I helped launch. Before it, the average was more than an hour.",
+    "limit": "It’s the bank’s own number, so there’s nothing public to link to, and it was a whole team’s work.",
+    "link": [
+      "My résumé",
+      "https://0vertrained.github.io/assets/Rami-Martinez-AI-Engineer.pdf"
+    ]
+  },
+  "experience.trained": {
+    "value": "more than 600 people",
+    "is": "Staff in about 100 departments, trained on Epic’s referral and scheduling tools in the specialty clinics and radiology.",
+    "limit": "Counted over nearly five years, and not public either.",
+    "link": [
+      "My résumé",
+      "https://0vertrained.github.io/assets/Rami-Martinez-AI-Engineer.pdf"
+    ]
   }
 }
