@@ -1,12 +1,12 @@
 name: Check the case studies
 
-# The case studies, the posts and the missing page are written by site/build.mjs and committed. This fails when a page is not what
+# The case studies, the film's page, the posts and the missing page are written by site/build.mjs and committed. This fails when a page is not what
 # the build makes, when a number on it doesn't say where it comes from, when Lattice's floor isn't the recorded one, or when
 # Astrolabe's made-up days aren't what its engine makes of them.
 on:
   push:
     branches: [main]
-    paths: [site/**, work/**, writing/**, 404.html, assets/data/**, assets/js/parts/**, lattice/demo/**, tools/lattice/**, tools/astrolabe/**, .github/workflows/check-pages.yml]
+    paths: [site/**, work/**, film/**, writing/**, 404.html, assets/data/**, assets/js/parts/**, lattice/demo/**, tools/lattice/**, tools/astrolabe/**, .github/workflows/check-pages.yml]
   pull_request:
 
 permissions:

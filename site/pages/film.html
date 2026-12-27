@@ -1,0 +1,65 @@
+---
+{
+  "scene": "film",
+  "next": "ensemble",
+  "folder": "film/",
+  "sky": "#0c1430",
+  "title": "The film: three projects in one day in Santa Fe, by Rami Martinez",
+  "description": "Three AI projects and what each one showed, over one day in Santa Fe. A film of 39 seconds, without sound, by Rami Martinez.",
+  "share": "share/film.jpg",
+  "shareTitle": "My work in 39 seconds",
+  "shareLine": "Three AI projects and what each one showed, over one day in Santa Fe. By Rami Martinez.",
+  "shareAlt": "A frame of the film: a plaster wall at night with the word ENSEMBLE standing on it, a lit screen with a team of pixel robots, and the words I built a team of AI agents, one for each role",
+  "styles": ["film.css"],
+  "film": { "file": "assets/video/film.mp4", "wide": 1600, "high": 900, "seconds": 39, "still": "assets/img/film/film.webp", "since": "2026-12-27" }
+}
+---
+          <header class="lead">
+            <h1 id="title">My work in {{plain 39}}&nbsp;seconds.</h1>
+            <div class="lead__words">
+              <p class="lede">Three projects and what each one showed me, over one day in Santa Fe. There’s no sound: every word is on the screen.</p>
+              <div class="acts">
+                <a class="button button--main" href="../../#work">See the work</a>
+                <a class="button" href="../../assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">Résumé<span class="wide">, one page</span></a>
+              </div>
+            </div>
+            <figure class="lead__show hung hung--lit film" data-lamp="0.07">
+              <div class="hung__frame">
+                <video controls muted playsinline preload="none" width="1600" height="900" data-play data-poster="../../assets/img/film/film.webp" data-poster-narrow="../../assets/img/film/film-tall.webp" aria-label="The film. Everything it says is written out below">
+                  <source media="(max-width: 47.99rem)" src="../../assets/video/film-tall.mp4" type="video/mp4">
+                  <source src="../../assets/video/film.mp4" type="video/mp4">
+                </video>
+                <noscript><a href="../../assets/video/film.mp4"><img src="../../assets/img/film/film.webp" width="1600" height="900" alt="Play the film. Everything it says is written out below"></a></noscript>
+              </div>
+              <figcaption class="hung__foot">The screens are the real apps. The passing hours are generated <button type="button" data-play-toggle hidden>Pause</button></figcaption>
+            </figure>
+          </header>
+
+          <section class="part">
+            <h2>What it says</h2>
+            <ol class="reel">
+              <li>
+                <p class="reel__hour">2:10 am</p>
+                <h3 translate="no">Ensemble</h3>
+                <p>I built a team of AI agents, one for each role. Then I gave one agent the same [[11|ensemble.jobs]] jobs. Same score, for a quarter of the cost: [[$0.11|ensemble.cost.alone]] against [[$0.49|ensemble.cost.team]].</p>
+                <p><a href="../../work/ensemble/">What I changed after that</a></p>
+              </li>
+              <li>
+                <p class="reel__hour">10:40 am</p>
+                <h3 translate="no">Caduceus</h3>
+                <p>This one drafts insurance approvals. Every judgment opens the sentence in the patient’s chart that it rests on. The patients are made up.</p>
+                <p><a href="../../work/caduceus/">Where it still gets things wrong</a></p>
+              </li>
+              <li>
+                <p class="reel__hour">12:00 pm</p>
+                <h3 translate="no">Switchyard</h3>
+                <p>This one grades models on real work. My own default failed more than half of it, with [[43%|switchyard.gemma]] of its answers passing. So I replaced it with one that passes [[94%|switchyard.haiku]].</p>
+                <p><a href="../../work/switchyard/">What a perfect router would be worth</a></p>
+              </li>
+            </ol>
+          </section>
+
+          <section class="part">
+            <h2>How it was made</h2>
+            <p class="reel__made">The apps are recorded, not redrawn: Ensemble from its own logs, and Caduceus from the <a href="https://caduceusdemo.netlify.app/">live demo</a>. The wall, the letters and the light on them come from the engine that draws this site. The hours between the projects are time-lapses from a video model, and each one starts and ends on a picture the engine drew, so the day runs through without a cut. <a href="https://github.com/0vertrained/0vertrained.github.io/tree/main/tools/film">The code that puts it together</a> is open.</p>
+          </section>

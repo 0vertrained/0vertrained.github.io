@@ -1,7 +1,8 @@
 // Makes the picture a link to each page unfolds into, 1200 × 630. A case study's (assets/img/share/<project>.jpg) is its
-// own first screen, with the finding large and the words about it left out, and a post's is its title. The front page's (assets/img/og.jpg) is
-// its opening on a winter evening, drawn by tools/day/view.html, over the words a small picture can carry. The site
-// must be served; SITE_URL overrides the default. Usage: node build.cjs [out-dir] [project ...]
+// own first screen, with the finding large and the words about it left out, a post's is its title, and the film's is a
+// frame of it. The front page's (assets/img/og.jpg) is its opening on a winter evening, drawn by tools/day/view.html, over
+// the words a small picture can carry. The site must be served; SITE_URL overrides the default.
+// Usage: node build.cjs [out-dir] [project ...]
 const fs = require('node:fs');
 const path = require('node:path');
 const { chromium } = require('playwright');
@@ -12,7 +13,7 @@ const only = process.argv.slice(3);
 const front = process.argv[2] ? path.join(out, 'og.jpg') : path.join(__dirname, '../../assets/img/og.jpg');
 
 const pagesIn = (folder, at) => fs.readdirSync(path.join(__dirname, '../../site', folder)).map((file) => [path.basename(file, '.html'), at]);
-const PAGES = [...pagesIn('pages', 'work'), ...pagesIn('writing', 'writing')];
+const PAGES = [...pagesIn('pages', 'work'), ...pagesIn('writing', 'writing')].filter(([page]) => page !== 'film');
 const CARD = `
   .top, .lead__words { display: none !important; }
   .lead { grid-template-columns: 500px minmax(0, 1fr) !important; gap: 0 56px !important; }
@@ -50,6 +51,26 @@ async function drawFront(page) {
   console.log(front, `${Math.round(fs.statSync(front).size / 1024)} KB`);
 }
 
+/** The film: its own still, as a player would show it, with what a click does written on it. */
+async function drawFilm(page) {
+  await page.goto(`${SITE}404.html?still`); // any page with the site's type
+  await page.evaluate(async (still) => {
+    document.head.querySelectorAll('style, link[rel=stylesheet]').forEach((sheet) => sheet.remove());
+    document.body.innerHTML = `<style>
+      @font-face { font-family: "Archivo"; src: url("/assets/fonts/archivo.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+      html, body { margin: 0; background: #0a0e1a; }
+      img { position: absolute; left: 0; top: -20px; width: 1200px; height: 675px; }
+      p { position: absolute; left: 69px; top: 484px; display: flex; align-items: center; gap: 16px; margin: 0; padding: 0 28px 0 24px; height: 76px; border-radius: 5px; background: #eef1ec; color: #0a0e1a; font: 680 33px/1 "Archivo"; font-stretch: 103%; }
+      i { border: 13px solid transparent; border-left: 22px solid; border-right: 0; }
+    </style><img src="${still}" alt=""><p><i></i>39 seconds</p>`;
+    await document.querySelector('img').decode();
+    await document.fonts.load('680 33px "Archivo"');
+  }, `${SITE}assets/img/film/film.webp`);
+  const file = path.join(out, 'film.jpg');
+  await page.screenshot({ path: file, type: 'jpeg', quality: 88 });
+  console.log(file, `${Math.round(fs.statSync(file).size / 1024)} KB`);
+}
+
 (async () => {
   fs.mkdirSync(out, { recursive: true });
   // The hero is drawn in WebGL 2, in software where there is no graphics card.
@@ -75,6 +96,7 @@ async function drawFront(page) {
       await page.screenshot({ path: file, type: 'jpeg', quality: 88 });
       console.log(file, `${Math.round(fs.statSync(file).size / 1024)} KB`);
     }
+    if (!only.length || only.includes('film')) await drawFilm(page);
     if (!only.length || only.includes('front')) await drawFront(page);
     if (errors.length) throw new Error(errors.join('\n'));
   } finally {

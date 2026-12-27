@@ -1,5 +1,5 @@
-// Writes the case studies, the posts and 404.html: site/pages/*.html in, work/*/index.html out, and site/writing/*.html in,
-// writing/*/index.html and writing/feed.xml out. Nothing to install, and nothing runs on the server; the pages it writes
+// Writes the case studies, the film's page, the posts and 404.html: site/pages/*.html in, work/*/index.html out unless a
+// page names a folder of its own, and site/writing/*.html in, writing/*/index.html and writing/feed.xml out. Nothing to install, and nothing runs on the server; the pages it writes
 // are committed, and GitHub Pages serves them as they are.
 //
 //   node site/build.mjs           writes the pages
@@ -35,7 +35,7 @@ const checking = process.argv.includes("--check");
 const complaints = [];
 const complain = (page, what) => complaints.push(`${page}: ${what}`);
 
-const up = "../../"; // every page here is two folders down
+const up = "../../"; // every page here is written as two folders down; one that isn't is put right at the end
 const text = (s) => s.replace(/&(?!\w+;)/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
 
 /* ---------- Numbers and their sources ---------- */
@@ -224,9 +224,20 @@ function described(meta) {
     image: `${site.url}assets/img/${meta.share}`,
     mainEntityOfPage: address,
   };
+  const { film } = meta;
+  const showing = film && {
+    "@context": "https://schema.org",
+    "@type": "VideoObject",
+    name: meta.shareTitle,
+    description: meta.description,
+    thumbnailUrl: site.url + film.still,
+    contentUrl: site.url + film.file,
+    uploadDate: film.since,
+    duration: `PT${film.seconds}S`,
+  };
   return `  <meta name="description" content="${text(meta.description)}">
   <link rel="canonical" href="${address}">
-  <meta property="og:type" content="article">
+  <meta property="og:type" content="${film ? "video.other" : "article"}">
   <meta property="og:url" content="${address}">
   <meta property="og:title" content="${text(meta.shareTitle ?? meta.title)}">
   <meta property="og:description" content="${text(meta.shareLine ?? meta.description)}">
@@ -237,7 +248,12 @@ function described(meta) {
   <meta name="twitter:card" content="summary_large_image">${post ? `
   <meta property="article:published_time" content="${meta.date}">
   <link rel="alternate" type="application/atom+xml" title="Rami Martinez" href="../feed.xml">
-  <script type="application/ld+json">${JSON.stringify(post)}</script>` : ""}`;
+  <script type="application/ld+json">${JSON.stringify(post)}</script>` : ""}${film ? `
+  <meta property="og:video" content="${site.url}${film.file}">
+  <meta property="og:video:type" content="video/mp4">
+  <meta property="og:video:width" content="${film.wide}">
+  <meta property="og:video:height" content="${film.high}">
+  <script type="application/ld+json">${JSON.stringify(showing)}</script>` : ""}`;
 }
 
 /** The way out: the next project, already standing there. */
@@ -264,6 +280,7 @@ const isName = (name) => (/^(Ensemble|Caduceus|Switchyard|Lattice|0VERTRAINED|As
 /** Every page there is, for somebody who has come to one there isn't. */
 const ways = () => `<ul class="ways">
               <li><a href="${up}">The front page</a><span>The work in brief, and how to reach me</span></li>
+              <li><a href="${up}film/">The film</a><span>The work in {{plain 39}} seconds, without sound</span></li>
 ${Object.values(site.next).filter(({ link }) => link.startsWith("work/")).map(({ name, finding, link }) => `              <li><a href="${up}${link}"${isName(name)}>${name}</a><span>${finding}</span></li>`).join("\n")}
               <li><a href="${up}#writing">Writing</a><span>Three posts, on agents, routers and a hospital</span></li>
               <li><a href="${up}assets/Rami-Martinez-AI-Engineer.pdf" type="application/pdf">The résumé</a><span>One page, PDF</span></li>
@@ -275,7 +292,7 @@ function layout(meta, body, sources) {
   const nextScene = site.scenes[meta.next];
   const end = nextScene ?? mine; // the scene that the foot of the page belongs to
   const mark = (stop) => (stop.id === meta.stop ? ` aria-current="${meta.slug === stop.id ? "page" : "true"}"` : "");
-  const kind = meta.lost ? "ways back" : meta.date ? "post" : "case study";
+  const kind = meta.lost ? "ways back" : meta.film ? "film" : meta.date ? "post" : "case study";
   return `<!doctype html>
 <!-- Written by site/build.mjs from ${meta.source}. Change that one, and build again. -->
 <html lang="en" class="study${mine.night ? " study--night dark sky-dark" : ""}">
@@ -434,7 +451,7 @@ for (const [from, to] of [["pages", "work"], ["writing", "writing"]]) for (const
   const meta = JSON.parse(head);
   meta.slug ??= file.replace(".html", "");
   meta.source = `site/${from}/${file}`;
-  meta.folder = `${to}/${meta.slug}/`;
+  meta.folder ??= `${to}/${meta.slug}/`;
   if (meta.date) {
     meta.stop = "writing";
     posts.push(meta);
@@ -445,6 +462,7 @@ for (const [from, to] of [["pages", "work"], ["writing", "writing"]]) for (const
   let html = layout(meta, (meta.date ? essay(meta, filled) : filled).replace("{{ways}}", ways), sources).replace(/\{\{plain ([^}]+)\}\}/g, (_, words) => `<span data-plain>${words}</span>`);
   // A missing page can be missing anywhere, so its links are written from the root.
   if (meta.lost) html = html.replaceAll(`"${up}`, '"/').replaceAll(`srcset="${up}`, 'srcset="/');
+  if (meta.folder.split("/").length === 2) html = html.replaceAll(up, "../");
   for (const stray of new Set(strayNumbers(html.slice(html.indexOf("<main"))))) complain(meta.slug, `“${stray}” has no source`);
   write(meta.lost ? `${meta.slug}.html` : `${meta.folder}index.html`, html, meta.slug);
 }
