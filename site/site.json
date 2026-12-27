@@ -94,7 +94,8 @@
       "pan": -0.5,
       "flat": "#5f6a88",
       "night": true,
-      "still": "overtrained"
+      "still": "overtrained",
+      "between": true
     },
     "about": {
       "word": "MARTINEZ",
@@ -136,7 +137,7 @@
     "overtrained": {
       "name": "0VERTRAINED",
       "finding": "One answer each morning.",
-      "line": "A training app that tells you how hard to train today, from a week of your own numbers and never from one rough night.",
+      "line": "A training app that weighs last night against your own last two weeks, and says how hard to train today.",
       "link": "work/overtrained/",
       "act": "Read the case study"
     },

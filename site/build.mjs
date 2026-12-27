@@ -171,8 +171,10 @@ const arrive = `
 const still = (name) =>
   `<picture class="still"><source media="(max-width: 47.99rem)" srcset="${up}assets/img/day/${name}-narrow.webp"><img src="${up}assets/img/day/${name}.webp" alt="" loading="lazy" decoding="async"></picture>`;
 
-const scene = (key, s) =>
-  `data-scene data-word="${s.word}" data-at="${s.at}" data-pan="${s.pan}" style="--flat: ${s.flat}"`;
+/** The wall's colour where there is no light to work it out by, and words at full strength on one that is mid-grey. */
+const flat = (s) => `--flat: ${s.flat}${s.between ? "; --flat-ink: #fff; --flat-soft: 100%" : ""}`;
+
+const scene = (key, s) => `data-scene data-word="${s.word}" data-at="${s.at}" data-pan="${s.pan}" style="${flat(s)}"`;
 
 const hrefOf = (stop) => (["more", "about"].includes(stop.id) ? `${up}#${stop.id}` : `${up}work/${stop.id}/`);
 
@@ -290,7 +292,7 @@ ${body.trimEnd()}
     ${sources}
     </main>
 
-    <footer class="colophon${nextScene.night ? " colophon--night" : ""} page" style="--flat: ${nextScene.flat}">
+    <footer class="colophon${nextScene.night ? " colophon--night" : ""} page" style="${flat(nextScene)}">
       <div class="colophon__in">
         <p>Press a number with a dotted line under it to see how it was measured. <span class="live">The light is Santa Fe’s at the hour over the page, on December 26, 2026, worked out in your browser.</span><span class="stills">The pictures are stills of December 26, 2026 in Santa Fe. In a browser that can draw it, the light is live.</span> <a href="${up}#about">Who I am, and how to reach me</a>.</p>
         <p>© 2026 Rami Martinez. Nothing about your visit is tracked.</p>

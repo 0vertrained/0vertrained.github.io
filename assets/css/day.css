@@ -1620,7 +1620,7 @@ html:not(.js) .hung__foot button {
 
 :root:is(.flat, :not(.js)) .scene {
   --wall: var(--flat);
-  --soft: color-mix(in srgb, var(--ink) 90%, transparent);
+  --soft: color-mix(in srgb, var(--ink) var(--flat-soft, 90%), transparent);
   --line: color-mix(in srgb, var(--ink) 26%, transparent);
   padding-bottom: 5rem;
   background: var(--flat);
@@ -1628,7 +1628,7 @@ html:not(.js) .hung__foot button {
 }
 
 :root:is(.flat, :not(.js)) .scene--night {
-  --ink: #eef1ec;
+  --ink: var(--flat-ink, #eef1ec);
   --paper: #0a0e1a;
 }
 

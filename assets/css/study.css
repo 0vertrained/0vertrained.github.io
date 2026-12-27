@@ -628,7 +628,7 @@
 }
 
 :root:is(.flat, :not(.js)).study :is(.scene--night, .colophon--night) {
-  --ink: #eef1ec;
+  --ink: var(--flat-ink, #eef1ec);
   --paper: #0a0e1a;
 }
 
