@@ -698,7 +698,6 @@ a:hover {
 }
 
 .opening__open {
-  max-width: 14rem;
   color: var(--soft);
   font-size: 0.9375rem;
   line-height: 1.35;
@@ -1757,6 +1756,17 @@ html:not(.js) .hung__foot button {
 @media (max-width: 30rem) {
   html:not(.js) .top__links a:not(:last-child) {
     display: none;
+  }
+}
+
+/* On the narrowest phones the opening's three buttons still stand in one row. */
+@media (max-width: 23.25rem) {
+  .opening .acts {
+    gap: 0.5rem;
+  }
+
+  .opening .button {
+    padding: 0 0.8125rem;
   }
 }
 
