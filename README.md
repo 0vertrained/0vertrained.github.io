@@ -3,8 +3,9 @@
 Rami Martinez's portfolio, served by GitHub Pages at https://0vertrained.github.io: a front page that is one day
 in Santa Fe, with the work in brief along it, and a case study for each project.
 
-The pages are plain HTML, CSS and JavaScript modules, with no framework and no build step. They work without
-JavaScript; the scripts add the light and the parts that move.
+The pages are plain HTML, CSS and JavaScript modules, with no framework. They work without JavaScript; the
+scripts add the light and the parts that move. The case studies are put together by one small script with nothing to
+install, and committed, so GitHub Pages serves every page as it is.
 
 ## The pages
 
@@ -24,16 +25,36 @@ JavaScript; the scripts add the light and the parts that move.
   The hours belong to December 26, 2026, and are written on each section (`data-at`), with its word
   (`data-word`) and how far the view is turned (`data-pan`). The page has a stylesheet and a script to itself,
   `assets/css/day.css` and `assets/js/day.js`.
-- `work/ensemble/`, `work/caduceus/`, `work/switchyard/`, `work/lattice/` and `work/overtrained/` are the case
-  studies, and `work/experience/` tells the two jobs the same way. They are written by hand and share
-  `assets/css/site.css` and `assets/js/main.js`, which loads each part's script only on a page that has the
-  part. A number shown on the front page and in a case study is changed in both.
+- `work/ensemble/` is a case study on the same wall as the front page (below). The others, `work/caduceus/`,
+  `work/switchyard/`, `work/lattice/`, `work/overtrained/` and `work/experience/`, are still the earlier design,
+  written by hand on `assets/css/site.css` and `assets/js/main.js`, and are being moved over one by one. A number
+  shown on the front page and in a case study is changed in both.
 - `404.html` is what GitHub Pages serves for an address with nothing at it. Its links are written from the
   root so they work at any depth.
 - `assets/img/share/` holds the picture each case study's link unfolds into when it is shared, and
   `assets/img/og.jpg` the front page's. Serve the site, then `node tools/share/build.cjs` draws all six again,
   the five from the site's own fonts and screenshots and the front page's from its opening.
 - `sitemap.xml` lists the pages for search engines, so a new page goes in it.
+
+## The case studies
+
+A case study is its project's scene on the front page, opened up: the same word at the same hour, with something to
+operate where the front page has a recording. Reading brings the wall up to the links, and the word goes down into it.
+The way out runs the hours to the next project, which is standing there as its own page opens, so going from page to
+page never breaks the day: the old page stays in view until the new one's light is drawn, and the light starts as it
+was (`handOver` and `takeOver` in `assets/js/day.js`, and the script in each page's head).
+
+- **Sources.** `site/pages/*.html` holds what each page says, `site/facts.json` every number with what was
+  measured, when, what it doesn't say and where to check, and `site/site.json` the hours, words and links the pages
+  share. `node site/build.mjs` writes the pages into `work/`.
+- **A number says where it comes from.** In a page's source it is written `[[$0.49|ensemble.cost.team]]`. On the page
+  it has a dotted line under it, and pressing it shows its source. `node site/build.mjs --check` fails when a number has
+  none, when it differs from the facts file, or when a page is not what the build makes; the workflow
+  `check-pages.yml` runs it on every push.
+- **What there is to operate.** `assets/js/study.js` loads a page's part from `assets/js/parts/`. Ensemble's
+  (`ways.js`) plays back the same 11 jobs done three ways, from the logs of its own benchmark runs, which
+  `tools/ensemble/ways.py` packs into `assets/data/ensemble-ways.json` after checking them against the totals the
+  benchmark reported.
 
 ## The day
 
@@ -86,7 +107,7 @@ They run without sound while they are on screen, with a button to stop them. Eac
 - `assets/video/lattice-tour-dark.mp4` is the opening of `lattice/` in its dark theme.
 - `assets/img/overtrained/*-dark.webp` are three screens of the 0VERTRAINED demo in its dark theme.
 
-## The parts that move in the case studies
+## The parts that move in the earlier case studies
 
 - **The bar.** It stays at the top, names each project and says under the name what it is, on every page
   alike. `assets/js/nav.js` brings the link to the page being read into view where the links scroll sideways on
@@ -99,7 +120,7 @@ They run without sound while they are on screen, with a button to stop them. Eac
   frame when the reader is about a screen away. Without scripts, a `<noscript>` rule in the page shows the
   same picture behind the player.
 
-In the case studies colour follows `prefers-color-scheme`; on the front page it follows the light. Motion
+In the earlier case studies colour follows `prefers-color-scheme`; everywhere else it follows the light. Motion
 follows `prefers-reduced-motion` everywhere. These pages collect nothing about the reader and send nothing
 anywhere: no cookies, no analytics, nothing loaded from another site. The one thing they keep in the browser is
 whether the blob tracking is shown. (The Lattice tour and the Ensemble page described below are builds of those
@@ -124,7 +145,8 @@ python3 -m http.server 8000
 
 ## Credits
 
-Set in Archivo and Source Serif 4, both under the SIL Open Font License (`assets/fonts/`). Star positions
+Set in Archivo and Source Serif 4, with Ensemble's display in VT323, all three under the SIL Open Font License
+(`assets/fonts/`). Star positions
 are from the Hipparcos catalogue by way of d3-celestial, BSD-3-Clause (`assets/js/LICENSE-d3-celestial.txt`).
 The skyline comes from the USGS 3D Elevation Program, which is public domain. The land photographs were
 generated with Higgsfield from this page's own renders.
