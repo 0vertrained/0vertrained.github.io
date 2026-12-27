@@ -1,0 +1,169 @@
+{
+ "costs": [
+  [
+   "ron: keep a Some that has no parentheses",
+   0.0136758,
+   0.0762869
+  ],
+  [
+   "click: suggest a command when a name is misspelled",
+   0.0173037,
+   0.0758954
+  ],
+  [
+   "ron: refuse an unescaped apostrophe",
+   0.0117887,
+   0.0547312
+  ],
+  [
+   "commander: keep the help option in its group",
+   0.0051112,
+   0.0543675
+  ],
+  [
+   "click: drop color codes when color is off",
+   0.0238769,
+   0.0516383
+  ],
+  [
+   "click: split a default into several values",
+   0.0125667,
+   0.0490863
+  ],
+  [
+   "commander: move the inspector port on for IPv6",
+   0.0053997,
+   0.0356891
+  ],
+  [
+   "commander: read placeholders in other scripts",
+   0.004846,
+   0.0276342
+  ],
+  [
+   "cobra: stop completion writing into os.Args",
+   0.0143002,
+   0.023328
+  ],
+  [
+   "cobra: refuse repeated arguments",
+   0.003132,
+   0.0233195
+  ],
+  [
+   "click: keep a type’s own error message",
+   0.0023694,
+   0.0214263
+  ]
+ ],
+ "calls": [
+  [
+   "Suggest commands for a misspelled command name",
+   "aaaaaaaaar"
+  ],
+  [
+   "A string in default_map is not split for options that take several values",
+   "aaarrar"
+  ],
+  [
+   "A parameter type function's error message is thrown away",
+   "aar"
+  ],
+  [
+   "prompt and confirm keep color codes when color is off",
+   "aaarr"
+  ],
+  [
+   "Shell completion writes into os.Args",
+   "aaaaarr"
+  ],
+  [
+   "A validator that refuses repeated arguments",
+   "aar"
+  ],
+  [
+   "The help option leaves its group when one of its flags is taken",
+   "aaar"
+  ],
+  [
+   "The inspector port is not moved on for an IPv6 host",
+   "aarrr"
+  ],
+  [
+   "Option placeholders in other scripts are not recognised as variadic",
+   "aar"
+  ],
+  [
+   "reduce and sortBy evaluate their third argument in the wrong scope",
+   "aaaaaaaaarar"
+  ],
+  [
+   "Let DisableBuiltin hide the $env variable",
+   "aaaaaaaaaaaraaaaaaaaaaaarr"
+  ],
+  [
+   "groupBy with a key Go cannot compare fails obscurely",
+   "aaaaararar"
+  ],
+  [
+   "An empty sequence item takes the next key of its map",
+   "aaarraar"
+  ],
+  [
+   "OmitZero panics on an embedded unexported struct",
+   "aaaaarr"
+  ],
+  [
+   "An abbreviation with an empty definition is marked up after inline elements",
+   "aarr"
+  ],
+  [
+   "codehilite writes the language name into HTML unescaped",
+   "aaarrr"
+  ],
+  [
+   "The table of contents fails on a heading with a valueless data-toc-label",
+   "aaar"
+  ],
+  [
+   "An unescaped apostrophe is accepted as a char and a byte literal",
+   "aaaaaaaar"
+  ],
+  [
+   "implicit_some drops a Some that has no parentheses",
+   "aaaaaaaarrr"
+  ],
+  [
+   "BEGIN TRANSACTION is split as if it began a block",
+   "aaaaarr"
+  ],
+  [
+   "An option for more compact reindented output",
+   "aar"
+  ],
+  [
+   "The real name of a name with more than two dotted parts is wrong",
+   "aaaarr"
+  ],
+  [
+   "Python and PHP output can be broken out of with a backslash",
+   "aaar"
+  ],
+  [
+   "withBase and withoutBase take a path for its base by its first letters",
+   "aaar"
+  ],
+  [
+   "withoutBase can leave a protocol-relative URL",
+   "aar"
+  ],
+  [
+   "A blank line after an empty map value is doubled",
+   "aaaaaaaaaaaarr"
+  ],
+  [
+   "A flow collection key after a blank line or a comment is not read",
+   "aaaaaaaaaaaaaarraaaaaaaarraaaaaaaaaaaarrttttttttttttttt"
+  ]
+ ]
+}
