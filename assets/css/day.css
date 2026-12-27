@@ -1187,6 +1187,30 @@ html:not(.js) .hung__foot button {
   grid-template-rows: subgrid;
 }
 
+/* The first of them has the whole width, words beside what there is to see. */
+.pair--more > .more__first {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  grid-template-rows: none;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 0 3.5rem;
+  align-items: start;
+  margin-bottom: clamp(4.5rem, 13svh, 7.5rem);
+}
+
+.more__first .more__show {
+  margin-bottom: 0;
+}
+
+.more__first h3 {
+  margin-top: 0;
+}
+
+.more__first video,
+.more__first img {
+  aspect-ratio: 16 / 10;
+}
+
 .more__show {
   align-self: center;
   min-width: 0;
@@ -1416,7 +1440,19 @@ html:not(.js) .hung__foot button {
   }
 
   .pair--more > article {
-    display: block;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .pair--more > .more__first {
+    align-items: stretch;
+    margin-bottom: 0;
+  }
+
+  .more__first .more__show {
+    order: -1;
+    align-self: stretch;
+    margin-bottom: 1.5rem;
   }
 
   .pair--more > article + article {
