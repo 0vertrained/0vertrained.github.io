@@ -7,6 +7,8 @@ const parts = {
   "[data-yard]": () => import("./parts/yard.js").then((m) => m.initYard),
   "[data-hatch]": () => import("./parts/hatch.js").then((m) => m.initHatch),
   "[data-tubes]": () => import("./parts/tubes.js").then((m) => m.initTubes),
+  "[data-morning]": () => import("./parts/morning.js").then((m) => m.initMorning),
+  "[data-twice]": () => import("./parts/twice.js").then((m) => m.initTwice),
 };
 
 for (const [selector, load] of Object.entries(parts)) {
