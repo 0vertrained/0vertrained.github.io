@@ -28,12 +28,13 @@ to install, and committed, so GitHub Pages serves every page as it is.
   `assets/css/day.css` and `assets/js/day.js`.
 - `work/*/` are the case studies, one for each project and one for the two jobs, on the same wall (below). A number shown
   on the front page and in a case study is changed in both.
+- `film/` is the film's page: the work in 39 seconds, on the wall after dark, and everything it says written out under it.
 - `writing/*/` are the posts (below), and `writing/feed.xml` tells feed readers about them.
 - `404.html` is what GitHub Pages serves for an address with nothing at it: the word LOST, in the light that Santa Fe
   has at that minute, and every page there is. Its links are written from the root so they work at any depth.
 - `assets/img/share/` holds the picture each case study's link unfolds into when it is shared, and `assets/img/og.jpg`
   the front page's. Serve the site, then `node tools/share/build.cjs` makes them all again: each case study's is its own
-  first screen, with the finding large, and each post's is its title.
+  first screen, with the finding large, each post's is its title, and the film's is a frame of it.
 - `sitemap.xml` lists the pages for search engines, so a new page goes in it.
 
 ## The case studies
@@ -46,7 +47,7 @@ was (`handOver` and `takeOver` in `assets/js/day.js`, and the script in each pag
 
 - **Sources.** `site/pages/*.html` holds what each page says, `site/facts.json` every number with what was
   measured, when, what it doesn't say and where to check, and `site/site.json` the hours, words and links the pages
-  share. `node site/build.mjs` writes the pages into `work/`, and `404.html`.
+  share. `node site/build.mjs` writes the pages into `work/`, `film/` and `404.html`.
 - **A number says where it comes from.** In a page's source it is written `[[$0.49|ensemble.cost.team]]`. On the page
   it has a dotted line under it, and pressing it shows its source. `node site/build.mjs --check` fails when a number has
   none, when it differs from the facts file, or when a page is not what the build makes; the workflow
@@ -137,6 +138,10 @@ The case studies have four more: `ensemble-run.mp4` and `lattice-tour-dark.mp4` 
 real thing when the reader takes the controls, the app's Recovery screen before and after, and the walkthrough of
 Caduceus in `assets/media/`, which its own repository records.
 
+[The film](https://0vertrained.github.io/film/) is `assets/video/film.mp4`, and on a phone `film-tall.mp4`: three projects over
+one day, in 39 seconds. It plays once and stays on its last picture. What it is made of and how to make it again is in
+[`tools/film/README.md`](tools/film/README.md).
+
 Colour follows the light, and motion follows `prefers-reduced-motion`. These pages collect nothing about the reader and
 send nothing anywhere: no cookies, no analytics, nothing loaded from another site. The one thing they keep in the browser
 is whether the blob tracking is shown. (The Lattice tour and the Ensemble page described below are builds of those
@@ -166,7 +171,8 @@ Plex Mono, and Astrolabe's in its own Commissioner, STIX Two Text and Mynerve, a
 (`assets/fonts/`). Astrolabe's timing is FSRS-7, by Open Spaced Repetition, with its licenses beside it
 (`assets/js/parts/LICENSE-fsrs.txt`). Star positions are from the Hipparcos catalogue by way of d3-celestial,
 BSD-3-Clause (`assets/js/LICENSE-d3-celestial.txt`). The skyline comes from the USGS 3D Elevation Program, which is
-public domain. The land photographs were generated with Higgsfield from this page's own renders. The tone curve in
+public domain. The land photographs were generated with Higgsfield from this page's own renders, and so were the
+film's three time-lapses. The tone curve in
 Lattice's hall is Krzysztof Narkowicz's fit of ACES.
 
 ## Lattice guided tour
